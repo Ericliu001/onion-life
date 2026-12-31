@@ -1,25 +1,22 @@
 # Create a recipe
 
-1. Run `./gradlew -q getInventory` for the local preferences and names grouped by catalog.
-   Inventory describes supported items, not what the user has in the kitchen.
-   Follow the current request over saved preferences. Clarify unresolved safety constraints.
-2. Choose a dish, then request the relevant knowledge in one call.
+1. Start with cooking context. Use the current request over saved preferences. Omit ingredients
+   for open discovery or specify known ingredients and equipment. Clarify unresolved safety
+   constraints. The catalog describes supported items, not the user's pantry.
 
    ```sh
-   ./gradlew -q getRecipeContext \
-     -Pingredients="Egg,Tomato,Canola Oil,Soy Sauce,Rice" \
-     -Pequipment="Frying Pan,Spatula,Stovetop" \
-     -Pmethods="Scrambling,Sautéing" \
-     -Pprinciples="Moisture Management" -Psafety="Prevent Cross-Contamination"
+   ./gradlew -q getCookingContext -Pingredients="Egg,Rice" \
+     -Pequipment="Frying Pan,Stovetop,Spatula" -PmaxIngredients=5 -PmaxCookingVessels=1
    ```
 
-   Supply any subset of these groups. Batch queries and YAML accept case-insensitive names
-   and ingredient aliases. Use `Kind: Name` to disambiguate. Egg, Rice and Cooking Oil resolve
-   to Chicken Egg, White Rice and Canola Oil. Verify that these choices fit the dish.
-   Use `-Pfields=preparation,precautions,substitutions,nutrition` to narrow the output.
-   Use `-Pfields=nutrients` for full nutrition records. Review suggested substitutions for
-   taste, preparation, allergens and diet. Make the change in the plan if appropriate.
-3. Write `recipes/<slug>/recipe.yaml`. See the [complete example](../../recipes/tomato-egg-rice/recipe.yaml).
+   Invent a simple dish. Look for ways to get more from ingredients already selected, such
+   as varying cuts or adding an aromatic in two stages. Consider an extra ingredient only
+   if its flavour, texture or nutritional contribution justifies the work. Alternatives
+   are optional. Preserve essential functions. Check remaining equipment needs, cooking
+   time for staples, cleanup and ingredient precautions. Use `-Pfunctions=ACIDITY,CRUNCH`
+   to explore a specific idea. Use `getRecipeContext` for additional details only if needed.
+
+2. Write `recipes/<slug>/recipe.yaml`. See the [complete example](../../recipes/tomato-egg-rice/recipe.yaml).
    Enter the creative decisions and step allocations only.
 
    ```yaml
@@ -37,10 +34,13 @@
        output: Carrot rounds
    ```
 
-4. Compile with `./gradlew -q compileRecipe -Pfile=recipes/<slug>/recipe.yaml`.
+3. Compile with `./gradlew -q compileRecipe -Pfile=recipes/<slug>/recipe.yaml`.
    Add `-Pout=recipes/<slug>/recipe.md` to write or replace the Markdown after validation.
    Edit the YAML when making changes. Review the result for taste, doneness, timing,
    food safety and user constraints. Report the path, validation result and material gaps.
+
+The workflow ends with compilation and delivery. `evaluateRecipe` and other analysis
+commands are available separately if requested.
 
 ## Plan fields
 
@@ -59,8 +59,14 @@
   to overlap independent work. Inputs must be ready by that minute. Check equipment capacity
   yourself. Preparation sums non-cooking steps, cooking sums steps with a cooking method,
   and elapsed time ends when the last step finishes.
+- Optional `activeMinutes` records hands-on work from zero through the step duration.
+  Leave it out if uncertain. Whole-recipe active and passive minutes require all steps to
+  specify it. Parallel steps can have conflicting attention or cookware requirements.
 - For nutrition, map ingredient names to matching catalog names in `profiles`. Choose the
-  correct food state. Use edible mass for each ingredient. For volume or count, provide
+  correct food state. Alternatively, give the state suffix for a known profile, e.g.
+  `states: {Rice: Cooked, Tomato: Raw}`. Check that the profile describes the actual input,
+  including product type, preparation and salt content. Unknown or conflicting states fail.
+  Use edible mass for each ingredient. For volume or count, provide
   the total edible weight separately, e.g. `weights: {Egg: 100 g}` for two weighed eggs.
   Missing mappings or weights suppress totals. Unknown nutrient values stay unknown.
   The estimates assume all measured ingredients are consumed.

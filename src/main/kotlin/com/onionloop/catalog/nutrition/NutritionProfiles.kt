@@ -10,4 +10,9 @@ object NutritionProfiles : Catalog<Nutrition>("NutritionProfile", "NutritionProf
     whiteRiceCooked,
     canolaOilPlain,
     soySauceShoyu,
+    cucumberRaw,
+    springOnionRaw,
+    peasFrozen,
+    tunaDrained,
+    mayonnaiseRegular,
 ))

@@ -18,6 +18,7 @@ internal fun command(task: String, options: Map<String, String> = emptyMap()): S
     fun required(key: String) = requireNotNull(options[key]?.takeIf { it.isNotBlank() }) { "$task requires -P$key" }
     val catalogs = Registry.catalogs
     return when {
+        task in planningCommands -> cookingCommand(task, options)
         task == "getInventory" -> inventory(options)
         task == "getRecipeContext" -> recipeContext(options)
         task == "compileRecipe" -> compileFile(File(required("file")), options["out"]?.let(::File))

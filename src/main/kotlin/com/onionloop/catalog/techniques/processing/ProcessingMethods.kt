@@ -5,4 +5,5 @@ import com.onionloop.model.Technique
 
 object ProcessingMethods : Catalog<Technique>("ProcessingMethod", "ProcessingMethods", listOf(
     whisking,
+    mixing,
 ))

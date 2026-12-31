@@ -1,6 +1,7 @@
 package com.onionloop
 
 import com.onionloop.cli.*
+import com.onionloop.recipe.*
 import java.io.File
 import kotlin.test.*
 

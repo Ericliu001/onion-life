@@ -9,30 +9,63 @@ time and nutrition, and validates the generated Markdown.
 Use JDK 17 and the Gradle wrapper from the repository root. The first run downloads dependencies,
 including SnakeYAML Engine. Once cached, add `--offline`. Use `-q` for plain text.
 
-For a recipe request, read the [workflow](workflows/recipe/create-recipe.md). Start with the
-inventory and local preferences, then look up the chosen items together.
+For a recipe request, follow the [agent workflow](workflows/recipe/create-recipe.md).
+Aim for the most flavour and texture from the fewest practical operations. The normal
+workflow uses two commands.
+
+1. Ask for cooking context. Start with ingredients you have or omit them for open discovery.
+
+   ```sh
+   ./gradlew -q getCookingContext -Pingredients="Egg,Rice" \
+     -PmaxActiveMinutes=10 -PmaxIngredients=6 -PmaxCookingVessels=1
+   ```
+
+2. Write a YAML plan like [tomato and egg rice](recipes/tomato-egg-rice/recipe.yaml).
+   Compile and validate it in one call. Omit `-Pout` for a preview.
+
+   ```sh
+   ./gradlew -q compileRecipe -Pfile=recipes/tomato-egg-rice/recipe.yaml \
+     -Pout=recipes/tomato-egg-rice/recipe.md
+   ```
+
+The sample recipe takes 13 elapsed minutes with rice already cooked. Its hands-on time is
+unspecified. The first command shows an independent planning request.
+
+## Optional discovery and review
+
+These queries are independent. Agents can go straight from cooking context to compilation.
+Add `-Pformat=json` to any of the new planning and analysis tasks for structured output.
 
 ```sh
-./gradlew -q getInventory
-./gradlew -q getRecipeContext \
-  -Pingredients="Egg,Tomato,Rice,Soy Sauce" \
-  -Pequipment="Frying Pan,Rice Cooker" \
-  -Pmethods="Scrambling,Stir Frying"
+./gradlew -q findIngredients -Pfunctions="ACIDITY,CRUNCH,FRESHNESS" -PmaxPrepMinutes=3 -Pexclude="Lime"
+./gradlew -q findMethods -Pbenefits=AROMATIC_DEPTH -PmaxEffort=LOW -Pequipment="Frying Pan"
+./gradlew -q findEquipment -Pmethod="Stir Frying"
+./gradlew -q evaluateRecipe -Pfile=recipes/tomato-egg-rice/recipe.yaml -Pformat=json
+./gradlew -q compareRecipes -Pfiles=recipes/tomato-egg-rice/recipe.yaml,src/test/resources/recipes/apple-cucumber.yaml
 ```
 
-Write a YAML plan like [tomato and egg rice](recipes/tomato-egg-rice/recipe.yaml).
-This command regenerates the [validated recipe](recipes/tomato-egg-rice/recipe.md).
-Omit `-Pout` to preview the Markdown without writing a file.
+- `findIngredients` ranks full and partial function matches by match count and then estimated
+  prep time. `getCookingContext` also considers variety when no functions are specified.
+  Results are alternatives. `-Plimit` controls how many are shown. Use the
+  [function enum](src/main/kotlin/com/onionloop/knowledge/Ingredients.kt) for accepted names.
+- Prep estimates cover one serving before cooking. `maxPrepMinutes` filters individual additions.
+  Active and elapsed limits bound estimated prep during discovery. Check the actual cooking
+  schedule separately. `maxIngredients` counts distinct ingredients and `maxCookingVessels`
+  counts distinct cookware entries. Time estimates and function tags are heuristics.
+- Equipment queries group alternatives by capability. Supplying equipment narrows methods
+  by their primary resource. Read `needs` for anything still required.
+- For a narrower report, use `evaluateEffort`, `evaluateNutrition` or `suggestSimplifications`
+  with the same `-Pfile`. Comparison returns separate reports in input order. Review per-serving
+  nutrition alongside whole-recipe effort. There is no overall taste score.
 
-```sh
-./gradlew -q compileRecipe -Pfile=recipes/tomato-egg-rice/recipe.yaml \
-  -Pout=recipes/tomato-egg-rice/recipe.md
-```
+Planning reads the optional Git-ignored `preferences.yaml` or `-Pprofile=path/to/profile.yaml`.
+See the [example](workflows/recipe/preferences.example.yaml). Command options override matching
+constraints except that exclusions are combined. Cuisine and priorities guide the agent. Exclusions match catalog names and aliases.
+Check allergens, dietary requirements, equipment and availability separately. Compilation only
+validates the recipe structure and references.
 
-Both planning commands read the optional, Git-ignored `preferences.yaml` in the project root.
-See the [example profile](workflows/recipe/preferences.example.yaml) or select a different
-file with `-Pprofile=path/to/profile.yaml`. Preferences appear in planning output only.
-They guide the agent and do not enforce allergy or dietary restrictions.
+The original `getInventory` and `getRecipeContext` commands remain available for full inventory
+and detailed batch lookups.
 
 ## Find catalog entries
 
@@ -118,8 +151,12 @@ zero. Never report a partial nutrient sum as a meal total.
 
 - Define a value in its own Kotlin file under `src/main/kotlin/com/onionloop/catalog/`.
   Register it in the corresponding catalog's ordered list. Keep names unique within that catalog.
-- Use the ten models in `model/`. Ingredient categories share Ingredient and method categories share
-  Technique. Keep relationships and quantities in recipes. Do not add links between catalog entries.
+- Use the existing models in `model/`. Ingredient categories share Ingredient and method categories share
+  Technique. Keep catalog entries independent.
+  Register function tags and preparation estimates under `knowledge/`, method requirements
+  in `Techniques.kt` and applicable principle conditions in `Principles.kt`. Add nutrition
+  mappings in `recipe/RecipeNutrition.kt`. Ingredient discovery uses functions without a
+  predefined pairing list.
 - For a new catalog, add its object to Registry and its singular and plural tokens to
   `src/main/resources/catalogs.txt` in the same order. Gradle registers both commands from that file.
 - Include sources for nutrition and safety data. Record the food state, reference mass and units
@@ -129,6 +166,7 @@ After catalog changes, run the following checks.
 
 ```sh
 ./gradlew -q checkCatalogs
+./gradlew -q checkKnowledge
 ./gradlew -q checkRecipe -Pfile=recipes/cumin-carrots/recipe.md
 ./gradlew test
 ```

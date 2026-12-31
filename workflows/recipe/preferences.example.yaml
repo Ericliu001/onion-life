@@ -4,3 +4,22 @@ preferences:
   nutrition: balanced
   ingredients: commonly available
   complexity: simple
+
+# Optional numeric constraints and per-serving targets. Choose values for the request.
+# constraints:
+#   maxActiveMinutes: 10
+#   maxElapsedMinutes: 20
+#   maxIngredients: 6
+#   maxCookingVessels: 1
+#   maxPrepMinutes: 3
+#   maxEffort: LOW
+#   exclude: [Peanuts]
+# priorities:
+#   flavour: high
+#   cleanup: high
+# targets:
+#   minimumProteinGrams: 20
+#   minimumFibreGrams: 6
+#   maximumSodiumMg: 700
+#   minimumEnergyKcal: 400
+#   maximumEnergyKcal: 650

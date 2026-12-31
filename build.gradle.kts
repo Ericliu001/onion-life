@@ -11,6 +11,7 @@ repositories {
 
 dependencies {
     implementation("org.snakeyaml:snakeyaml-engine:3.0.1")
+    implementation("com.google.code.gson:gson:2.11.0")
     testImplementation(kotlin("test"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -47,4 +48,16 @@ file("src/main/resources/catalogs.txt").readLines().forEach { line ->
     val (kind, plural) = line.split(" ")
     catalogTask("list$plural", "List $plural by canonical name.")
     catalogTask("show$kind", "Show $kind by -Pname, optionally -Pfield or -Pfields.", "name", "field", "fields")
+}
+
+val cookingOptions = arrayOf("format", "profile", "maxActiveMinutes", "maxElapsedMinutes",
+    "maxIngredients", "maxCookingVessels", "maxPrepMinutes", "maxEffort", "exclude", "limit")
+catalogTask("getCookingContext", "Plan a dish from culinary functions and effort limits.",
+    "ingredients", "equipment", "functions", *cookingOptions)
+catalogTask("findIngredients", "Discover full and partial culinary function matches.", "functions", *cookingOptions)
+catalogTask("findMethods", "Find techniques by benefit and available equipment.", "benefits", "equipment", *cookingOptions)
+catalogTask("findEquipment", "Find equipment alternatives by capability.", "method", "format")
+catalogTask("checkKnowledge", "Check planning knowledge against the catalogs.", "format")
+for (task in listOf("evaluateRecipe", "evaluateEffort", "evaluateNutrition", "suggestSimplifications", "compareRecipes")) {
+    catalogTask(task, "Optional recipe analysis.", "file", "files", *cookingOptions)
 }
