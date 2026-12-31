@@ -1,0 +1,8 @@
+package com.onionloop.catalog.ingredients.seafood
+
+import com.onionloop.catalog.Catalog
+import com.onionloop.model.Ingredient
+
+object Seafood : Catalog<Ingredient>("Seafood", "Seafood", listOf(
+    salmon,
+))

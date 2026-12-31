@@ -1,0 +1,8 @@
+package com.onionloop.catalog.ingredients.meats
+
+import com.onionloop.catalog.Catalog
+import com.onionloop.model.Ingredient
+
+object Meats : Catalog<Ingredient>("Meat", "Meats", listOf(
+    chickenBreast,
+))
