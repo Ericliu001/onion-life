@@ -12,6 +12,7 @@ internal class Settings(private val options: Map<String, String>) {
         return requireNotNull(profile[name] as? Map<*, *>) { "$name must be a mapping" }
     }
 
+    val priorities get() = options["priorities"] ?: profile["priorities"]
     val targets = section("targets").entries.associate { (key, value) ->
         scalar(key) to requireNotNull(scalar(value).toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0 }) {
             "Invalid target $key"
@@ -28,6 +29,11 @@ internal class Settings(private val options: Map<String, String>) {
     }
     fun items(key: String, group: String = key) = names(key).map { resolve(group, it) }.distinct()
     fun functions(key: String) = names(key).map { enumValueOf<CulinaryFunction>(it.uppercase()) }.toSet()
+    val kitchen by lazy {
+        Kitchen(items("equipment"), value("strictEquipment")?.let {
+            requireNotNull(it.toBooleanStrictOrNull()) { "strictEquipment must be true or false" }
+        } ?: false)
+    }
     val maxEffort = value("maxEffort")?.let { enumValueOf<Effort>(it.uppercase()) } ?: Effort.HIGH
     val excluded = (items("exclude", "ingredients") + when (val saved = constraints["exclude"]) {
         is List<*> -> saved.map { resolve("ingredients", scalar(it)) }

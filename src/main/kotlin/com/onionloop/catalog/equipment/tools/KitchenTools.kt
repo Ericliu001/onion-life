@@ -6,6 +6,7 @@ import com.onionloop.model.KitchenTool
 object KitchenTools : Catalog<KitchenTool>("KitchenTool", "KitchenTools", listOf(
     chefsKnife,
     choppingBoard,
+    microwaveCover,
     spatula,
     measuringSpoon,
     kitchenScale,

@@ -1,6 +1,8 @@
 package com.onionloop.knowledge
 
 import com.onionloop.knowledge.CulinaryFunction.*
+import com.onionloop.context.CookingDecision
+import com.onionloop.context.CookingDecision.*
 import com.onionloop.recipe.resolve
 import com.onionloop.model.CulinaryPrinciple
 
@@ -36,3 +38,16 @@ internal fun guidance(roles: Set<CulinaryFunction>, usePan: Boolean) =
         (!rule.panOnly || usePan) && rule.functions.any(roles::contains) &&
             (rule.name != "Emulsification" || roles.containsAll(rule.functions))
     }
+
+
+// Relevance depends on the operation. Preserve the unrestricted lookup for general discovery.
+internal fun guidanceFor(decision: CookingDecision, roles: Set<CulinaryFunction>, usePan: Boolean): List<Application> {
+    val relevant = when (decision) {
+        BALANCE_FLAVOUR -> setOf("Flavour Balance", "Seasoning Distribution", "Aroma Preservation",
+            "Flavour Layering", "Aromatic Blooming", "Flavour Concentration")
+        PLAN_PREPARATION -> setOf("Surface Area", "Ingredient Sequencing", "Moisture Management")
+        PLAN_DISH -> setOf("Texture Contrast", "Flavour Balance", "Flavour Layering")
+        else -> emptySet()
+    }
+    return guidance(roles, usePan).filter { it.name in relevant }
+}

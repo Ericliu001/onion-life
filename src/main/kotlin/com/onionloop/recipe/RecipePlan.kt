@@ -123,3 +123,29 @@ internal fun parsePlan(data: Fields): Plan {
     return Plan(data.required("name"), data.number("servings"), data["description"]?.let(::scalar),
         steps, profiles, data.mapOfItems("weights"))
 }
+
+// One unit per named appliance. A stovetop may have multiple burners.
+internal fun Plan.applianceConflicts() = buildList {
+    for ((index, step) in steps.withIndex()) {
+        for (previous in 0 until index) {
+            val other = steps[previous]
+            if (step.start >= other.end || other.start >= step.end) continue
+            for (resource in step.resources) {
+                if (resource.kind == "Appliance" && resource.entry.name != "Stovetop" && resource in other.resources) {
+                    add("Steps ${previous + 1} and ${index + 1} overlap on ${resource.ref}")
+                }
+            }
+        }
+    }
+}
+
+// A recipe consumes whole outputs. Follow only the inputs feeding this step.
+internal fun Plan.ingredientsAt(number: Int): Set<Item> = buildSet {
+    val pending = ArrayDeque<Int>()
+    pending.add(number)
+    while (pending.isNotEmpty()) {
+        val step = steps[pending.removeLast() - 1]
+        addAll(step.ingredients.keys)
+        pending.addAll(step.inputs)
+    }
+}

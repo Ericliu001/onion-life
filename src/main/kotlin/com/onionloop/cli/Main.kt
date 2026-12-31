@@ -1,6 +1,7 @@
 package com.onionloop.cli
 
 import com.onionloop.catalog.Registry
+import com.onionloop.knowledge.Settings
 import java.io.File
 import kotlin.system.exitProcess
 
@@ -21,7 +22,7 @@ internal fun command(task: String, options: Map<String, String> = emptyMap()): S
         task in planningCommands -> cookingCommand(task, options)
         task == "getInventory" -> inventory(options)
         task == "getRecipeContext" -> recipeContext(options)
-        task == "compileRecipe" -> compileFile(File(required("file")), options["out"]?.let(::File))
+        task == "compileRecipe" -> compileFile(File(required("file")), options["out"]?.let(::File), Settings(options).kitchen)
         task == "listCatalogs" -> catalogs.joinToString("\n") { "${it.kind}  list${it.plural}  show${it.kind}" }
         task == "checkCatalogs" -> {
             val commands = Registry::class.java.getResourceAsStream("/catalogs.txt")!!.bufferedReader().readLines()
@@ -31,7 +32,7 @@ internal fun command(task: String, options: Map<String, String> = emptyMap()): S
         task == "checkRecipe" -> {
             val file = File(required("file"))
             require(file.isFile && file.canRead()) { "Cannot read $file" }
-            checkRecipe(file.readText())
+            checkRecipe(file.readText(), Settings(options).kitchen)
             "Recipe OK: $file"
         }
         task.startsWith("list") -> Registry.byPlural.getValue(task.removePrefix("list")).all.joinToString("\n") { it.name }

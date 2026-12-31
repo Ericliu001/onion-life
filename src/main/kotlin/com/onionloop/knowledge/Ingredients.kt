@@ -17,7 +17,34 @@ internal data class IngredientKnowledge(
     val prepMinutes: Int,
     val functions: Set<CulinaryFunction>,
     val tip: String?,
-)
+) {
+    val properties get() = physicalProperties[item].orEmpty()
+
+    fun handling(changes: Set<Transformation>): String? = when {
+        Transformation.CRISPING in changes && PhysicalProperty.RELEASES_WATER in properties ->
+            "Dry the surface, leave space for evaporation and sauce after crisping."
+        Transformation.CRISPING in changes && PhysicalProperty.STARCHY in properties ->
+            "For crisp edges, dry the surface before air frying."
+        Transformation.SOFTENING in changes && PhysicalProperty.DENSE in properties ->
+            "Use small even pieces and check the thickest centre."
+        else -> null
+    }
+}
+
+internal enum class PhysicalProperty { RELEASES_WATER, DENSE, STARCHY, HEAT_SETTING, VOLATILE_AROMATICS, HIGH_SUGAR }
+
+// Typical raw state only. Unlisted foods have no inferred properties.
+private val physicalProperties = buildMap {
+    fun register(names: String, vararg properties: PhysicalProperty) {
+        for (name in names.split('|')) put(resolve("ingredients", name), properties.toSet())
+    }
+    register("Button Mushroom|Portobello Mushroom|Tofu|Zucchini|Tomato|Spinach", PhysicalProperty.RELEASES_WATER)
+    register("Potato|Sweet Potato", PhysicalProperty.DENSE, PhysicalProperty.STARCHY)
+    register("Carrot|Pumpkin|Broccoli|Cauliflower", PhysicalProperty.DENSE)
+    register("Mint|Basil|Coriander|Parsley|Spring Onion|Sesame Oil", PhysicalProperty.VOLATILE_AROMATICS)
+    register("Sugar|Brown Sugar", PhysicalProperty.HIGH_SUGAR)
+    register("Chicken Egg", PhysicalProperty.HEAT_SETTING)
+}
 
 internal val ingredients = buildList {
     fun addFoods(names: String, prep: Int, vararg roles: CulinaryFunction, tip: String? = null) {
@@ -34,7 +61,7 @@ internal val ingredients = buildList {
     addFoods("Garlic|Ginger", 1, AROMATIC_DEPTH, PUNGENCY, FRAGRANCE,
         tip = "Crush for a quick infusion or grate for even distribution.")
     addFoods("Onion|Red Onion", 2, PUNGENCY, SWEETNESS, AROMATIC_DEPTH, CRUNCH,
-        tip = "Keep raw for bite or soften in the pan for sweetness.")
+        tip = "Keep raw for bite or cook gently for sweetness.")
     addFoods("Cucumber|Celery|Lettuce", 1, FRESHNESS, CRUNCH, MOISTURE,
         tip = "Slice directly into the serving bowl and dress at the last moment.")
     addFoods("Cabbage|Bok Choy", 2, CRUNCH, FIBRE, FRESHNESS,
@@ -42,7 +69,7 @@ internal val ingredients = buildList {
     addFoods("Carrot|Bell Pepper", 2, SWEETNESS, COLOUR, CRUNCH, FIBRE)
     addFoods("Spinach", 1, COLOUR, FIBRE, TENDERNESS, MOISTURE)
     addFoods("Tomato", 1, ACIDITY, UMAMI, SWEETNESS, MOISTURE, COLOUR,
-        tip = "Crush some pieces in the pan for sauce and leave others intact.")
+        tip = "Crush some pieces for sauce and leave others intact.")
     addFoods("Canned Tomatoes", 0, ACIDITY, UMAMI, BODY, MOISTURE)
     addFoods("Tomato Paste", 0, UMAMI, BODY, COLOUR, ACIDITY)
     addFoods("Potato|Sweet Potato|Pumpkin", 3, BODY, CARBOHYDRATE, FIBRE)
@@ -51,7 +78,7 @@ internal val ingredients = buildList {
     addFoods("Frozen Mixed Vegetables|Frozen Corn|Frozen Peas", 0, SWEETNESS, COLOUR, FIBRE,
         tip = "Allow for cooking from frozen according to the packet.")
     addFoods("Button Mushroom|Portobello Mushroom", 2, UMAMI, CHEWINESS, MOISTURE,
-        tip = "Spread out in the pan and let moisture evaporate before adding sauce.")
+        tip = "For browning, leave room for evaporation and add sauce last.")
     addFoods("Lemon|Lime", 1, ACIDITY, FRESHNESS, FRAGRANCE,
         tip = "Use zest for aroma and juice for acidity.")
     addFoods("Apple", 1, CRUNCH, FRESHNESS, SWEETNESS, ACIDITY,
@@ -77,7 +104,7 @@ internal val ingredients = buildList {
     addFoods("All Purpose Flour|Self Rising Flour|Cornstarch", 0, THICKENING, COATING, BINDING)
     addFoods("Baking Soda|Baking Powder", 0, LIFT)
     addFoods("Sesame Seeds|Peanuts|Almonds", 0, CRUNCH, TOASTED_AROMA, FAT,
-        tip = "For toasted aroma, use roasted nuts or toast briefly in the same dry pan first.")
+        tip = "For toasted aroma, use roasted nuts.")
     addFoods("Peanut Butter", 0, RICHNESS, BODY, THICKENING, TOASTED_AROMA, PROTEIN)
     addFoods("Greek Yogurt", 0, ACIDITY, CREAMINESS, PROTEIN, BODY)
     addFoods("Milk|Cream|Coconut Milk", 0, CREAMINESS, MOISTURE, BODY)

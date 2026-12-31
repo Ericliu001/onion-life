@@ -33,6 +33,9 @@ private fun IngredientKnowledge.summary(requested: Set<CulinaryFunction>) = buil
     put("ingredient", item.ref)
     if (requested.isNotEmpty()) put("matches", functions.intersect(requested))
     put("functions", functions)
+    put("texture", food.texture)
+    put("cookingBehaviour", food.cookingBehaviour)
+    if (properties.isNotEmpty()) put("physicalProperties", properties)
     put("typicalQuantity", food.typicalQuantity)
     put("prepMinutes", prepMinutes)
     put("preparation", food.preparation)
@@ -48,29 +51,34 @@ internal fun candidates(wanted: Set<CulinaryFunction>, skip: Collection<Item>, m
     }.sortedWith(compareByDescending<IngredientKnowledge> { it.functions.intersect(wanted).size }
         .thenBy { it.prepMinutes }.thenBy { it.item.entry.name })
 
-private fun matchingMethods(settings: Settings, context: Boolean): List<Map<String, Any>> {
-    val available = settings.items("equipment")
+internal fun matchingMethods(settings: Settings, context: Boolean, selected: Collection<Item> = settings.items("ingredients")): List<MethodKnowledge> {
+    val available = settings.kitchen.available
     val benefits = settings.functions("benefits")
     return methods.filter { method ->
         method.effort <= settings.maxEffort && (benefits.isEmpty() || method.benefits.any(benefits::contains)) &&
-            (settings.number("maxCookingVessels") != 0 || Capability.PAN !in method.required) &&
-            (available.isEmpty() || method.required.isEmpty() || method.required.first() !in method.missing(available)) &&
-            (!context || method.name != "Scrambling" || settings.items("ingredients").any { it.kind == "Egg" })
-    }.sortedBy { it.missing(available).size }.map { method ->
-        val technique = method.item.entry as Technique
-        buildMap {
-            put("method", method.item.ref)
-            put("benefits", method.benefits)
-            put("effort", method.effort)
-            put("duration", technique.duration)
-            if (method.item.kind == "CookingMethod") {
-                put("heat", technique.heatLevel)
-                put("done", technique.completionIndicators)
-            }
-            put("needs", method.missing(available).map { need ->
-                capabilities.getValue(need).joinToString(" or ") { it.entry.name }
-            })
+            (settings.number("maxCookingVessels") != 0 || method.item.kind != "CookingMethod") &&
+            settings.kitchen.supports(method) &&
+            (!context || method.name != "Scrambling" || selected.any { it.kind == "Egg" })
+    }.sortedBy { it.missing(available).size }
+}
+
+private fun List<MethodKnowledge>.summaries(available: List<Item>) = map { method ->
+    val technique = method.item.entry as Technique
+    buildMap {
+        put("method", method.item.ref)
+        put("benefits", method.benefits)
+        put("requires", method.required)
+        put("effort", method.effort)
+        put("duration", technique.duration)
+        if (method.item.kind == "CookingMethod") {
+            put("transformations", method.transformations)
+            put("heat", technique.heatLevel)
+            put("precautions", technique.precautions)
+            put("done", technique.completionIndicators)
         }
+        put("needs", method.missing(available).map { need ->
+            capabilities.getValue(need).joinToString(" or ") { it.entry.name }
+        })
     }
 }
 
@@ -82,7 +90,7 @@ internal fun discover(task: String, settings: Settings): Map<String, Any> = buil
     val roles = base.flatMap { it.functions }.toSet()
     val limit = settings.number("limit") ?: if (context) 5 else 20
     if (task == "findMethods") {
-        put("methods", matchingMethods(settings, false).take(limit))
+        put("methods", matchingMethods(settings, false).take(limit).summaries(settings.kitchen.available))
         return@buildMap
     }
     val explicit = settings.functions("functions")
@@ -100,13 +108,15 @@ internal fun discover(task: String, settings: Settings): Map<String, Any> = buil
         if (prepBudget < 0) put("warning", "Estimated preparation alone exceeds the time budget.")
         put("excluded", settings.excluded.map { it.ref })
         put("limits", settings.limits + ("maxEffort" to settings.maxEffort))
-        put("equipment", settings.items("equipment").map { it.ref })
+        put("equipment", settings.kitchen.available.map { it.ref })
+        put("strictEquipment", settings.kitchen.strict)
+        put("capabilities", capabilities.filterValues { choices -> choices.any { it in settings.kitchen.available } }.keys)
         put("selected", base.map { it.summary(emptySet()) })
         remaining?.let { put("remainingIngredientSlots", it) }
         put("simplify", simplifications(base, settings) + buildList {
             add("Use existing ingredients first. Choose additions only if worth the work.")
             add("Combine compatible prep in the serving bowl.")
-            if (settings.number("maxCookingVessels") != 0) add("Reuse one pan sequentially when practical.")
+            if (settings.number("maxCookingVessels") != 0) add("Reuse equipment sequentially when practical.")
         })
     }
     put("requestedFunctions", wanted)
@@ -116,15 +126,19 @@ internal fun discover(task: String, settings: Settings): Map<String, Any> = buil
     put("coverage", "Estimated prep per serving excludes cooking. Functions describe possibilities, not guaranteed effects.")
     if (context) {
         val techniques = matchingMethods(settings, true)
-        put("methods", techniques)
-        val canBrown = techniques.any { it["heat"] != null }
-        put("guidance", guidance(roles.ifEmpty { shortlist.flatMap { it.functions }.toSet() }, canBrown).take(4).associate { it.name to it.advice })
+        put("methods", techniques.summaries(settings.kitchen.available))
+        val changes = techniques.flatMap { it.transformations }.toSet()
+        put("handling", base.mapNotNull { food ->
+            food.handling(changes)?.let { food.item.ref to it }
+        }.toMap())
+        val usePan = techniques.any { Capability.PAN in it.required }
+        put("guidance", guidance(roles.ifEmpty { shortlist.flatMap { it.functions }.toSet() }, usePan).take(4).associate { it.name to it.advice })
         put("safety", "[FoodSafetyRule: Prevent Cross-Contamination] Separate raw and ready-to-eat preparation. Check allergies separately.")
     }
 }
 
 // For an open-ended request, cover missing functions before repeating similar options.
-private fun diverse(matches: List<IngredientKnowledge>, wanted: Set<CulinaryFunction>, limit: Int) = buildList {
+internal fun diverse(matches: List<IngredientKnowledge>, wanted: Set<CulinaryFunction>, limit: Int) = buildList {
     val remaining = matches.toMutableList()
     val uncovered = wanted.toMutableSet()
     while (size < limit && remaining.isNotEmpty() && uncovered.isNotEmpty()) {

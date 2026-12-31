@@ -1,6 +1,7 @@
 package com.onionloop.cli
 
 import com.google.gson.GsonBuilder
+import com.onionloop.context.ContextEngine
 import com.onionloop.discovery.*
 import com.onionloop.evaluation.evaluate
 import com.onionloop.knowledge.*
@@ -37,7 +38,13 @@ internal fun cookingCommand(task: String, options: Map<String, String>): String 
             require(paths.size >= 2 && paths.none { it.isEmpty() }) { "Supply at least two YAML files" }
             mapOf("recipes" to paths.map { mapOf("file" to it) + analyse(it) })
         }
-        "getCookingContext", "findMethods", "findIngredients" -> discover(task, Settings(options))
+        "getCookingContext" -> if ("decision" in options) ContextEngine.context(options) else {
+            require(options.keys.none { it in setOf("file", "step", "priorities", "methods") }) {
+                "Use -Pdecision with file, step, priorities or methods"
+            }
+            discover(task, Settings(options))
+        }
+        "findMethods", "findIngredients" -> discover(task, Settings(options))
         else -> analyse(required("file"))
     }
     return when (options["format"] ?: "text") {

@@ -35,7 +35,9 @@ for a completed recipe.
 | [Vegetable: Carrot] | 300 g |
 
 ## Equipment
+- [KitchenTool: Spatula]
 - [KitchenTool: Chef's Knife]
+- [KitchenTool: Chopping Board]
 - [Cookware: Frying Pan]
 - [Appliance: Stovetop]
 
@@ -52,6 +54,7 @@ for a completed recipe.
 
 #### Kitchen Tools
 - [KitchenTool: Chef's Knife]
+- [KitchenTool: Chopping Board]
 
 #### Techniques
 - [PreparationMethod: Slicing]
@@ -75,6 +78,9 @@ Sliced carrots
 
 #### Inputs
 - [Step 1: Sliced carrots] — all
+
+#### Kitchen Tools
+- [KitchenTool: Spatula]
 
 #### Cookware
 - [Cookware: Frying Pan]

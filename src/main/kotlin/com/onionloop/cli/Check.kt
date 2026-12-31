@@ -1,6 +1,7 @@
 package com.onionloop.cli
 
 import com.onionloop.recipe.*
+import com.onionloop.knowledge.Kitchen
 import com.onionloop.catalog.Registry
 import com.onionloop.model.*
 import kotlin.math.abs
@@ -20,7 +21,9 @@ private class Inventory {
 }
 
 /** Reads the restricted heading and reference syntax in workflows/recipe/template.md. */
-internal fun checkRecipe(markdown: String) {
+internal fun checkRecipe(markdown: String, kitchen: Kitchen = Kitchen(emptyList(), false)) {
+    val techniques = mutableListOf<Item>()
+    val resources = mutableListOf<Item>()
     val summary = Inventory()
     val used = Inventory()
     val outputs = mutableSetOf<String>()
@@ -43,6 +46,10 @@ internal fun checkRecipe(markdown: String) {
         for (key in stepHeadings.intersect(referenceFields)) {
             require(key in fields) { "Step $step has an empty $key section" }
         }
+        val issues = kitchen.issues(step, techniques, resources)
+        require(issues.isEmpty()) { issues.joinToString(". ") }
+        techniques.clear()
+        resources.clear()
         stepHeadings.clear()
         outputs += "[Step $step: $output]"
         fields.clear()
@@ -118,6 +125,13 @@ internal fun checkRecipe(markdown: String) {
                 else -> "Measurements"
             }
             require(slot == expected) { "$at: $ref belongs in $expected" }
+            if (inStep) {
+                val item = Item(kind, entry)
+                when (item.group) {
+                    "methods" -> techniques += item
+                    "equipment" -> resources += item
+                }
+            }
             when (entry) {
                 is Ingredient -> {
                     val suffix = line.substringAfter(ref).trim()

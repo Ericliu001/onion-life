@@ -1,0 +1,55 @@
+name: Crispy tofu with steamed broccoli and sesame soy
+description: A light dinner for one. Contains soy and sesame. Check soy sauce for wheat.
+servings: 1
+steps:
+  - title: Prepare the tofu
+    method: Slicing
+    ingredients: {Tofu: 200 g, Canola Oil: 5 ml}
+    equipment: [Kitchen Scale, Measuring Spoon, Chef's Knife, Chopping Board]
+    minutes: 3
+    activeMinutes: 3
+    instructions: Drain firm tofu, pat dry and cut into 2 cm cubes. Rub with the oil.
+    done: The cubes have a thin sheen of oil.
+    output: Oiled tofu
+  - title: Crisp the tofu
+    method: Air Frying
+    inputs: [1]
+    equipment: [Air Fryer]
+    heat: 190 °C
+    minutes: 14
+    activeMinutes: 2
+    instructions: Arrange in a single layer. Air fry for about 14 minutes, shaking the basket halfway through. Check early as models vary.
+    done: The edges are crisp and golden and the centres are hot.
+    output: Crisp tofu
+  - title: Prepare broccoli while the tofu cooks
+    method: [Washing, Slicing]
+    ingredients: {Broccoli: 180 g}
+    equipment: [Kitchen Scale, Chef's Knife, Chopping Board]
+    startMinute: 11
+    minutes: 2
+    activeMinutes: 2
+    instructions: Wash the broccoli, cut into small even florets and slice thick stems thinly.
+    done: The florets are bite sized.
+    output: Broccoli florets
+  - title: Steam the broccoli
+    method: Microwave Steaming
+    inputs: [3]
+    ingredients: {Water: 15 ml}
+    equipment: [Microwave, Microwave Safe Bowl, Microwave Cover, Measuring Spoon]
+    heat: High power
+    startMinute: 13
+    minutes: 4
+    activeMinutes: 1
+    instructions: Add the broccoli and water to the bowl. Cover with the vent open. Microwave for 2 minutes, redistribute and heat in short bursts as needed. Let stand briefly, lift the cover away from your face and drain.
+    done: The thickest stems are tender with a little bite.
+    output: Steamed broccoli
+  - title: Season and serve
+    method: Plating
+    inputs: [2, 4]
+    ingredients: {Soy Sauce: 10 ml, Sesame Oil: 5 ml}
+    equipment: [Microwave Safe Bowl, Measuring Spoon]
+    minutes: 1
+    activeMinutes: 1
+    instructions: Drizzle soy sauce and sesame oil over the broccoli in its bowl. Top with tofu just before serving.
+    done: The tofu sits above the dressing so its edges stay crisp.
+    output: Sesame soy broccoli with crisp tofu

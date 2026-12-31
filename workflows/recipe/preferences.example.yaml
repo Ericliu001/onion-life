@@ -7,6 +7,8 @@ preferences:
 
 # Optional numeric constraints and per-serving targets. Choose values for the request.
 # constraints:
+#   equipment: [Microwave, Air Fryer]
+#   strictEquipment: false  # true requires a full list including utensils and cookware
 #   maxActiveMinutes: 10
 #   maxElapsedMinutes: 20
 #   maxIngredients: 6
@@ -14,9 +16,8 @@ preferences:
 #   maxPrepMinutes: 3
 #   maxEffort: LOW
 #   exclude: [Peanuts]
-# priorities:
-#   flavour: high
-#   cleanup: high
+# Ordered from most to least important for decision queries.
+# priorities: [FLAVOUR, LOW_EFFORT, MINIMAL_CLEANUP]
 # targets:
 #   minimumProteinGrams: 20
 #   minimumFibreGrams: 6

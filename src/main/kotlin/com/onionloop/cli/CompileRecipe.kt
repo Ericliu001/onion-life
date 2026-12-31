@@ -1,12 +1,15 @@
 package com.onionloop.cli
 
 import com.onionloop.recipe.*
+import com.onionloop.knowledge.Kitchen
 import java.io.File
 
 private val sections = mapOf("Cookware" to "Cookware", "KitchenTool" to "Kitchen Tools",
     "Appliance" to "Appliances", "Consumable" to "Consumables")
 
-internal fun compileRecipe(plan: Plan): String = with(plan) {
+internal fun compileRecipe(plan: Plan, kitchen: Kitchen = Kitchen(emptyList(), false)): String = with(plan) {
+    val conflicts = applianceConflicts()
+    require(conflicts.isEmpty()) { conflicts.joinToString(". ") }
     val totals = shoppingList()
     val resources = steps.flatMap { it.resources }.distinct()
     val markdown = buildString {
@@ -59,12 +62,12 @@ internal fun compileRecipe(plan: Plan): String = with(plan) {
             field("Output", step.output)
         }
     }
-    checkRecipe(markdown)
+    checkRecipe(markdown, kitchen)
     markdown
 }
 
-internal fun compileFile(file: File, out: File?): String {
-    val markdown = compileRecipe(parsePlan(readYaml(file)))
+internal fun compileFile(file: File, out: File?, kitchen: Kitchen): String {
+    val markdown = compileRecipe(parsePlan(readYaml(file)), kitchen)
     if (out == null) return markdown
     require(out.extension == "md" && file.canonicalFile != out.canonicalFile) { "Choose a separate .md output" }
     out.parentFile?.mkdirs()
