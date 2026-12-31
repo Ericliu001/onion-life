@@ -18,6 +18,9 @@ internal fun command(task: String, options: Map<String, String> = emptyMap()): S
     fun required(key: String) = requireNotNull(options[key]?.takeIf { it.isNotBlank() }) { "$task requires -P$key" }
     val catalogs = Registry.catalogs
     return when {
+        task == "getInventory" -> inventory(options)
+        task == "getRecipeContext" -> recipeContext(options)
+        task == "compileRecipe" -> compileFile(File(required("file")), options["out"]?.let(::File))
         task == "listCatalogs" -> catalogs.joinToString("\n") { "${it.kind}  list${it.plural}  show${it.kind}" }
         task == "checkCatalogs" -> {
             val commands = Registry::class.java.getResourceAsStream("/catalogs.txt")!!.bufferedReader().readLines()

@@ -4,7 +4,7 @@ import com.onionloop.model.Ingredient
 
 internal val whiteRice = Ingredient(
     name = "White Rice",
-    aliases = emptyList(),
+    aliases = listOf("Rice"),
     category = "Grain",
     description = "Polished rice grains",
     flavour = "Mild",

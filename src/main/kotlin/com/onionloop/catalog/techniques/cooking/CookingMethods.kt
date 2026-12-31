@@ -6,4 +6,6 @@ import com.onionloop.model.Technique
 object CookingMethods : Catalog<Technique>("CookingMethod", "CookingMethods", listOf(
     panRoasting,
     sauting,
+    scrambling,
+    stirFrying,
 ))

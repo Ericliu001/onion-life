@@ -5,4 +5,9 @@ import com.onionloop.model.Nutrition
 
 object NutritionProfiles : Catalog<Nutrition>("NutritionProfile", "NutritionProfiles", listOf(
     carrotRaw,
+    tomatoRaw,
+    chickenEggRaw,
+    whiteRiceCooked,
+    canolaOilPlain,
+    soySauceShoyu,
 ))

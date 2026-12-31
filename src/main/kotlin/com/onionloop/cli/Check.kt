@@ -9,7 +9,7 @@ private val reference = Regex("""\[([^:\[\]]+): ([^\[\]]+)]""")
 private val heading = Regex("""### Step (\d+) — (.+)""")
 private val quantity = Regex("""(\d+(?:\.\d+)?|\d+/\d+|[¼½¾])\s*([^\s]+)""")
 
-private fun amount(text: String): Pair<String, Double> {
+internal fun amount(text: String): Pair<String, Double> {
     val (number, symbol) = requireNotNull(quantity.matchEntire(text)) {
         "Expected a numeric quantity and unit, got '$text'"
     }.destructured

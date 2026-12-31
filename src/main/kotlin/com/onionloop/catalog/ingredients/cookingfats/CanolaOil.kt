@@ -4,7 +4,7 @@ import com.onionloop.model.Ingredient
 
 internal val canolaOil = Ingredient(
     name = "Canola Oil",
-    aliases = listOf("Rapeseed Oil"),
+    aliases = listOf("Rapeseed Oil", "Cooking Oil"),
     category = "CookingFat",
     description = "Neutral seed oil",
     flavour = "Mild",

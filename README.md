@@ -1,18 +1,38 @@
 # Onion Life
 
-Onion Life is a local Kotlin catalog for AI agents creating recipes. Gradle retrieves culinary
-information and checks recipe files. You choose the dish, plan the steps and write the Markdown.
+Onion Life helps agents plan recipes from independent Kotlin catalogs. The agent chooses
+the dish and writes the steps. Kotlin resolves references, combines quantities, calculates
+time and nutrition, and validates the generated Markdown.
 
 ## Start here
 
-Run commands from the repository root with JDK 17. The wrapper downloads Gradle and build
-dependencies on first use. Once cached, add `--offline` to work without a network connection.
-Use `-q` for plain text output.
+Use JDK 17 and the Gradle wrapper from the repository root. The first run downloads dependencies,
+including SnakeYAML Engine. Once cached, add `--offline`. Use `-q` for plain text.
 
-- **For a lookup**, follow the catalog example below and return the requested information.
-- **For a recipe**, follow the [recipe workflow](workflows/recipe/create-recipe.md), write
-  `recipes/<dish-slug>/recipe.md` using the [template](workflows/recipe/template.md), then
-  validate it. Use [cumin carrots](recipes/cumin-carrots/recipe.md) as a complete example.
+For a recipe request, read the [workflow](workflows/recipe/create-recipe.md). Start with the
+inventory and local preferences, then look up the chosen items together.
+
+```sh
+./gradlew -q getInventory
+./gradlew -q getRecipeContext \
+  -Pingredients="Egg,Tomato,Rice,Soy Sauce" \
+  -Pequipment="Frying Pan,Rice Cooker" \
+  -Pmethods="Scrambling,Stir Frying"
+```
+
+Write a YAML plan like [tomato and egg rice](recipes/tomato-egg-rice/recipe.yaml).
+This command regenerates the [validated recipe](recipes/tomato-egg-rice/recipe.md).
+Omit `-Pout` to preview the Markdown without writing a file.
+
+```sh
+./gradlew -q compileRecipe -Pfile=recipes/tomato-egg-rice/recipe.yaml \
+  -Pout=recipes/tomato-egg-rice/recipe.md
+```
+
+Both planning commands read the optional, Git-ignored `preferences.yaml` in the project root.
+See the [example profile](workflows/recipe/preferences.example.yaml) or select a different
+file with `-Pprofile=path/to/profile.yaml`. Preferences appear in planning output only.
+They guide the agent and do not enforce allergy or dietary restrictions.
 
 ## Find catalog entries
 
@@ -44,7 +64,7 @@ If a lookup fails, list the names again or run the show task without field filte
 valid keys. If an item is missing, choose a suitable alternative within the user's constraints
 or report the gap. Never invent references.
 
-## Write a recipe
+## Write Markdown manually
 
 1. Establish servings, allergies, dietary needs, available ingredients and equipment, time,
    budget and nutrition goals. State assumptions and clarify unresolved safety constraints.

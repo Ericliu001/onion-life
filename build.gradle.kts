@@ -10,6 +10,7 @@ repositories {
 }
 
 dependencies {
+    implementation("org.snakeyaml:snakeyaml-engine:3.0.1")
     testImplementation(kotlin("test"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -35,6 +36,10 @@ fun catalogTask(taskName: String, summary: String, vararg optionKeys: String) {
     }
 }
 
+catalogTask("getInventory", "List compact catalog inventory and preferences.", "profile")
+catalogTask("getRecipeContext", "Batch lookup for recipe planning.", "ingredients", "equipment", "methods",
+    "principles", "safety", "fields", "profile")
+catalogTask("compileRecipe", "Compile and validate recipe YAML.", "file", "out")
 catalogTask("listCatalogs", "List catalog commands and reference types.")
 catalogTask("checkCatalogs", "Validate catalog entries and command registration.")
 catalogTask("checkRecipe", "Validate recipe Markdown at -Pfile.", "file")

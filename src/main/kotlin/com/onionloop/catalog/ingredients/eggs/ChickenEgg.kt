@@ -4,7 +4,7 @@ import com.onionloop.model.Ingredient
 
 internal val chickenEgg = Ingredient(
     name = "Chicken Egg",
-    aliases = emptyList(),
+    aliases = listOf("Egg"),
     category = "Egg",
     description = "Shell egg",
     flavour = "Mild",
