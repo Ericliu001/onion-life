@@ -5,4 +5,10 @@ import com.onionloop.model.Ingredient
 
 object Spices : Catalog<Ingredient>("Spice", "Spices", listOf(
     groundCumin,
+    blackPepper,
+    paprika,
+    chiliFlakes,
+    groundCinnamon,
+    groundTurmeric,
+    curryPowder,
 ))

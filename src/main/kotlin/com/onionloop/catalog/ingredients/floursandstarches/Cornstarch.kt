@@ -4,7 +4,7 @@ import com.onionloop.model.Ingredient
 
 internal val cornstarch = Ingredient(
     name = "Cornstarch",
-    aliases = emptyList(),
+    aliases = listOf("Cornflour (Maize)", "Maize Starch"),
     category = "FlourAndStarch",
     description = "Maize starch",
     flavour = "Neutral",

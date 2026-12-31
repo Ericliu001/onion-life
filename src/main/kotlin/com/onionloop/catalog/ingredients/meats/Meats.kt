@@ -5,4 +5,11 @@ import com.onionloop.model.Ingredient
 
 object Meats : Catalog<Ingredient>("Meat", "Meats", listOf(
     chickenBreast,
+    chickenThigh,
+    groundBeef,
+    groundPork,
+    beefSteak,
+    porkChop,
+    bacon,
+    sausage,
 ))

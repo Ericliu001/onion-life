@@ -5,4 +5,13 @@ import com.onionloop.model.Ingredient
 
 object Grains : Catalog<Ingredient>("Grain", "Grains", listOf(
     brownRice,
+    whiteRice,
+    jasmineRice,
+    basmatiRice,
+    rolledOats,
+    pasta,
+    spaghetti,
+    riceNoodles,
+    bread,
+    tortilla,
 ))

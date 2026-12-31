@@ -5,4 +5,6 @@ import com.onionloop.model.Ingredient
 
 object Acidulants : Catalog<Ingredient>("Acidulant", "Acidulants", listOf(
     riceVinegar,
+    whiteVinegar,
+    appleCiderVinegar,
 ))

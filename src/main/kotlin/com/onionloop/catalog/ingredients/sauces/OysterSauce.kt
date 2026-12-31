@@ -1,0 +1,21 @@
+package com.onionloop.catalog.ingredients.sauces
+
+import com.onionloop.model.Ingredient
+
+internal val oysterSauce = Ingredient(
+    name = "Oyster Sauce",
+    aliases = emptyList(),
+    category = "Sauce",
+    description = "Thick oyster extract sauce",
+    flavour = "Sweet and salty",
+    aroma = "Marine",
+    texture = "Syrupy",
+    edibleParts = "Sauce",
+    preparation = "Stir with water",
+    cookingBehaviour = "Glazes as it reduces",
+    typicalQuantity = "10 ml per serving",
+    selection = "Sealed bottle or jar",
+    storage = "Follow label after opening",
+    precautions = "Check label for allergens",
+    notes = "Taste before adding salt",
+)

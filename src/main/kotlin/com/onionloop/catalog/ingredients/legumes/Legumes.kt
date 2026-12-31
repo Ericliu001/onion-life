@@ -5,4 +5,9 @@ import com.onionloop.model.Ingredient
 
 object Legumes : Catalog<Ingredient>("Legume", "Legumes", listOf(
     cannedChickpeas,
+    cannedKidneyBeans,
+    cannedBlackBeans,
+    cannedLentils,
+    redLentils,
+    tofu,
 ))

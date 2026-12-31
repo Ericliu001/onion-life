@@ -1,0 +1,21 @@
+package com.onionloop.catalog.ingredients.fruits
+
+import com.onionloop.model.Ingredient
+
+internal val lime = Ingredient(
+    name = "Lime",
+    aliases = emptyList(),
+    category = "Fruit",
+    description = "Green citrus",
+    flavour = "Sour",
+    aroma = "Citrusy",
+    texture = "Juicy",
+    edibleParts = "Juice and zest",
+    preparation = "Roll then halve and squeeze",
+    cookingBehaviour = "Loses fresh aroma",
+    typicalQuantity = "10 ml per serving",
+    selection = "Unbruised and fragrant",
+    storage = "Refrigerate when ripe",
+    precautions = "Wash before cutting",
+    notes = "Add juice at the end",
+)

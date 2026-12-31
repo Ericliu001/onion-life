@@ -5,4 +5,12 @@ import com.onionloop.model.Cookware
 
 object Cookwares : Catalog<Cookware>("Cookware", "Cookwares", listOf(
     fryingPan,
+    saucepan,
+    stockpot,
+    wok,
+    bakingTray,
+    bakingDish,
+    dutchOven,
+    microwaveSafeBowl,
+    steamerBasket,
 ))

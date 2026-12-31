@@ -1,0 +1,21 @@
+package com.onionloop.catalog.ingredients.spices
+
+import com.onionloop.model.Ingredient
+
+internal val paprika = Ingredient(
+    name = "Paprika",
+    aliases = emptyList(),
+    category = "Spice",
+    description = "Ground dried red peppers",
+    flavour = "Sweet",
+    aroma = "Fruity",
+    texture = "Fine",
+    edibleParts = "Powder",
+    preparation = "Stir into oil briefly",
+    cookingBehaviour = "Colours oil red",
+    typicalQuantity = "0.5 tsp per serving",
+    selection = "Sealed aromatic powder",
+    storage = "Keep airtight away from light and heat",
+    precautions = "Avoid scorching in hot oil",
+    notes = "Choose sweet paprika for mild dishes",
+)

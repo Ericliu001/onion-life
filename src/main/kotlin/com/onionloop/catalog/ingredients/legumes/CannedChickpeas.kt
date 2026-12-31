@@ -4,7 +4,7 @@ import com.onionloop.model.Ingredient
 
 internal val cannedChickpeas = Ingredient(
     name = "Canned Chickpeas",
-    aliases = emptyList(),
+    aliases = listOf("Tinned Chickpeas", "Canned Garbanzo Beans"),
     category = "Legume",
     description = "Cooked pulses in brine",
     flavour = "Nutty",

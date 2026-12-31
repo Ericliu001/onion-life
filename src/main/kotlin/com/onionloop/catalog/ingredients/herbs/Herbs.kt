@@ -5,4 +5,8 @@ import com.onionloop.model.Ingredient
 
 object Herbs : Catalog<Ingredient>("Herb", "Herbs", listOf(
     coriander,
+    parsley,
+    basil,
+    mint,
+    rosemary,
 ))

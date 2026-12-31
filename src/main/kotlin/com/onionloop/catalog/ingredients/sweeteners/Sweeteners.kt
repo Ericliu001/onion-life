@@ -5,4 +5,5 @@ import com.onionloop.model.Ingredient
 
 object Sweeteners : Catalog<Ingredient>("Sweetener", "Sweeteners", listOf(
     sugar,
+    brownSugar,
 ))

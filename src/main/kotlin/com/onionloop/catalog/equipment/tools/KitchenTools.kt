@@ -9,4 +9,13 @@ object KitchenTools : Catalog<KitchenTool>("KitchenTool", "KitchenTools", listOf
     spatula,
     measuringSpoon,
     kitchenScale,
+    mixingBowl,
+    tongs,
+    colander,
+    whisk,
+    vegetablePeeler,
+    grater,
+    measuringCup,
+    ladle,
+    kitchenThermometer,
 ))

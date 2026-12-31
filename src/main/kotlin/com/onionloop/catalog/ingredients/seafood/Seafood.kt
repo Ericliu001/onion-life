@@ -5,4 +5,7 @@ import com.onionloop.model.Ingredient
 
 object Seafood : Catalog<Ingredient>("Seafood", "Seafood", listOf(
     salmon,
+    shrimp,
+    whiteFishFillet,
+    cannedTuna,
 ))

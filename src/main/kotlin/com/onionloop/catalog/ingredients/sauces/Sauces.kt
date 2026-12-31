@@ -5,4 +5,10 @@ import com.onionloop.model.Ingredient
 
 object Sauces : Catalog<Ingredient>("Sauce", "Sauces", listOf(
     soySauce,
+    tomatoSauce,
+    tomatoPaste,
+    mayonnaise,
+    mustard,
+    oysterSauce,
+    fishSauce,
 ))

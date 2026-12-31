@@ -1,0 +1,21 @@
+package com.onionloop.catalog.ingredients.vegetables
+
+import com.onionloop.model.Ingredient
+
+internal val cabbage = Ingredient(
+    name = "Cabbage",
+    aliases = listOf("Green Cabbage"),
+    category = "Vegetable",
+    description = "Tightly packed leaves",
+    flavour = "Mildly sweet",
+    aroma = "Sulphurous",
+    texture = "Crunchy",
+    edibleParts = "Leaves",
+    preparation = "Core and shred",
+    cookingBehaviour = "Wilts but ribs stay firm longer",
+    typicalQuantity = "100 g per serving",
+    selection = "Heavy tight head",
+    storage = "Refrigerate in the crisper",
+    precautions = "Wash before cutting",
+    notes = "Shred finely for slaw",
+)

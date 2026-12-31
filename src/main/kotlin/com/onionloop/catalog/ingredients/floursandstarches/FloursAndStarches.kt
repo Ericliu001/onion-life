@@ -5,4 +5,6 @@ import com.onionloop.model.Ingredient
 
 object FloursAndStarches : Catalog<Ingredient>("FlourAndStarch", "FloursAndStarches", listOf(
     cornstarch,
+    allPurposeFlour,
+    selfRisingFlour,
 ))

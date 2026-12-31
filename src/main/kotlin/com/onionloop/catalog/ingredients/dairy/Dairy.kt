@@ -5,4 +5,10 @@ import com.onionloop.model.Ingredient
 
 object Dairy : Catalog<Ingredient>("Dairy", "Dairy", listOf(
     milk,
+    butter,
+    cheddarCheese,
+    mozzarella,
+    parmesan,
+    greekYogurt,
+    cream,
 ))

@@ -1,0 +1,21 @@
+package com.onionloop.catalog.ingredients.spices
+
+import com.onionloop.model.Ingredient
+
+internal val groundCinnamon = Ingredient(
+    name = "Ground Cinnamon",
+    aliases = emptyList(),
+    category = "Spice",
+    description = "Powdered bark",
+    flavour = "Sweet",
+    aroma = "Warm",
+    texture = "Fine",
+    edibleParts = "Powder",
+    preparation = "Mix with dry ingredients",
+    cookingBehaviour = "Infuses warm liquids",
+    typicalQuantity = "0.25 tsp per serving",
+    selection = "Sealed aromatic powder",
+    storage = "Keep airtight away from light and heat",
+    precautions = "Avoid scorching in hot oil",
+    notes = "Whisk well to avoid clumps",
+)

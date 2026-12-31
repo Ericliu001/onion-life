@@ -5,4 +5,14 @@ import com.onionloop.model.Appliance
 
 object Appliances : Catalog<Appliance>("Appliance", "Appliances", listOf(
     stovetop,
+    microwave,
+    airFryer,
+    riceCooker,
+    oven,
+    electricKettle,
+    toaster,
+    blender,
+    foodProcessor,
+    slowCooker,
+    pressureCooker,
 ))

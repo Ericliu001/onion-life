@@ -5,4 +5,5 @@ import com.onionloop.model.Ingredient
 
 object LeaveningAgents : Catalog<Ingredient>("LeaveningAgent", "LeaveningAgents", listOf(
     bakingPowder,
+    bakingSoda,
 ))

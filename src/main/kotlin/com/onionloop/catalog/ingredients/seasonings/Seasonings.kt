@@ -5,4 +5,5 @@ import com.onionloop.model.Ingredient
 
 object Seasonings : Catalog<Ingredient>("Seasoning", "Seasonings", listOf(
     salt,
+    garlicPowder,
 ))

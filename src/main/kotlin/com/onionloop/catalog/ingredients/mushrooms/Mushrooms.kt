@@ -5,4 +5,5 @@ import com.onionloop.model.Ingredient
 
 object Mushrooms : Catalog<Ingredient>("Mushroom", "Mushrooms", listOf(
     buttonMushroom,
+    portobelloMushroom,
 ))

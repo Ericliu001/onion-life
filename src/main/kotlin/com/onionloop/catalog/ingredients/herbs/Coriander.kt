@@ -4,7 +4,7 @@ import com.onionloop.model.Ingredient
 
 internal val coriander = Ingredient(
     name = "Coriander",
-    aliases = emptyList(),
+    aliases = listOf("Cilantro", "Fresh Coriander"),
     category = "Herb",
     description = "Fresh leafy herb",
     flavour = "Citrusy",

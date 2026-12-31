@@ -1,0 +1,21 @@
+package com.onionloop.catalog.ingredients.sauces
+
+import com.onionloop.model.Ingredient
+
+internal val tomatoPaste = Ingredient(
+    name = "Tomato Paste",
+    aliases = emptyList(),
+    category = "Sauce",
+    description = "Concentrated tomatoes",
+    flavour = "Rich",
+    aroma = "Tomato",
+    texture = "Dense",
+    edibleParts = "Paste",
+    preparation = "Stir into warm oil",
+    cookingBehaviour = "Darkens and sweetens",
+    typicalQuantity = "15 g per serving",
+    selection = "Sealed bottle or jar",
+    storage = "Follow label after opening",
+    precautions = "Check label for allergens",
+    notes = "Dilute for even mixing",
+)

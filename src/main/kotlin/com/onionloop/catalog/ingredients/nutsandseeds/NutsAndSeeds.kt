@@ -5,4 +5,7 @@ import com.onionloop.model.Ingredient
 
 object NutsAndSeeds : Catalog<Ingredient>("NutAndSeed", "NutsAndSeeds", listOf(
     sesameSeeds,
+    peanutButter,
+    almonds,
+    peanuts,
 ))
