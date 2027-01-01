@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.frozenLimaBeansUnprepared
 import com.onionloop.model.*
 
 internal val frozenLimaBeans = Ingredient(
     name = "Frozen Lima Beans",
     aliases = emptyList(),
     category = "Legume",
+    nutritionProfiles = listOf(frozenLimaBeansUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

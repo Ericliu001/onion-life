@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.beefSteakRaw
 import com.onionloop.model.*
 
 internal val beefSteak = Ingredient(
     name = "Beef Steak",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(beefSteakRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.eggs
 
+import com.onionloop.catalog.nutrition.chickenEggRaw
 import com.onionloop.model.*
 
 internal val chickenEgg = Ingredient(
     name = "Chicken Egg",
     aliases = listOf("Egg"),
     category = "Egg",
+    nutritionProfiles = listOf(chickenEggRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

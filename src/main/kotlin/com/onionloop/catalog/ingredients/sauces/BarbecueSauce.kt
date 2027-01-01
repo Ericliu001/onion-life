@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.barbecueSauceAsSold
 import com.onionloop.model.*
 
 internal val barbecueSauce = Ingredient(
     name = "Barbecue Sauce",
     aliases = listOf("BBQ Sauce"),
     category = "Sauce",
+    nutritionProfiles = listOf(barbecueSauceAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.nutsandseeds
 
+import com.onionloop.catalog.nutrition.nutsandseeds.flaxseedDry
 import com.onionloop.model.*
 
 internal val flaxseed = Ingredient(
     name = "Flaxseed",
     aliases = listOf("Linseed"),
     category = "NutAndSeed",
+    nutritionProfiles = listOf(flaxseedDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenCauliflowerRiceUnprepared
 import com.onionloop.model.*
 
 internal val frozenCauliflowerRice = Ingredient(
     name = "Frozen Cauliflower Rice",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenCauliflowerRiceUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.liquids
 
+import com.onionloop.catalog.nutrition.liquids.coconutMilkAsSold
 import com.onionloop.model.*
 
 internal val coconutMilk = Ingredient(
     name = "Coconut Milk",
     aliases = emptyList(),
     category = "Liquid",
+    nutritionProfiles = listOf(coconutMilkAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.NOT_APPLICABLE,

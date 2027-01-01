@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.butternutSquashRaw
 import com.onionloop.model.*
 
 internal val butternutSquash = Ingredient(
     name = "Butternut Squash",
     aliases = listOf("Butternut Pumpkin"),
     category = "Vegetable",
+    nutritionProfiles = listOf(butternutSquashRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

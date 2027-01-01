@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.groundChickenRaw
 import com.onionloop.model.*
 
 internal val groundChicken = Ingredient(
     name = "Ground Chicken",
     aliases = listOf("Chicken Mince"),
     category = "Meat",
+    nutritionProfiles = listOf(groundChickenRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

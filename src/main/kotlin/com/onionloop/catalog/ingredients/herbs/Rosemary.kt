@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.herbs
 
+import com.onionloop.catalog.nutrition.herbs.rosemaryRaw
 import com.onionloop.model.*
 
 internal val rosemary = Ingredient(
     name = "Rosemary",
     aliases = emptyList(),
     category = "Herb",
+    nutritionProfiles = listOf(rosemaryRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

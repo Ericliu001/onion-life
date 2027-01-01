@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.buckwheatDry
 import com.onionloop.model.*
 
 internal val buckwheat = Ingredient(
     name = "Buckwheat",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(buckwheatDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

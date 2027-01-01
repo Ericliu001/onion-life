@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.mushrooms
 
+import com.onionloop.catalog.nutrition.mushrooms.buttonMushroomRaw
 import com.onionloop.model.*
 
 internal val buttonMushroom = Ingredient(
     name = "Button Mushroom",
     aliases = emptyList(),
     category = "Mushroom",
+    nutritionProfiles = listOf(buttonMushroomRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

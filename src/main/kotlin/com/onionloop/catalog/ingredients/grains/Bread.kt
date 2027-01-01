@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.breadAsSold
 import com.onionloop.model.*
 
 internal val bread = Ingredient(
     name = "Bread",
     aliases = listOf("Sliced Bread"),
     category = "Grain",
+    nutritionProfiles = listOf(breadAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

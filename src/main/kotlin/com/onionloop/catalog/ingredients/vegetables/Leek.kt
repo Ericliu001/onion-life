@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.leekRaw
 import com.onionloop.model.*
 
 internal val leek = Ingredient(
     name = "Leek",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(leekRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

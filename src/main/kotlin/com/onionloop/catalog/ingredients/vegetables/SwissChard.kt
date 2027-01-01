@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.swissChardRaw
 import com.onionloop.model.*
 
 internal val swissChard = Ingredient(
     name = "Swiss Chard",
     aliases = listOf("Silverbeet"),
     category = "Vegetable",
+    nutritionProfiles = listOf(swissChardRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

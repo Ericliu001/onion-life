@@ -3,6 +3,7 @@ package com.onionloop.schema
 import com.google.gson.GsonBuilder
 import com.google.gson.ToNumberPolicy
 import com.google.gson.reflect.TypeToken
+import com.onionloop.model.Ingredient
 import com.onionloop.recipe.Item
 import com.onionloop.recipe.items
 import com.onionloop.relationships.*
@@ -25,10 +26,7 @@ private val details = buildMap<Item, Record> {
         "properties" to food.properties.names(),
         "prepMinutes" to food.prepMinutes,
         "tip" to food.tip,
-        "hasNutrition" to (food.item in nutritionByItem),
-        "nutritionUnavailableReason" to nutritionGaps[food.item],
         "portion" to portionsByItem[food.item]?.let { fields(it) },
-        "nutritionProfiles" to nutritionByItem[food.item].orEmpty().map { it.name },
     ) + planningByItem.getValue(food.item).let { plan -> mapOf(
         "keeps" to plan.keeps.name,
         "keepsOpened" to plan.keepsOpened.name,
@@ -54,7 +52,13 @@ private fun record(kind: String, name: String): Record = mapOf("kind" to kind, "
 
 internal val records = buildList {
     for (item in items) {
-        add(mapOf("kind" to item.kind) + fields(item.entry) + details[item].orEmpty())
+        val entry = item.entry
+        val row = mapOf("kind" to item.kind) + fields(entry) + details[item].orEmpty()
+        // Keep the query relation compact. Follow it with related for full panels.
+        add(if (entry is Ingredient) row + mapOf(
+            "hasNutrition" to entry.hasNutrition,
+            "nutritionProfiles" to entry.nutritionProfiles.map { it.name },
+        ) else row)
     }
     for (role in CulinaryFunction.entries) add(record("CulinaryFunction", role.name))
     for ((need, choices) in capabilities) {

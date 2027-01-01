@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.codFilletRaw
 import com.onionloop.model.*
 
 internal val codFillet = Ingredient(
     name = "Cod Fillet",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(codFilletRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

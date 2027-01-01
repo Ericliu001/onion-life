@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.bayLeafDry
 import com.onionloop.model.*
 
 internal val bayLeaf = Ingredient(
     name = "Bay Leaf",
     aliases = emptyList(),
     category = "Spice",
+    nutritionProfiles = listOf(bayLeafDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.floursandstarches
 
+import com.onionloop.catalog.nutrition.floursandstarches.allPurposeFlourDry
 import com.onionloop.model.*
 
 internal val allPurposeFlour = Ingredient(
     name = "All Purpose Flour",
     aliases = listOf("Plain Flour", "All-Purpose Flour"),
     category = "FlourAndStarch",
+    nutritionProfiles = listOf(allPurposeFlourDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

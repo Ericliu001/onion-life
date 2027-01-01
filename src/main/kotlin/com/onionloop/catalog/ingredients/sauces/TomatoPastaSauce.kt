@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.tomatoPastaSauceAsSold
 import com.onionloop.model.*
 
 internal val tomatoPastaSauce = Ingredient(
     name = "Tomato Pasta Sauce",
     aliases = listOf("Marinara Sauce"),
     category = "Sauce",
+    nutritionProfiles = listOf(tomatoPastaSauceAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

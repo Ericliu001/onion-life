@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sweeteners
 
+import com.onionloop.catalog.nutrition.sweeteners.mapleSyrupAsSold
 import com.onionloop.model.*
 
 internal val mapleSyrup = Ingredient(
     name = "Maple Syrup",
     aliases = emptyList(),
     category = "Sweetener",
+    nutritionProfiles = listOf(mapleSyrupAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

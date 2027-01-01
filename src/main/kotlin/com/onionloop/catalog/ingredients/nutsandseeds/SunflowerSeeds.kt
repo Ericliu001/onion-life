@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.nutsandseeds
 
+import com.onionloop.catalog.nutrition.nutsandseeds.sunflowerSeedsDry
 import com.onionloop.model.*
 
 internal val sunflowerSeeds = Ingredient(
     name = "Sunflower Seeds",
     aliases = emptyList(),
     category = "NutAndSeed",
+    nutritionProfiles = listOf(sunflowerSeedsDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

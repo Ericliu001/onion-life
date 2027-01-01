@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.rainbowTroutRaw
 import com.onionloop.model.*
 
 internal val rainbowTrout = Ingredient(
     name = "Rainbow Trout",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(rainbowTroutRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

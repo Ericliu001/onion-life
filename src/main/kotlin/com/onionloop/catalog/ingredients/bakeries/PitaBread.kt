@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.bakeries
 
+import com.onionloop.catalog.nutrition.bakeries.pitaBreadAsSold
 import com.onionloop.model.*
 
 internal val pitaBread = Ingredient(
     name = "Pita Bread",
     aliases = listOf("Pitta Bread"),
     category = "Bakery",
+    nutritionProfiles = listOf(pitaBreadAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

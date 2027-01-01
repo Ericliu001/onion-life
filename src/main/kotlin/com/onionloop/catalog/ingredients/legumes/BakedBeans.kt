@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.bakedBeansAsSold
 import com.onionloop.model.*
 
 internal val bakedBeans = Ingredient(
     name = "Baked Beans",
     aliases = emptyList(),
     category = "Legume",
+    nutritionProfiles = listOf(bakedBeansAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

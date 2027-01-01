@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.floursandstarches
 
+import com.onionloop.catalog.nutrition.floursandstarches.cornstarchDry
 import com.onionloop.model.*
 
 internal val cornstarch = Ingredient(
     name = "Cornstarch",
     aliases = listOf("Cornflour (Maize)", "Maize Starch"),
     category = "FlourAndStarch",
+    nutritionProfiles = listOf(cornstarchDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

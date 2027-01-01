@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.groundTurkeyRaw
 import com.onionloop.model.*
 
 internal val groundTurkey = Ingredient(
     name = "Ground Turkey",
     aliases = listOf("Turkey Mince"),
     category = "Meat",
+    nutritionProfiles = listOf(groundTurkeyRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

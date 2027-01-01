@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.celeriacRaw
 import com.onionloop.model.*
 
 internal val celeriac = Ingredient(
     name = "Celeriac",
     aliases = listOf("Celery Root"),
     category = "Vegetable",
+    nutritionProfiles = listOf(celeriacRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

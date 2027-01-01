@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedfoods
 
+import com.onionloop.catalog.nutrition.preparedfoods.frozenFrenchFriesUnprepared
 import com.onionloop.model.*
 
 internal val frozenFrenchFries = Ingredient(
     name = "Frozen French Fries",
     aliases = listOf("Frozen Chips", "Frozen Oven Chips"),
     category = "PreparedFood",
+    nutritionProfiles = listOf(frozenFrenchFriesUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.PARTIALLY_COOKED,

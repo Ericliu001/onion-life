@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.groundCorianderDry
 import com.onionloop.model.*
 
 internal val groundCoriander = Ingredient(
     name = "Ground Coriander",
     aliases = listOf("Coriander Powder"),
     category = "Spice",
+    nutritionProfiles = listOf(groundCorianderDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

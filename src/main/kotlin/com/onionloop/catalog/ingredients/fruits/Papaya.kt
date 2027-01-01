@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.papayaRaw
 import com.onionloop.model.*
 
 internal val papaya = Ingredient(
     name = "Papaya",
     aliases = listOf("Pawpaw"),
     category = "Fruit",
+    nutritionProfiles = listOf(papayaRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

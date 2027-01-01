@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.cannedSardinesDrained
 import com.onionloop.model.*
 
 internal val cannedSardines = Ingredient(
     name = "Canned Sardines",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(cannedSardinesDrained),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.frozenCookedShrimpCooked
 import com.onionloop.model.*
 
 internal val frozenCookedShrimp = Ingredient(
     name = "Frozen Cooked Shrimp",
     aliases = listOf("Frozen Cooked Prawns"),
     category = "Seafood",
+    nutritionProfiles = listOf(frozenCookedShrimpCooked),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

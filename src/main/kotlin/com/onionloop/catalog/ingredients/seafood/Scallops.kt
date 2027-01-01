@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.scallopsRaw
 import com.onionloop.model.*
 
 internal val scallops = Ingredient(
     name = "Scallops",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(scallopsRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

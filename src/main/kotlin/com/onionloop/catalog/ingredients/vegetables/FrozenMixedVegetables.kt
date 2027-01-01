@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenMixedVegetablesUnprepared
 import com.onionloop.model.*
 
 internal val frozenMixedVegetables = Ingredient(
     name = "Frozen Mixed Vegetables",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenMixedVegetablesUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.fetaCheeseAsSold
 import com.onionloop.model.*
 
 internal val fetaCheese = Ingredient(
     name = "Feta Cheese",
     aliases = listOf("Fetta"),
     category = "Dairy",
+    nutritionProfiles = listOf(fetaCheeseAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

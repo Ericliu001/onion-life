@@ -1,11 +1,14 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.limeJuice
+import com.onionloop.catalog.nutrition.fruits.limeRaw
 import com.onionloop.model.*
 
 internal val lime = Ingredient(
     name = "Lime",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(limeRaw, limeJuice),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

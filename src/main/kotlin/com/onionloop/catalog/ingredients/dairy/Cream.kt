@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.creamAsSold
 import com.onionloop.model.*
 
 internal val cream = Ingredient(
     name = "Cream",
     aliases = listOf("Heavy Cream", "Pouring Cream"),
     category = "Dairy",
+    nutritionProfiles = listOf(creamAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

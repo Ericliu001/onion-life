@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.eggplantRaw
 import com.onionloop.model.*
 
 internal val eggplant = Ingredient(
     name = "Eggplant",
     aliases = listOf("Aubergine"),
     category = "Vegetable",
+    nutritionProfiles = listOf(eggplantRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

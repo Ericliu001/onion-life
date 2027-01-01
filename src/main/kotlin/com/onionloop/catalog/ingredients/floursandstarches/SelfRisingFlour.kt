@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.floursandstarches
 
+import com.onionloop.catalog.nutrition.floursandstarches.selfRisingFlourDry
 import com.onionloop.model.*
 
 internal val selfRisingFlour = Ingredient(
     name = "Self Rising Flour",
     aliases = listOf("Self Raising Flour", "Self-Raising Flour"),
     category = "FlourAndStarch",
+    nutritionProfiles = listOf(selfRisingFlourDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

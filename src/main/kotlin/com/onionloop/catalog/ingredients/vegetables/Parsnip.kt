@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.parsnipRaw
 import com.onionloop.model.*
 
 internal val parsnip = Ingredient(
     name = "Parsnip",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(parsnipRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.salsaAsSold
 import com.onionloop.model.*
 
 internal val salsa = Ingredient(
     name = "Salsa",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(salsaAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

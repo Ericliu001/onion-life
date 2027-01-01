@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.frozenBeefPattiesUnprepared
 import com.onionloop.model.*
 
 internal val frozenBeefPatties = Ingredient(
     name = "Frozen Beef Patties",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(frozenBeefPattiesUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

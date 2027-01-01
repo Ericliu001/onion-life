@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.herbs
 
+import com.onionloop.catalog.nutrition.herbs.dillRaw
 import com.onionloop.model.*
 
 internal val dill = Ingredient(
     name = "Dill",
     aliases = emptyList(),
     category = "Herb",
+    nutritionProfiles = listOf(dillRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

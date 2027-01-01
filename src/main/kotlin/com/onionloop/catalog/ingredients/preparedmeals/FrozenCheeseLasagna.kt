@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedmeals
 
+import com.onionloop.catalog.nutrition.preparedmeals.frozenCheeseLasagnaUnprepared
 import com.onionloop.model.*
 
 internal val frozenCheeseLasagna = Ingredient(
     name = "Frozen Cheese Lasagna",
     aliases = emptyList(),
     category = "PreparedMeal",
+    nutritionProfiles = listOf(frozenCheeseLasagnaUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.goatCheeseAsSold
 import com.onionloop.model.*
 
 internal val goatCheese = Ingredient(
     name = "Goat Cheese",
     aliases = emptyList(),
     category = "Dairy",
+    nutritionProfiles = listOf(goatCheeseAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

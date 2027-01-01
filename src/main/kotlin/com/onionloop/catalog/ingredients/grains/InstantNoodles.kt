@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.instantNoodlesDry
 import com.onionloop.model.*
 
 internal val instantNoodles = Ingredient(
     name = "Instant Noodles",
     aliases = listOf("Instant Ramen"),
     category = "Grain",
+    nutritionProfiles = listOf(instantNoodlesDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.VARIABLE,

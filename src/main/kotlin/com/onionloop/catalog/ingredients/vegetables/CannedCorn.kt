@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.cannedCornDrained
 import com.onionloop.model.*
 
 internal val cannedCorn = Ingredient(
     name = "Canned Corn",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(cannedCornDrained),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

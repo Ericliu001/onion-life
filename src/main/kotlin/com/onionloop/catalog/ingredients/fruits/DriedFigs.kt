@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.driedFigsDry
 import com.onionloop.model.*
 
 internal val driedFigs = Ingredient(
     name = "Dried Figs",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(driedFigsDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

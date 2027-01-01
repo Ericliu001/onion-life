@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.porkChopRaw
 import com.onionloop.model.*
 
 internal val porkChop = Ingredient(
     name = "Pork Chop",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(porkChopRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

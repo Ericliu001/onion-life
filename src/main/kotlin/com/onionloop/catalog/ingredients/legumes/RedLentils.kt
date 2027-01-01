@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.redLentilsDry
 import com.onionloop.model.*
 
 internal val redLentils = Ingredient(
     name = "Red Lentils",
     aliases = emptyList(),
     category = "Legume",
+    nutritionProfiles = listOf(redLentilsDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.microwaveJasmineRiceCooked
 import com.onionloop.model.*
 
 internal val microwaveJasmineRice = Ingredient(
     name = "Microwave Jasmine Rice",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(microwaveJasmineRiceCooked),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

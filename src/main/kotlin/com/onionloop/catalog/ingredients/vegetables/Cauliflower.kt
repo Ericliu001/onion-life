@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.cauliflowerRaw
 import com.onionloop.model.*
 
 internal val cauliflower = Ingredient(
     name = "Cauliflower",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(cauliflowerRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

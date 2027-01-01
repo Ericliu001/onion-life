@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.chickenThighRaw
 import com.onionloop.model.*
 
 internal val chickenThigh = Ingredient(
     name = "Chicken Thigh",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(chickenThighRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

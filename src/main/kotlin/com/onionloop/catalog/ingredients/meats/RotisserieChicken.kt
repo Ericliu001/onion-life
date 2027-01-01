@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.rotisserieChickenCooked
 import com.onionloop.model.*
 
 internal val rotisserieChicken = Ingredient(
     name = "Rotisserie Chicken",
     aliases = listOf("Roast Chicken"),
     category = "Meat",
+    nutritionProfiles = listOf(rotisserieChickenCooked),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

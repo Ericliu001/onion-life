@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.curryPowderDry
 import com.onionloop.model.*
 
 internal val curryPowder = Ingredient(
     name = "Curry Powder",
     aliases = emptyList(),
     category = "Spice",
+    nutritionProfiles = listOf(curryPowderDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

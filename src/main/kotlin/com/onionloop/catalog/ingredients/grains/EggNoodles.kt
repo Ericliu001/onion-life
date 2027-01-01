@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.eggNoodlesDry
 import com.onionloop.model.*
 
 internal val eggNoodles = Ingredient(
     name = "Egg Noodles",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(eggNoodlesDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

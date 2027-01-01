@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.creamCheeseAsSold
 import com.onionloop.model.*
 
 internal val creamCheese = Ingredient(
     name = "Cream Cheese",
     aliases = emptyList(),
     category = "Dairy",
+    nutritionProfiles = listOf(creamCheeseAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

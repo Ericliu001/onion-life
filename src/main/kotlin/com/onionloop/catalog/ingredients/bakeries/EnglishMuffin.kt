@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.bakeries
 
+import com.onionloop.catalog.nutrition.bakeries.englishMuffinAsSold
 import com.onionloop.model.*
 
 internal val englishMuffin = Ingredient(
     name = "English Muffin",
     aliases = emptyList(),
     category = "Bakery",
+    nutritionProfiles = listOf(englishMuffinAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.frozenEdamameUnprepared
 import com.onionloop.model.*
 
 internal val frozenEdamame = Ingredient(
     name = "Frozen Edamame",
     aliases = listOf("Frozen Soybeans"),
     category = "Legume",
+    nutritionProfiles = listOf(frozenEdamameUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

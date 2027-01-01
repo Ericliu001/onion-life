@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.groundTurmericDry
 import com.onionloop.model.*
 
 internal val groundTurmeric = Ingredient(
     name = "Ground Turmeric",
     aliases = emptyList(),
     category = "Spice",
+    nutritionProfiles = listOf(groundTurmericDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

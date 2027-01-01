@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.parmesanAsSold
 import com.onionloop.model.*
 
 internal val parmesan = Ingredient(
     name = "Parmesan",
     aliases = emptyList(),
     category = "Dairy",
+    nutritionProfiles = listOf(parmesanAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

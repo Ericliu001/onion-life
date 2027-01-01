@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.cookingfats
 
+import com.onionloop.catalog.nutrition.cookingfats.vegetableOilAsSold
 import com.onionloop.model.*
 
 internal val vegetableOil = Ingredient(
     name = "Vegetable Oil",
     aliases = emptyList(),
     category = "CookingFat",
+    nutritionProfiles = listOf(vegetableOilAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

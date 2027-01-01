@@ -1,11 +1,14 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.jasmineRiceCooked
+import com.onionloop.catalog.nutrition.grains.jasmineRiceDry
 import com.onionloop.model.*
 
 internal val jasmineRice = Ingredient(
     name = "Jasmine Rice",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(jasmineRiceDry, jasmineRiceCooked),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

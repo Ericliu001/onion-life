@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.porkTenderloinRaw
 import com.onionloop.model.*
 
 internal val porkTenderloin = Ingredient(
     name = "Pork Tenderloin",
     aliases = listOf("Pork Fillet"),
     category = "Meat",
+    nutritionProfiles = listOf(porkTenderloinRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

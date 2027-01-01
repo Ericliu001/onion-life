@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.plainYogurtAsSold
 import com.onionloop.model.*
 
 internal val plainYogurt = Ingredient(
     name = "Plain Yogurt",
     aliases = listOf("Plain Yoghurt"),
     category = "Dairy",
+    nutritionProfiles = listOf(plainYogurtAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FERMENTED),
     cookingState = CookingState.NOT_APPLICABLE,

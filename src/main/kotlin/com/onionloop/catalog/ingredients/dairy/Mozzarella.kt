@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.mozzarellaAsSold
 import com.onionloop.model.*
 
 internal val mozzarella = Ingredient(
     name = "Mozzarella",
     aliases = emptyList(),
     category = "Dairy",
+    nutritionProfiles = listOf(mozzarellaAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.teriyakiSauceAsSold
 import com.onionloop.model.*
 
 internal val teriyakiSauce = Ingredient(
     name = "Teriyaki Sauce",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(teriyakiSauceAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

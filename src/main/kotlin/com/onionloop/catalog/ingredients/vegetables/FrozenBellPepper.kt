@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenBellPepperUnprepared
 import com.onionloop.model.*
 
 internal val frozenBellPepper = Ingredient(
     name = "Frozen Bell Pepper",
     aliases = listOf("Frozen Capsicum"),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenBellPepperUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

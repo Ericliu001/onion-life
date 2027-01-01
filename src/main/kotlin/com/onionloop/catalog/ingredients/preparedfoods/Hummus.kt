@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedfoods
 
+import com.onionloop.catalog.nutrition.preparedfoods.hummusAsSold
 import com.onionloop.model.*
 
 internal val hummus = Ingredient(
     name = "Hummus",
     aliases = listOf("Houmous"),
     category = "PreparedFood",
+    nutritionProfiles = listOf(hummusAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

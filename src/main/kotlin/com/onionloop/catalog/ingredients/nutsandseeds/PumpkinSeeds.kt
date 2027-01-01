@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.nutsandseeds
 
+import com.onionloop.catalog.nutrition.nutsandseeds.pumpkinSeedsDry
 import com.onionloop.model.*
 
 internal val pumpkinSeeds = Ingredient(
     name = "Pumpkin Seeds",
     aliases = listOf("Pepitas"),
     category = "NutAndSeed",
+    nutritionProfiles = listOf(pumpkinSeedsDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.driedThymeDry
 import com.onionloop.model.*
 
 internal val driedThyme = Ingredient(
     name = "Dried Thyme",
     aliases = emptyList(),
     category = "Spice",
+    nutritionProfiles = listOf(driedThymeDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

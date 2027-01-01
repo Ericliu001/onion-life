@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.ricottaAsSold
 import com.onionloop.model.*
 
 internal val ricotta = Ingredient(
     name = "Ricotta",
     aliases = emptyList(),
     category = "Dairy",
+    nutritionProfiles = listOf(ricottaAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

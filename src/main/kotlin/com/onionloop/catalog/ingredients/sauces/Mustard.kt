@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.mustardAsSold
 import com.onionloop.model.*
 
 internal val mustard = Ingredient(
     name = "Mustard",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(mustardAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.cantaloupeRaw
 import com.onionloop.model.*
 
 internal val cantaloupe = Ingredient(
     name = "Cantaloupe",
     aliases = listOf("Rockmelon"),
     category = "Fruit",
+    nutritionProfiles = listOf(cantaloupeRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

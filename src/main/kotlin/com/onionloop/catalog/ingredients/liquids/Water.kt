@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.liquids
 
+import com.onionloop.catalog.nutrition.liquids.waterAsSold
 import com.onionloop.model.*
 
 internal val water = Ingredient(
     name = "Water",
     aliases = emptyList(),
     category = "Liquid",
+    nutritionProfiles = listOf(waterAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

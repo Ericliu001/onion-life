@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.slicedHamAsSold
 import com.onionloop.model.*
 
 internal val slicedHam = Ingredient(
     name = "Sliced Ham",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(slicedHamAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

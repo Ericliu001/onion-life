@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.spinachRaw
 import com.onionloop.model.*
 
 internal val spinach = Ingredient(
     name = "Spinach",
     aliases = listOf("Baby Spinach"),
     category = "Vegetable",
+    nutritionProfiles = listOf(spinachRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

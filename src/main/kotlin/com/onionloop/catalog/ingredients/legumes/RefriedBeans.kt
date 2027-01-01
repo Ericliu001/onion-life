@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.refriedBeansAsSold
 import com.onionloop.model.*
 
 internal val refriedBeans = Ingredient(
     name = "Refried Beans",
     aliases = emptyList(),
     category = "Legume",
+    nutritionProfiles = listOf(refriedBeansAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.pastries
 
+import com.onionloop.catalog.nutrition.pastries.frozenPuffPastryUnprepared
 import com.onionloop.model.*
 
 internal val frozenPuffPastry = Ingredient(
     name = "Frozen Puff Pastry",
     aliases = emptyList(),
     category = "Pastry",
+    nutritionProfiles = listOf(frozenPuffPastryUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.RAW,

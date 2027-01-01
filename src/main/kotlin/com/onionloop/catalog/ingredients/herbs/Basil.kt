@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.herbs
 
+import com.onionloop.catalog.nutrition.herbs.basilRaw
 import com.onionloop.model.*
 
 internal val basil = Ingredient(
     name = "Basil",
     aliases = emptyList(),
     category = "Herb",
+    nutritionProfiles = listOf(basilRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

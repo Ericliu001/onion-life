@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.kaleRaw
 import com.onionloop.model.*
 
 internal val kale = Ingredient(
     name = "Kale",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(kaleRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

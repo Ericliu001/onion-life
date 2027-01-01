@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.tunaDrained
 import com.onionloop.model.*
 
 internal val cannedTuna = Ingredient(
     name = "Canned Tuna",
     aliases = listOf("Tinned Tuna"),
     category = "Seafood",
+    nutritionProfiles = listOf(tunaDrained),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

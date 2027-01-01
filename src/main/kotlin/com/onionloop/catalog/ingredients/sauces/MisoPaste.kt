@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.misoPasteAsSold
 import com.onionloop.model.*
 
 internal val misoPaste = Ingredient(
     name = "Miso Paste",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(misoPasteAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FERMENTED),
     cookingState = CookingState.NOT_APPLICABLE,

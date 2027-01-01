@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.tilapiaRaw
 import com.onionloop.model.*
 
 internal val tilapia = Ingredient(
     name = "Tilapia",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(tilapiaRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

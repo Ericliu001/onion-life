@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.fishSauceAsSold
 import com.onionloop.model.*
 
 internal val fishSauce = Ingredient(
     name = "Fish Sauce",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(fishSauceAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FERMENTED),
     cookingState = CookingState.NOT_APPLICABLE,

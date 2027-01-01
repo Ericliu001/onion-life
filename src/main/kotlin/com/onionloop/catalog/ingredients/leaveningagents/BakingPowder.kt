@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.leaveningagents
 
+import com.onionloop.catalog.nutrition.leaveningagents.bakingPowderDry
 import com.onionloop.model.*
 
 internal val bakingPowder = Ingredient(
     name = "Baking Powder",
     aliases = emptyList(),
     category = "LeaveningAgent",
+    nutritionProfiles = listOf(bakingPowderDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

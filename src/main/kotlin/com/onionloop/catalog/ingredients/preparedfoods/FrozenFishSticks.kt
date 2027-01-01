@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedfoods
 
+import com.onionloop.catalog.nutrition.preparedfoods.frozenFishSticksCooked
 import com.onionloop.model.*
 
 internal val frozenFishSticks = Ingredient(
     name = "Frozen Fish Sticks",
     aliases = listOf("Fish Fingers", "Frozen Fish Fingers"),
     category = "PreparedFood",
+    nutritionProfiles = listOf(frozenFishSticksCooked),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.BREADED, ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

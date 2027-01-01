@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.cannedKidneyBeansDrained
 import com.onionloop.model.*
 
 internal val cannedKidneyBeans = Ingredient(
     name = "Canned Kidney Beans",
     aliases = emptyList(),
     category = "Legume",
+    nutritionProfiles = listOf(cannedKidneyBeansDrained),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

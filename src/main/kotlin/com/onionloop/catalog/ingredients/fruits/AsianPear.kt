@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.asianPearRaw
 import com.onionloop.model.*
 
 internal val asianPear = Ingredient(
     name = "Asian Pear",
     aliases = listOf("Nashi Pear"),
     category = "Fruit",
+    nutritionProfiles = listOf(asianPearRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

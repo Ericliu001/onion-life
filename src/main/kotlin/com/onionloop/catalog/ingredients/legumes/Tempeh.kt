@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.tempehAsSold
 import com.onionloop.model.*
 
 internal val tempeh = Ingredient(
     name = "Tempeh",
     aliases = emptyList(),
     category = "Legume",
+    nutritionProfiles = listOf(tempehAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FERMENTED),
     cookingState = CookingState.VARIABLE,

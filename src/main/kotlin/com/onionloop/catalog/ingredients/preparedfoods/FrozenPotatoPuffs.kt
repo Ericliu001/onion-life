@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedfoods
 
+import com.onionloop.catalog.nutrition.preparedfoods.frozenPotatoPuffsUnprepared
 import com.onionloop.model.*
 
 internal val frozenPotatoPuffs = Ingredient(
     name = "Frozen Potato Puffs",
     aliases = listOf("Potato Gems", "Tater Tots"),
     category = "PreparedFood",
+    nutritionProfiles = listOf(frozenPotatoPuffsUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

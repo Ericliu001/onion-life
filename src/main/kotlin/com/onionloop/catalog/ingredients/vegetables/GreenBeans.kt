@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.greenBeansRaw
 import com.onionloop.model.*
 
 internal val greenBeans = Ingredient(
     name = "Green Beans",
     aliases = listOf("String Beans"),
     category = "Vegetable",
+    nutritionProfiles = listOf(greenBeansRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

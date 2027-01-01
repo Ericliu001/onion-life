@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenSpinachUnprepared
 import com.onionloop.model.*
 
 internal val frozenSpinach = Ingredient(
     name = "Frozen Spinach",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenSpinachUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

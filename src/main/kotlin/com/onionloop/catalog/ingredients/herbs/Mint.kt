@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.herbs
 
+import com.onionloop.catalog.nutrition.herbs.mintRaw
 import com.onionloop.model.*
 
 internal val mint = Ingredient(
     name = "Mint",
     aliases = emptyList(),
     category = "Herb",
+    nutritionProfiles = listOf(mintRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

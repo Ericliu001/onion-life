@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.soySauceShoyu
 import com.onionloop.model.*
 
 internal val soySauce = Ingredient(
     name = "Soy Sauce",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(soySauceShoyu),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FERMENTED),
     cookingState = CookingState.NOT_APPLICABLE,

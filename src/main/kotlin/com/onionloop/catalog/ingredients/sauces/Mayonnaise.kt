@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.mayonnaiseRegular
 import com.onionloop.model.*
 
 internal val mayonnaise = Ingredient(
     name = "Mayonnaise",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(mayonnaiseRegular),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

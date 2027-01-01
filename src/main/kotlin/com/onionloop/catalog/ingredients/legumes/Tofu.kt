@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.tofuAsSold
 import com.onionloop.model.*
 
 internal val tofu = Ingredient(
     name = "Tofu",
     aliases = listOf("Firm Tofu"),
     category = "Legume",
+    nutritionProfiles = listOf(tofuAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

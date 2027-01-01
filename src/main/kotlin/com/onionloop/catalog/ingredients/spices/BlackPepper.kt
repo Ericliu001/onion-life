@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.blackPepperDry
 import com.onionloop.model.*
 
 internal val blackPepper = Ingredient(
     name = "Black Pepper",
     aliases = listOf("Ground Black Pepper"),
     category = "Spice",
+    nutritionProfiles = listOf(blackPepperDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

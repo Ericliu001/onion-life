@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.tahiniAsSold
 import com.onionloop.model.*
 
 internal val tahini = Ingredient(
     name = "Tahini",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(tahiniAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

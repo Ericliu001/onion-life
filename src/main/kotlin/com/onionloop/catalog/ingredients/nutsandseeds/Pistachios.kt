@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.nutsandseeds
 
+import com.onionloop.catalog.nutrition.nutsandseeds.pistachiosDry
 import com.onionloop.model.*
 
 internal val pistachios = Ingredient(
     name = "Pistachios",
     aliases = emptyList(),
     category = "NutAndSeed",
+    nutritionProfiles = listOf(pistachiosDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

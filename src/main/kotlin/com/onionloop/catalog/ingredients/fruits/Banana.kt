@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.bananaRaw
 import com.onionloop.model.*
 
 internal val banana = Ingredient(
     name = "Banana",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(bananaRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

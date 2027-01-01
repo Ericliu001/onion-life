@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.worcestershireSauceAsSold
 import com.onionloop.model.*
 
 internal val worcestershireSauce = Ingredient(
     name = "Worcestershire Sauce",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(worcestershireSauceAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

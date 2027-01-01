@@ -1,7 +1,7 @@
 package com.onionloop.recipe
 
 import com.onionloop.relationships.CulinaryFunction
-import com.onionloop.relationships.nutritionByItem
+import com.onionloop.model.Ingredient
 import com.onionloop.model.Nutrition
 import com.onionloop.model.NutritionBasis
 import com.google.gson.Strictness
@@ -232,7 +232,7 @@ internal fun parsePlan(data: Fields): Plan {
     }
     val profiles = data.mapOfItems("profiles").toMutableMap()
     for ((item, state) in data.mapOfItems("states")) {
-        val profile = nutritionByItem[item].orEmpty().singleOrNull {
+        val profile = (item.entry as Ingredient).nutritionProfiles.singleOrNull {
             it.state.equals(state, ignoreCase = true)
         }
         require(profile != null && (item !in profiles || profiles[item] == profile.name)) {

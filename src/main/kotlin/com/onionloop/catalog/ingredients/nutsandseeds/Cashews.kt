@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.nutsandseeds
 
+import com.onionloop.catalog.nutrition.nutsandseeds.cashewsDry
 import com.onionloop.model.*
 
 internal val cashews = Ingredient(
     name = "Cashews",
     aliases = emptyList(),
     category = "NutAndSeed",
+    nutritionProfiles = listOf(cashewsDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

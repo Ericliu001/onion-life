@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.pankoDry
 import com.onionloop.model.*
 
 internal val panko = Ingredient(
     name = "Panko",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(pankoDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,
