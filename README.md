@@ -15,6 +15,7 @@ Use JDK 17 and the Gradle wrapper from the repository root.
 ./gradlew -q listWorkflows -Pquery=flavour -Pformat=json
 ./gradlew -q showWorkflow -Pname=RequestToDish
 ./gradlew -q showWorkflow -Pname=DishToRecipe
+./gradlew -q showWorkflow -Pname=RequestToMealPlan
 ```
 
 Search matches names and summaries case-insensitively. Use the exact listed
@@ -27,6 +28,8 @@ name-to-summary object or a Markdown string respectively.
 - [DishToRecipe](workflows/recipe/dish-to-recipe.md) takes a concept or a
   direct request and produces a validated recipe. Start here for a known dish.
   See the [example plan](recipes/tomato-egg-rice/recipe.json).
+- [RequestToMealPlan](workflows/recipe/request-to-meal-plan.md) guides the agent in planning
+  several days of meals, by batch cooking or a different dish each day, without wasting food.
 
 ## Catalog commands
 
