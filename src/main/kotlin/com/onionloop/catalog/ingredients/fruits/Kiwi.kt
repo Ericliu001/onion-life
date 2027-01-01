@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.kiwiRaw
 import com.onionloop.model.*
 
 internal val kiwi = Ingredient(
     name = "Kiwi",
     aliases = listOf("Kiwifruit"),
     category = "Fruit",
+    nutritionProfiles = listOf(kiwiRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

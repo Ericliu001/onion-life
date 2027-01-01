@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.hoisinSauceAsSold
 import com.onionloop.model.*
 
 internal val hoisinSauce = Ingredient(
     name = "Hoisin Sauce",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(hoisinSauceAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.mandarinRaw
 import com.onionloop.model.*
 
 internal val mandarin = Ingredient(
     name = "Mandarin",
     aliases = listOf("Tangerine"),
     category = "Fruit",
+    nutritionProfiles = listOf(mandarinRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

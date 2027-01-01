@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.brieAsSold
 import com.onionloop.model.*
 
 internal val brie = Ingredient(
     name = "Brie",
     aliases = emptyList(),
     category = "Dairy",
+    nutritionProfiles = listOf(brieAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

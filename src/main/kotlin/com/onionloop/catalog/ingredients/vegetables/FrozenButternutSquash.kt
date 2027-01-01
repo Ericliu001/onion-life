@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenButternutSquashUnprepared
 import com.onionloop.model.*
 
 internal val frozenButternutSquash = Ingredient(
     name = "Frozen Butternut Squash",
     aliases = listOf("Frozen Butternut Pumpkin"),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenButternutSquashUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.jalapenoRaw
 import com.onionloop.model.*
 
 internal val jalapeno = Ingredient(
     name = "Jalapeno",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(jalapenoRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

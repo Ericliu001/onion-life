@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.groundNutmegDry
 import com.onionloop.model.*
 
 internal val groundNutmeg = Ingredient(
     name = "Ground Nutmeg",
     aliases = emptyList(),
     category = "Spice",
+    nutritionProfiles = listOf(groundNutmegDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

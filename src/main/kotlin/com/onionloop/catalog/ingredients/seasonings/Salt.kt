@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seasonings
 
+import com.onionloop.catalog.nutrition.seasonings.saltAsSold
 import com.onionloop.model.*
 
 internal val salt = Ingredient(
     name = "Salt",
     aliases = emptyList(),
     category = "Seasoning",
+    nutritionProfiles = listOf(saltAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

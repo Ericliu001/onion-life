@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.carrotRaw
 import com.onionloop.model.*
 
 internal val carrot = Ingredient(
     name = "Carrot",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(carrotRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

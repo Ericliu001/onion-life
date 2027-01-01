@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedfoods
 
+import com.onionloop.catalog.nutrition.preparedfoods.frozenPotatoWedgesUnprepared
 import com.onionloop.model.*
 
 internal val frozenPotatoWedges = Ingredient(
     name = "Frozen Potato Wedges",
     aliases = emptyList(),
     category = "PreparedFood",
+    nutritionProfiles = listOf(frozenPotatoWedgesUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

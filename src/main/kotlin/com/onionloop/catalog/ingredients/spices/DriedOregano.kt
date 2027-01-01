@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.driedOreganoDry
 import com.onionloop.model.*
 
 internal val driedOregano = Ingredient(
     name = "Dried Oregano",
     aliases = emptyList(),
     category = "Spice",
+    nutritionProfiles = listOf(driedOreganoDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

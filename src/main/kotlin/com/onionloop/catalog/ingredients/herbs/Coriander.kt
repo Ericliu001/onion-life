@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.herbs
 
+import com.onionloop.catalog.nutrition.herbs.corianderRaw
 import com.onionloop.model.*
 
 internal val coriander = Ingredient(
     name = "Coriander",
     aliases = listOf("Coriander Leaves", "Cilantro", "Fresh Coriander"),
     category = "Herb",
+    nutritionProfiles = listOf(corianderRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

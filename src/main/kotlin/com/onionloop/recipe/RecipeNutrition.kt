@@ -1,6 +1,5 @@
 package com.onionloop.recipe
 
-import com.onionloop.catalog.nutrition.*
 import com.onionloop.model.Nutrition
 import java.math.BigDecimal
 import com.onionloop.relationships.*
@@ -52,13 +51,15 @@ internal fun Plan.calculateNutrition(totals: Map<Item, Total> = shoppingList()):
     val gaps = mutableListOf<String>()
     for ((item, total) in totals) {
         val name = item.entry.name
-        val candidates = nutritionByItem[item].orEmpty()
-        val explicit = profiles[item]?.let { NutritionProfiles[it] }
-        require(explicit == null || explicit in candidates) { "Wrong profile for $name" }
+        val ingredient = item.entry as Ingredient
+        val candidates = ingredient.nutritionProfiles
+        val explicit = profiles[item]?.let { requested ->
+            requireNotNull(candidates.singleOrNull { it.name == requested }) { "Wrong profile for $name: $requested" }
+        }
         val profile = labels[item] ?: explicit ?: candidates.singleOrNull()?.takeIf {
             // Prepared weights must be requested explicitly for products sold uncooked.
             it.state !in setOf("Roasted", "Boiled", "Cooked") ||
-                (item.entry as Ingredient).cookingState == CookingState.FULLY_COOKED
+                ingredient.cookingState == CookingState.FULLY_COOKED
         }
         val override = weights[item]?.let {
             val (unit, mass) = amount(it)

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.sweetCornRaw
 import com.onionloop.model.*
 
 internal val sweetCorn = Ingredient(
     name = "Sweet Corn",
     aliases = listOf("Corn on the Cob"),
     category = "Vegetable",
+    nutritionProfiles = listOf(sweetCornRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

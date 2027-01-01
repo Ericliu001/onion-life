@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.mungBeanSproutsRaw
 import com.onionloop.model.*
 
 internal val mungBeanSprouts = Ingredient(
     name = "Mung Bean Sprouts",
     aliases = listOf("Bean Sprouts"),
     category = "Vegetable",
+    nutritionProfiles = listOf(mungBeanSproutsRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenStirFryVegetablesUnprepared
 import com.onionloop.model.*
 
 internal val frozenStirFryVegetables = Ingredient(
     name = "Frozen Stir Fry Vegetables",
     aliases = listOf("Frozen Stir-Fry Mix"),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenStirFryVegetablesUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

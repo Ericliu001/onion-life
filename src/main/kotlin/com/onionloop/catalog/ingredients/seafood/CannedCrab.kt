@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.cannedCrabAsSold
 import com.onionloop.model.*
 
 internal val cannedCrab = Ingredient(
     name = "Canned Crab",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(cannedCrabAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

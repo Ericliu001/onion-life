@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.pomegranateRaw
 import com.onionloop.model.*
 
 internal val pomegranate = Ingredient(
     name = "Pomegranate",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(pomegranateRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

@@ -204,14 +204,17 @@ zero. Never report a partial nutrient sum as a meal total.
 - Define a value in its own Kotlin file under `src/main/kotlin/com/onionloop/catalog/`.
   Register it in the corresponding catalog's ordered list. Keep names unique within that catalog.
 - Use the existing models in `model/`. Ingredient categories share Ingredient and method categories share
-  Technique. Keep catalog entries independent.
-  Maintain ingredient, method and principle relationships in `relationships/` and
-  nutrition mappings or documented gaps in `relationships/Nutrition.kt`.
+  Technique. Maintain culinary relationships in `relationships/`.
+- Attach nutrition records directly in the ingredient definition, for example
+  `nutritionProfiles = listOf(whiteRiceDry, whiteRiceCooked)`. Each state must be unique.
+  For a food without data, set `nutritionProfiles = emptyList()` and provide a nonblank
+  `nutritionUnavailableReason`. The NutritionProfile catalog is derived automatically.
+  Kotlin callers can access `chickenEgg.nutritionProfiles` directly.
   Add sourced count or volume equivalents in `relationships/Portions.kt` when available.
   Every ingredient needs an entry in `relationships/Planning.kt`.
 - List each recipe in `catalog/recipes/` so that `query` can find it. Keep its portions, time
   and perishables in step with the recipe file.
-- For a new catalog, add its object to Registry and its singular and plural tokens to
+- For a new catalog, register ingredient catalogs in `ingredientCatalogs` and other catalogs in `Registry.catalogs` and its singular and plural tokens to
   `src/main/resources/catalogs.txt` in the same order. Gradle registers both commands from that file.
 - Include sources for nutrition and safety data. Record the food state, reference mass and units
   for each micronutrient. Check the jurisdiction and review date of safety advice.

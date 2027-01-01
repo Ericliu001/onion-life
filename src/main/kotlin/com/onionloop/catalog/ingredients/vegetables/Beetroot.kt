@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.beetrootRaw
 import com.onionloop.model.*
 
 internal val beetroot = Ingredient(
     name = "Beetroot",
     aliases = listOf("Beet"),
     category = "Vegetable",
+    nutritionProfiles = listOf(beetrootRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

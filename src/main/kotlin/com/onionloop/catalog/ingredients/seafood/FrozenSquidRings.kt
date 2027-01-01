@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.frozenSquidRingsUnprepared
 import com.onionloop.model.*
 
 internal val frozenSquidRings = Ingredient(
     name = "Frozen Squid Rings",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(frozenSquidRingsUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

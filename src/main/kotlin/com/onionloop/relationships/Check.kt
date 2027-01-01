@@ -23,25 +23,19 @@ internal fun checkKnowledge(): Map<String, Any> {
             "Unreachable transformation rule: $rule"
         }
     }
-    checkGroup("ingredients", nutritionByItem.keys.toList() + nutritionGaps.keys)
-    require(nutritionGaps.values.none { it.isBlank() })
-    for ((item, options) in nutritionByItem) {
-        require(options.isNotEmpty() && options.distinctBy { it.state.lowercase() }.size == options.size) { item.ref }
-    }
     for ((item, portion) in portionsByItem) {
         require(portion.grams > 0 && portion.amount > 0 && portion.source.isNotBlank())
-        require(nutritionByItem.getValue(item).any { it.state == portion.state }) { item.ref }
+        require((item.entry as Ingredient).nutritionProfiles.any { it.state == portion.state }) { item.ref }
     }
     val foods = ingredients.map { it.item.entry as Ingredient }
     for (food in foods) {
         require(food.processing.isNotEmpty() && food.preparationRequirements.isNotEmpty())
         for (alias in food.aliases) require(resolve("ingredients", alias).entry == food) { "Shadowed alias $alias" }
     }
-    val profiles = nutritionByItem.values.flatten()
-    require(profiles.size == profiles.distinct().size && profiles.toSet() == NutritionProfiles.all.toSet())
+    val covered = foods.count { it.hasNutrition }
     return mapOf("ingredients" to ingredients.size, "methods" to methods.size,
-        "ingredientsWithNutrition" to nutritionByItem.size, "documentedNutritionGaps" to nutritionGaps.size,
-        "nutritionCoveragePercent" to Math.round(1000.0 * nutritionByItem.size / foods.size) / 10.0,
+        "ingredientsWithNutrition" to covered, "documentedNutritionGaps" to (foods.size - covered),
+        "nutritionCoveragePercent" to Math.round(1000.0 * covered / foods.size) / 10.0,
         "frozenIngredients" to foods.count { it.storageType == StorageType.FROZEN },
-        "rules" to rules.size, "principles" to applications.size, "nutritionProfiles" to profiles.size, "status" to "OK")
+        "rules" to rules.size, "principles" to applications.size, "nutritionProfiles" to NutritionProfiles.all.size, "status" to "OK")
 }

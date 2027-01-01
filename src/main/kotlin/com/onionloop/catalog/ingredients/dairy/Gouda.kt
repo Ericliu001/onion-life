@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.goudaAsSold
 import com.onionloop.model.*
 
 internal val gouda = Ingredient(
     name = "Gouda",
     aliases = emptyList(),
     category = "Dairy",
+    nutritionProfiles = listOf(goudaAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

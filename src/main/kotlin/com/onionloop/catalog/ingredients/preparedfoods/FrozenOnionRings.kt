@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedfoods
 
+import com.onionloop.catalog.nutrition.preparedfoods.frozenOnionRingsUnprepared
 import com.onionloop.model.*
 
 internal val frozenOnionRings = Ingredient(
     name = "Frozen Onion Rings",
     aliases = emptyList(),
     category = "PreparedFood",
+    nutritionProfiles = listOf(frozenOnionRingsUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.BREADED, ProcessingType.PREPARED),
     cookingState = CookingState.PARTIALLY_COOKED,

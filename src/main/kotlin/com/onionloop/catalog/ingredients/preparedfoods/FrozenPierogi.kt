@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedfoods
 
+import com.onionloop.catalog.nutrition.preparedfoods.frozenPierogiUnprepared
 import com.onionloop.model.*
 
 internal val frozenPierogi = Ingredient(
     name = "Frozen Pierogi",
     aliases = emptyList(),
     category = "PreparedFood",
+    nutritionProfiles = listOf(frozenPierogiUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

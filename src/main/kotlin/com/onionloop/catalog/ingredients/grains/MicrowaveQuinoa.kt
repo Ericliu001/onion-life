@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.microwaveQuinoaCooked
 import com.onionloop.model.*
 
 internal val microwaveQuinoa = Ingredient(
     name = "Microwave Quinoa",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(microwaveQuinoaCooked),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.legumes
 
+import com.onionloop.catalog.nutrition.legumes.cannedLentilsDrained
 import com.onionloop.model.*
 
 internal val cannedLentils = Ingredient(
     name = "Canned Lentils",
     aliases = emptyList(),
     category = "Legume",
+    nutritionProfiles = listOf(cannedLentilsDrained),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

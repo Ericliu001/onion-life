@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.datesDry
 import com.onionloop.model.*
 
 internal val dates = Ingredient(
     name = "Dates",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(datesDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.cookedChickenBreastCooked
 import com.onionloop.model.*
 
 internal val cookedChickenBreast = Ingredient(
     name = "Cooked Chicken Breast",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(cookedChickenBreastCooked),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

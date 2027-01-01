@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.bulgurDry
 import com.onionloop.model.*
 
 internal val bulgur = Ingredient(
     name = "Bulgur",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(bulgurDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.dairy
 
+import com.onionloop.catalog.nutrition.dairy.butterAsSold
 import com.onionloop.model.*
 
 internal val butter = Ingredient(
     name = "Butter",
     aliases = emptyList(),
     category = "Dairy",
+    nutritionProfiles = listOf(butterAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sauces
 
+import com.onionloop.catalog.nutrition.sauces.cannedTomatoSauceAsSold
 import com.onionloop.model.*
 
 internal val cannedTomatoSauce = Ingredient(
     name = "Canned Tomato Sauce",
     aliases = emptyList(),
     category = "Sauce",
+    nutritionProfiles = listOf(cannedTomatoSauceAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.NOT_APPLICABLE,

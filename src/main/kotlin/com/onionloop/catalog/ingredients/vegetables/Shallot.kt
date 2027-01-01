@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.shallotRaw
 import com.onionloop.model.*
 
 internal val shallot = Ingredient(
     name = "Shallot",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(shallotRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

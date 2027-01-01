@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.breadcrumbsDry
 import com.onionloop.model.*
 
 internal val breadcrumbs = Ingredient(
     name = "Breadcrumbs",
     aliases = listOf("Bread Crumbs"),
     category = "Grain",
+    nutritionProfiles = listOf(breadcrumbsDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

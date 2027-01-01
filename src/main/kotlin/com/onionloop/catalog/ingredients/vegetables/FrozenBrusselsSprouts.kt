@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenBrusselsSproutsUnprepared
 import com.onionloop.model.*
 
 internal val frozenBrusselsSprouts = Ingredient(
     name = "Frozen Brussels Sprouts",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenBrusselsSproutsUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

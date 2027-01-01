@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.bakeries
 
+import com.onionloop.catalog.nutrition.bakeries.frozenWafflesUnprepared
 import com.onionloop.model.*
 
 internal val frozenWaffles = Ingredient(
     name = "Frozen Waffles",
     aliases = emptyList(),
     category = "Bakery",
+    nutritionProfiles = listOf(frozenWafflesUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

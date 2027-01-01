@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.soups
 
+import com.onionloop.catalog.nutrition.soups.preparedVegetableSoupAsSold
 import com.onionloop.model.*
 
 internal val preparedVegetableSoup = Ingredient(
     name = "Prepared Vegetable Soup",
     aliases = emptyList(),
     category = "Soup",
+    nutritionProfiles = listOf(preparedVegetableSoupAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

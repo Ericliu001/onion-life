@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.nutsandseeds
 
+import com.onionloop.catalog.nutrition.nutsandseeds.walnutsDry
 import com.onionloop.model.*
 
 internal val walnuts = Ingredient(
     name = "Walnuts",
     aliases = emptyList(),
     category = "NutAndSeed",
+    nutritionProfiles = listOf(walnutsDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

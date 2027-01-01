@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.frozenChickenWingsUnprepared
 import com.onionloop.model.*
 
 internal val frozenChickenWings = Ingredient(
     name = "Frozen Chicken Wings",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(frozenChickenWingsUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.sweeteners
 
+import com.onionloop.catalog.nutrition.sweeteners.brownSugarAsSold
 import com.onionloop.model.*
 
 internal val brownSugar = Ingredient(
     name = "Brown Sugar",
     aliases = emptyList(),
     category = "Sweetener",
+    nutritionProfiles = listOf(brownSugarAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

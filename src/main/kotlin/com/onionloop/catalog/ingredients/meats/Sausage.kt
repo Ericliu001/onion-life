@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.sausageRaw
 import com.onionloop.model.*
 
 internal val sausage = Ingredient(
     name = "Sausage",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(sausageRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.RAW,

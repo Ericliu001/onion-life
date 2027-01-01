@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.plantmilks
 
+import com.onionloop.catalog.nutrition.plantmilks.almondMilkAsSold
 import com.onionloop.model.*
 
 internal val almondMilk = Ingredient(
     name = "Almond Milk",
     aliases = emptyList(),
     category = "PlantMilk",
+    nutritionProfiles = listOf(almondMilkAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

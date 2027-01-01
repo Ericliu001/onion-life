@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.bakeries
 
+import com.onionloop.catalog.nutrition.bakeries.burgerBunAsSold
 import com.onionloop.model.*
 
 internal val burgerBun = Ingredient(
     name = "Burger Bun",
     aliases = emptyList(),
     category = "Bakery",
+    nutritionProfiles = listOf(burgerBunAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

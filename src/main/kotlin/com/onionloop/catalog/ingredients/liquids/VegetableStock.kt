@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.liquids
 
+import com.onionloop.catalog.nutrition.liquids.vegetableStockAsSold
 import com.onionloop.model.*
 
 internal val vegetableStock = Ingredient(
     name = "Vegetable Stock",
     aliases = listOf("Vegetable Broth"),
     category = "Liquid",
+    nutritionProfiles = listOf(vegetableStockAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

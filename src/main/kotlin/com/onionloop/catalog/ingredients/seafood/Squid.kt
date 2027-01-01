@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.squidRaw
 import com.onionloop.model.*
 
 internal val squid = Ingredient(
     name = "Squid",
     aliases = listOf("Calamari"),
     category = "Seafood",
+    nutritionProfiles = listOf(squidRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

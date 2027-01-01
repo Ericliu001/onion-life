@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seasonings
 
+import com.onionloop.catalog.nutrition.seasonings.garlicPowderDry
 import com.onionloop.model.*
 
 internal val garlicPowder = Ingredient(
     name = "Garlic Powder",
     aliases = emptyList(),
     category = "Seasoning",
+    nutritionProfiles = listOf(garlicPowderDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

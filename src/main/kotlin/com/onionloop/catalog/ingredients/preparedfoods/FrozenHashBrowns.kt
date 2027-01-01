@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.preparedfoods
 
+import com.onionloop.catalog.nutrition.preparedfoods.frozenHashBrownsUnprepared
 import com.onionloop.model.*
 
 internal val frozenHashBrowns = Ingredient(
     name = "Frozen Hash Browns",
     aliases = emptyList(),
     category = "PreparedFood",
+    nutritionProfiles = listOf(frozenHashBrownsUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.cranberriesRaw
 import com.onionloop.model.*
 
 internal val cranberries = Ingredient(
     name = "Cranberries",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(cranberriesRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

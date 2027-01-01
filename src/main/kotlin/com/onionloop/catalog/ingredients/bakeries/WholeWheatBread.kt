@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.bakeries
 
+import com.onionloop.catalog.nutrition.bakeries.wholeWheatBreadAsSold
 import com.onionloop.model.*
 
 internal val wholeWheatBread = Ingredient(
     name = "Whole Wheat Bread",
     aliases = listOf("Wholemeal Bread"),
     category = "Bakery",
+    nutritionProfiles = listOf(wholeWheatBreadAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.snowPeasRaw
 import com.onionloop.model.*
 
 internal val snowPeas = Ingredient(
     name = "Snow Peas",
     aliases = listOf("Mangetout"),
     category = "Vegetable",
+    nutritionProfiles = listOf(snowPeasRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

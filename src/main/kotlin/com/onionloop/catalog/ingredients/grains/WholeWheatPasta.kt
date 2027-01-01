@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.wholeWheatPastaDry
 import com.onionloop.model.*
 
 internal val wholeWheatPasta = Ingredient(
     name = "Whole Wheat Pasta",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(wholeWheatPastaDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.instantMashedPotatoesDry
 import com.onionloop.model.*
 
 internal val instantMashedPotatoes = Ingredient(
     name = "Instant Mashed Potatoes",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(instantMashedPotatoesDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.VARIABLE,

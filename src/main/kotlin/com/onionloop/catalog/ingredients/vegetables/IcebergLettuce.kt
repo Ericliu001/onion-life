@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.icebergLettuceRaw
 import com.onionloop.model.*
 
 internal val icebergLettuce = Ingredient(
     name = "Iceberg Lettuce",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(icebergLettuceRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

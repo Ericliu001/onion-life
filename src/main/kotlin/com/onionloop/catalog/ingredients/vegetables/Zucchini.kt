@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.zucchiniRaw
 import com.onionloop.model.*
 
 internal val zucchini = Ingredient(
     name = "Zucchini",
     aliases = listOf("Courgette"),
     category = "Vegetable",
+    nutritionProfiles = listOf(zucchiniRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

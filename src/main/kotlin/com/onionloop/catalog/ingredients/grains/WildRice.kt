@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.wildRiceDry
 import com.onionloop.model.*
 
 internal val wildRice = Ingredient(
     name = "Wild Rice",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(wildRiceDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.tortillaAsSold
 import com.onionloop.model.*
 
 internal val tortilla = Ingredient(
     name = "Tortilla",
     aliases = listOf("Wrap"),
     category = "Grain",
+    nutritionProfiles = listOf(tortillaAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.prunesDry
 import com.onionloop.model.*
 
 internal val prunes = Ingredient(
     name = "Prunes",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(prunesDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

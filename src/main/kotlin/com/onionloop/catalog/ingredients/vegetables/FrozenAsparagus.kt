@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenAsparagusUnprepared
 import com.onionloop.model.*
 
 internal val frozenAsparagus = Ingredient(
     name = "Frozen Asparagus",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenAsparagusUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

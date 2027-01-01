@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.arugulaRaw
 import com.onionloop.model.*
 
 internal val arugula = Ingredient(
     name = "Arugula",
     aliases = listOf("Rocket"),
     category = "Vegetable",
+    nutritionProfiles = listOf(arugulaRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

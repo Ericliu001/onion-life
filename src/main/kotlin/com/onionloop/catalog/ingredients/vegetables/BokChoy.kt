@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.bokChoyRaw
 import com.onionloop.model.*
 
 internal val bokChoy = Ingredient(
     name = "Bok Choy",
     aliases = listOf("Pak Choi"),
     category = "Vegetable",
+    nutritionProfiles = listOf(bokChoyRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

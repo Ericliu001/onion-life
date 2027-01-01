@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.riceVermicelliDry
 import com.onionloop.model.*
 
 internal val riceVermicelli = Ingredient(
     name = "Rice Vermicelli",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(riceVermicelliDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

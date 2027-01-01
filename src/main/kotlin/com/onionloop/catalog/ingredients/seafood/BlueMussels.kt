@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.blueMusselsRaw
 import com.onionloop.model.*
 
 internal val blueMussels = Ingredient(
     name = "Blue Mussels",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(blueMusselsRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.chiliFlakesDry
 import com.onionloop.model.*
 
 internal val chiliFlakes = Ingredient(
     name = "Chili Flakes",
     aliases = listOf("Chilli Flakes"),
     category = "Spice",
+    nutritionProfiles = listOf(chiliFlakesDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

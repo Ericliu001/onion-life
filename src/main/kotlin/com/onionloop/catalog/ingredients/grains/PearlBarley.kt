@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.pearlBarleyDry
 import com.onionloop.model.*
 
 internal val pearlBarley = Ingredient(
     name = "Pearl Barley",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(pearlBarleyDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.herbs
 
+import com.onionloop.catalog.nutrition.herbs.chivesRaw
 import com.onionloop.model.*
 
 internal val chives = Ingredient(
     name = "Chives",
     aliases = emptyList(),
     category = "Herb",
+    nutritionProfiles = listOf(chivesRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

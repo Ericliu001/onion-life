@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.frozenRaspberriesUnprepared
 import com.onionloop.model.*
 
 internal val frozenRaspberries = Ingredient(
     name = "Frozen Raspberries",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(frozenRaspberriesUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.VARIABLE,

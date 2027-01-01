@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.romaineLettuceRaw
 import com.onionloop.model.*
 
 internal val romaineLettuce = Ingredient(
     name = "Romaine Lettuce",
     aliases = listOf("Cos Lettuce"),
     category = "Vegetable",
+    nutritionProfiles = listOf(romaineLettuceRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

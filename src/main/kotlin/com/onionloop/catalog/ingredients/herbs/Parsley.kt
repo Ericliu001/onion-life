@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.herbs
 
+import com.onionloop.catalog.nutrition.herbs.parsleyRaw
 import com.onionloop.model.*
 
 internal val parsley = Ingredient(
     name = "Parsley",
     aliases = emptyList(),
     category = "Herb",
+    nutritionProfiles = listOf(parsleyRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

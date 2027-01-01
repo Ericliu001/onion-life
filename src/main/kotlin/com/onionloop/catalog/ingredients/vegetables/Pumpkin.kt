@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.pumpkinRaw
 import com.onionloop.model.*
 
 internal val pumpkin = Ingredient(
     name = "Pumpkin",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(pumpkinRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

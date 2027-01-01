@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.acidulants
 
+import com.onionloop.catalog.nutrition.acidulants.appleCiderVinegarAsSold
 import com.onionloop.model.*
 
 internal val appleCiderVinegar = Ingredient(
     name = "Apple Cider Vinegar",
     aliases = emptyList(),
     category = "Acidulant",
+    nutritionProfiles = listOf(appleCiderVinegarAsSold),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FERMENTED),
     cookingState = CookingState.NOT_APPLICABLE,

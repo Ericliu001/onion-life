@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.groundClovesDry
 import com.onionloop.model.*
 
 internal val groundCloves = Ingredient(
     name = "Ground Cloves",
     aliases = emptyList(),
     category = "Spice",
+    nutritionProfiles = listOf(groundClovesDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,

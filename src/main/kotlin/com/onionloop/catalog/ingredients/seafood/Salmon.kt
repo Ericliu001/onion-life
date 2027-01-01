@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.salmonRaw
 import com.onionloop.model.*
 
 internal val salmon = Ingredient(
     name = "Salmon",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(salmonRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

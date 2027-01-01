@@ -1,11 +1,14 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.pastaCooked
+import com.onionloop.catalog.nutrition.grains.pastaDry
 import com.onionloop.model.*
 
 internal val pasta = Ingredient(
     name = "Pasta",
     aliases = listOf("Dried Pasta"),
     category = "Grain",
+    nutritionProfiles = listOf(pastaDry, pastaCooked),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

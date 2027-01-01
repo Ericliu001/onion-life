@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.spaghettiDry
 import com.onionloop.model.*
 
 internal val spaghetti = Ingredient(
     name = "Spaghetti",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(spaghettiDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

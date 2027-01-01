@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.nectarineRaw
 import com.onionloop.model.*
 
 internal val nectarine = Ingredient(
     name = "Nectarine",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(nectarineRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

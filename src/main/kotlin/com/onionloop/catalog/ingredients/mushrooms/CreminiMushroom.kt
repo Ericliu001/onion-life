@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.mushrooms
 
+import com.onionloop.catalog.nutrition.mushrooms.creminiMushroomRaw
 import com.onionloop.model.*
 
 internal val creminiMushroom = Ingredient(
     name = "Cremini Mushroom",
     aliases = listOf("Swiss Brown Mushroom"),
     category = "Mushroom",
+    nutritionProfiles = listOf(creminiMushroomRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

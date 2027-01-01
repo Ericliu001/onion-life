@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.frozenCornontheCobUnprepared
 import com.onionloop.model.*
 
 internal val frozenCornontheCob = Ingredient(
     name = "Frozen Corn on the Cob",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(frozenCornontheCobUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

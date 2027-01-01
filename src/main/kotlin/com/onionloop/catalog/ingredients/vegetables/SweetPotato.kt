@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.sweetPotatoRaw
 import com.onionloop.model.*
 
 internal val sweetPotato = Ingredient(
     name = "Sweet Potato",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(sweetPotatoRaw),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

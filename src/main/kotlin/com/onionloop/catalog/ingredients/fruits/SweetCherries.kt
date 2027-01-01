@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.sweetCherriesRaw
 import com.onionloop.model.*
 
 internal val sweetCherries = Ingredient(
     name = "Sweet Cherries",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(sweetCherriesRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

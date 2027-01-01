@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.sushiRiceDry
 import com.onionloop.model.*
 
 internal val sushiRice = Ingredient(
     name = "Sushi Rice",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(sushiRiceDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

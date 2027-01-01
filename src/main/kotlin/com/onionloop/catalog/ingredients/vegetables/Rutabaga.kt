@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.rutabagaRaw
 import com.onionloop.model.*
 
 internal val rutabaga = Ingredient(
     name = "Rutabaga",
     aliases = listOf("Swede"),
     category = "Vegetable",
+    nutritionProfiles = listOf(rutabagaRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

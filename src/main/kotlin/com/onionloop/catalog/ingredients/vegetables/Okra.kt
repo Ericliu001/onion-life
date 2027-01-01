@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.okraRaw
 import com.onionloop.model.*
 
 internal val okra = Ingredient(
     name = "Okra",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(okraRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

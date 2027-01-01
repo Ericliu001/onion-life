@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.meats
 
+import com.onionloop.catalog.nutrition.meats.chickenDrumsticksRaw
 import com.onionloop.model.*
 
 internal val chickenDrumsticks = Ingredient(
     name = "Chicken Drumsticks",
     aliases = emptyList(),
     category = "Meat",
+    nutritionProfiles = listOf(chickenDrumsticksRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

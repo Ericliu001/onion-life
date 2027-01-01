@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.napaCabbageRaw
 import com.onionloop.model.*
 
 internal val napaCabbage = Ingredient(
     name = "Napa Cabbage",
     aliases = listOf("Chinese Cabbage", "Wombok"),
     category = "Vegetable",
+    nutritionProfiles = listOf(napaCabbageRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

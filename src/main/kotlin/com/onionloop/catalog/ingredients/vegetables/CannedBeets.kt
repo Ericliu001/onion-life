@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.cannedBeetsDrained
 import com.onionloop.model.*
 
 internal val cannedBeets = Ingredient(
     name = "Canned Beets",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(cannedBeetsDrained),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

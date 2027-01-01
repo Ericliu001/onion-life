@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.vegetables
 
+import com.onionloop.catalog.nutrition.vegetables.picklingCucumberRaw
 import com.onionloop.model.*
 
 internal val picklingCucumber = Ingredient(
     name = "Pickling Cucumber",
     aliases = emptyList(),
     category = "Vegetable",
+    nutritionProfiles = listOf(picklingCucumberRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

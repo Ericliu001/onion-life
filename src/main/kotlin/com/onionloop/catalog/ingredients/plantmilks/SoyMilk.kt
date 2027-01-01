@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.plantmilks
 
+import com.onionloop.catalog.nutrition.plantmilks.soyMilkAsSold
 import com.onionloop.model.*
 
 internal val soyMilk = Ingredient(
     name = "Soy Milk",
     aliases = listOf("Soya Milk"),
     category = "PlantMilk",
+    nutritionProfiles = listOf(soyMilkAsSold),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

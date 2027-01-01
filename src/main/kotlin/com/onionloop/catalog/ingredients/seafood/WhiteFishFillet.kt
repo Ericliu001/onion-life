@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.whiteFishFilletRaw
 import com.onionloop.model.*
 
 internal val whiteFishFillet = Ingredient(
     name = "White Fish Fillet",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(whiteFishFilletRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

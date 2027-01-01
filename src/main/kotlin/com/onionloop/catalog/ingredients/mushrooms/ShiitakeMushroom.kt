@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.mushrooms
 
+import com.onionloop.catalog.nutrition.mushrooms.shiitakeMushroomRaw
 import com.onionloop.model.*
 
 internal val shiitakeMushroom = Ingredient(
     name = "Shiitake Mushroom",
     aliases = emptyList(),
     category = "Mushroom",
+    nutritionProfiles = listOf(shiitakeMushroomRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

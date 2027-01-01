@@ -1,11 +1,14 @@
 package com.onionloop.catalog.ingredients.grains
 
+import com.onionloop.catalog.nutrition.grains.riceNoodlesCooked
+import com.onionloop.catalog.nutrition.grains.riceNoodlesDry
 import com.onionloop.model.*
 
 internal val riceNoodles = Ingredient(
     name = "Rice Noodles",
     aliases = emptyList(),
     category = "Grain",
+    nutritionProfiles = listOf(riceNoodlesDry, riceNoodlesCooked),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.RAW,

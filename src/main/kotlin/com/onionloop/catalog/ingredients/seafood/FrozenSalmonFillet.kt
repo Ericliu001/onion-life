@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.seafood
 
+import com.onionloop.catalog.nutrition.seafood.frozenSalmonFilletUnprepared
 import com.onionloop.model.*
 
 internal val frozenSalmonFillet = Ingredient(
     name = "Frozen Salmon Fillet",
     aliases = emptyList(),
     category = "Seafood",
+    nutritionProfiles = listOf(frozenSalmonFilletUnprepared),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.fruits
 
+import com.onionloop.catalog.nutrition.fruits.guavaRaw
 import com.onionloop.model.*
 
 internal val guava = Ingredient(
     name = "Guava",
     aliases = emptyList(),
     category = "Fruit",
+    nutritionProfiles = listOf(guavaRaw),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

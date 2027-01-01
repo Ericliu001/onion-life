@@ -1,11 +1,13 @@
 package com.onionloop.catalog.ingredients.spices
 
+import com.onionloop.catalog.nutrition.spices.smokedPaprikaDry
 import com.onionloop.model.*
 
 internal val smokedPaprika = Ingredient(
     name = "Smoked Paprika",
     aliases = emptyList(),
     category = "Spice",
+    nutritionProfiles = listOf(smokedPaprikaDry),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.DRIED),
     cookingState = CookingState.NOT_APPLICABLE,
