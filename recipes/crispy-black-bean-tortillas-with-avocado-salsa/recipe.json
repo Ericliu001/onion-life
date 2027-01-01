@@ -1,6 +1,7 @@
 {
   "name": "Crispy black bean and mozzarella tortillas with avocado salsa",
   "description": "A summery one-pan vegetarian lunch for one. Smoky beans and stretchy cheese in crisp folded tortillas, with a cool tomato, avocado and lime salsa. Contains milk and wheat.",
+  "states": {"Lime": "Juice"},
   "servings": 1,
   "steps": [
     {

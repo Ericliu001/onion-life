@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.liquids
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val vegetableStock = Ingredient(
     name = "Vegetable Stock",
     aliases = listOf("Vegetable Broth"),
     category = "Liquid",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PRECOOKED),
+    cookingState = CookingState.FULLY_COOKED,
+    preparationRequirements = setOf(PreparationRequirement.FOLLOW_PACKAGE),
     description = "Vegetable infusion",
     flavour = "Savoury",
     aroma = "Herbal",

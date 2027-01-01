@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.vegetables
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val potato = Ingredient(
     name = "Potato",
     aliases = emptyList(),
     category = "Vegetable",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Starchy tuber",
     flavour = "Mild",
     aroma = "Earthy",

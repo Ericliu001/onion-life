@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.grains
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val bread = Ingredient(
     name = "Bread",
     aliases = listOf("Sliced Bread"),
     category = "Grain",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PRECOOKED),
+    cookingState = CookingState.FULLY_COOKED,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Baked wheat loaf",
     flavour = "Mild",
     aroma = "Yeasty",

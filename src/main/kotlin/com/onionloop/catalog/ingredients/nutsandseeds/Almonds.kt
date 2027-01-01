@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.nutsandseeds
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val almonds = Ingredient(
     name = "Almonds",
     aliases = emptyList(),
     category = "NutAndSeed",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Tree nut kernels",
     flavour = "Mild",
     aroma = "Nutty",

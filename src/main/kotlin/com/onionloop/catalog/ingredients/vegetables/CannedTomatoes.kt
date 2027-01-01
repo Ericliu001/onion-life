@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.vegetables
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val cannedTomatoes = Ingredient(
     name = "Canned Tomatoes",
     aliases = listOf("Tinned Tomatoes"),
     category = "Vegetable",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.CANNED),
+    cookingState = CookingState.FULLY_COOKED,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Chopped preserved tomatoes",
     flavour = "Tart",
     aroma = "Fruity",

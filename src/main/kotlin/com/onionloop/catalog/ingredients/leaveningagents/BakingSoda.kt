@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.leaveningagents
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val bakingSoda = Ingredient(
     name = "Baking Soda",
     aliases = listOf("Bicarbonate of Soda", "Bicarb Soda"),
     category = "LeaveningAgent",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.FOLLOW_PACKAGE),
     description = "Sodium bicarbonate",
     flavour = "Alkaline",
     aroma = "Odourless",

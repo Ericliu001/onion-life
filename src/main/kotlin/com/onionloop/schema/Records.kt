@@ -5,7 +5,6 @@ import com.google.gson.ToNumberPolicy
 import com.google.gson.reflect.TypeToken
 import com.onionloop.recipe.Item
 import com.onionloop.recipe.items
-import com.onionloop.recipe.nutritionByItem
 import com.onionloop.relationships.*
 
 internal typealias Record = Map<String, Any?>
@@ -26,6 +25,9 @@ private val details = buildMap<Item, Record> {
         "properties" to food.properties.names(),
         "prepMinutes" to food.prepMinutes,
         "tip" to food.tip,
+        "hasNutrition" to (food.item in nutritionByItem),
+        "nutritionUnavailableReason" to nutritionGaps[food.item],
+        "portion" to portionsByItem[food.item]?.let { fields(it) },
         "nutritionProfiles" to nutritionByItem[food.item].orEmpty().map { it.name },
     ) + planningByItem.getValue(food.item).let { plan -> mapOf(
         "keeps" to plan.keeps.name,

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.acidulants
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val riceVinegar = Ingredient(
     name = "Rice Vinegar",
-    aliases = emptyList(),
+    aliases = listOf("Rice Wine Vinegar"),
     category = "Acidulant",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.FERMENTED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Fermented rice vinegar",
     flavour = "Tart",
     aroma = "Lightly acidic",

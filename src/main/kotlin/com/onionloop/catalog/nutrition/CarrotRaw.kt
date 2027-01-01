@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val carrotRaw = Nutrition(
     name = "Carrot, Raw",
+    state = "Raw",
     foodState = "Mature, peeled, fresh, raw",
     referenceWeightGrams = 100.0,
     energyKcal = 34.66,

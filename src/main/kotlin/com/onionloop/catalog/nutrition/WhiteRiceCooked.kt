@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val whiteRiceCooked = Nutrition(
     name = "White Rice, Cooked",
+    state = "Cooked",
     foodState = "Long-grain, unenriched, cooked without salt",
     referenceWeightGrams = 100.0,
     energyKcal = 130.0,

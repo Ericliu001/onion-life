@@ -13,6 +13,10 @@ internal data class TransformationRule(
 )
 
 internal val rules = listOf(
+    TransformationRule(BREADED, CRISPING, "Dry, crisp coating",
+        "Allow air circulation and add wet sauces after cooking.", "A browned crust does not establish doneness."),
+    TransformationRule(PRECOOKED_STARCH, REHEATING, "Softened grains or strands",
+        "Separate clumps after heating as directed.", "Excess heating dries the edges."),
     TransformationRule(RELEASES_WATER, BROWNING, "Surface browning after evaporation",
         "Leave room for evaporation and season with liquids late.", "Crowding traps moisture."),
     TransformationRule(RELEASES_WATER, CRISPING, "Dry, crisp edges",

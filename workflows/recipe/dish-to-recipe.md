@@ -104,13 +104,45 @@ step of the tomato and egg rice recipe includes these fields.
   Leave it out if uncertain. Whole-recipe active and passive minutes require all steps to
   specify it. Parallel steps can have conflicting attention or cookware requirements.
 - For nutrition, map ingredient names to matching catalog names in `profiles`. Choose the
-  correct food state. Alternatively, give the state suffix for a known profile, e.g.
+  correct food state. Alternatively, give the structured state for a known profile, e.g.
   `"states": {"Rice": "Cooked", "Tomato": "Raw"}`. Check that the profile describes the actual input,
   including product type, preparation and salt content. Unknown or conflicting states fail.
   Use edible mass for each ingredient. For volume or count, provide
   the total edible weight separately, e.g. `"weights": {"Egg": "100 g"}` for two weighed eggs.
-  Missing mappings or weights suppress totals. Unknown nutrient values stay unknown.
+  Missing mappings or unresolved weights suppress totals. Unknown nutrient values stay unknown.
   The estimates assume all measured ingredients are consumed.
+
+## Nutrition inputs
+
+Use the food state at weighing time. Select a profile explicitly for ambiguous
+foods. The compiler accepts one state per ingredient per recipe. A single
+matching profile can be inferred except when a cooked profile requires an
+explicit decision for a food sold uncooked. Inspect the selected state in the output.
+When a portion estimate exists for the unit and state, the compiler can use it.
+Measured `weights` override that estimate for count and volume inputs.
+
+A top-level `labels` object can supply recipe-specific values. For example, if
+a panel gives 8 g protein and 180 kcal per 125 g of dumplings, use this fragment.
+
+```json
+{
+  "labels": {
+    "Frozen Pork Dumplings": {
+      "reference": "125 g",
+      "state": "unprepared",
+      "energyKcal": 180,
+      "proteinGrams": 8
+    }
+  }
+}
+```
+
+Use one of `labels`, `profiles` or `states` per food. Use a measured mass or
+volume matching the panel. A label replaces the entire catalog panel in this recipe.
+Use `energyKj` or `energyKcal`, `proteinGrams`, `carbohydrateGrams`, `sugarGrams`,
+`fatGrams`, `saturatedFatGrams`, `fibreGrams`, `sodiumMg` and `cholesterolMg`.
+Omit unavailable or less-than values. Never use a partial sum as the recipe total.
+For drained or cooked portions measure the actual edible amount.
 
 ## Manual Markdown workflow
 

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.sauces
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val mustard = Ingredient(
     name = "Mustard",
     aliases = emptyList(),
     category = "Sauce",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Ground mustard seed condiment",
     flavour = "Sharp",
     aroma = "Pungent",

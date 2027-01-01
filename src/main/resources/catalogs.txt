@@ -18,6 +18,12 @@ Acidulant Acidulants
 Liquid Liquids
 FlourAndStarch FloursAndStarches
 LeaveningAgent LeaveningAgents
+PreparedFood PreparedFoods
+PreparedMeal PreparedMeals
+Pastry Pastries
+Bakery Bakeries
+Soup Soups
+PlantMilk PlantMilks
 Cookware Cookwares
 KitchenTool KitchenTools
 Appliance Appliances

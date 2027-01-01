@@ -1,6 +1,9 @@
 package com.onionloop.recipe
 
 import com.onionloop.relationships.CulinaryFunction
+import com.onionloop.relationships.nutritionByItem
+import com.onionloop.model.Nutrition
+import com.onionloop.model.NutritionBasis
 import com.google.gson.Strictness
 import com.google.gson.stream.JsonReader
 import com.google.gson.stream.JsonToken
@@ -89,6 +92,34 @@ private fun Fields.mapOfItems(key: String): Map<Item, String> {
     }
 }
 
+// A package panel belongs to this recipe only. Omitted nutrients stay unknown.
+private fun Fields.packageLabels(): Map<Item, Nutrition> {
+    if ("labels" !in this) return emptyMap()
+    val labels = mapping(this["labels"], "labels")
+    return labels.entries.associate { (key, value) ->
+        val item = resolve("ingredients", key)
+        val panel = mapping(value, key)
+        panel.only("reference", "state", "energyKcal", "energyKj", "proteinGrams", "carbohydrateGrams",
+            "fatGrams", "saturatedFatGrams", "sugarGrams", "fibreGrams", "sodiumMg", "cholesterolMg")
+        val (unit, size) = amount(panel.required("reference"))
+        require(unit == "g" || unit == "ml") { "Use mass or volume for a label reference" }
+        fun nutrient(name: String) = panel[name]?.let { scalar(it).toDouble() }
+        require("energyKcal" !in panel || "energyKj" !in panel) { "Supply one energy unit" }
+        val state = panel.required("state")
+        item to Nutrition(
+            name = item.entry.name, state = state, foodState = state,
+            referenceWeightGrams = size.takeIf { unit == "g" }, referenceVolumeMl = size.takeIf { unit == "ml" },
+            basis = NutritionBasis.PACKAGE_LABEL, source = "Recipe package label",
+            energyKcal = nutrient("energyKcal") ?: nutrient("energyKj")?.div(4.184),
+            proteinGrams = nutrient("proteinGrams"), carbohydrateGrams = nutrient("carbohydrateGrams"),
+            sugarGrams = nutrient("sugarGrams"), fatGrams = nutrient("fatGrams"),
+            saturatedFatGrams = nutrient("saturatedFatGrams"), fibreGrams = nutrient("fibreGrams"),
+            sodiumMg = nutrient("sodiumMg"), cholesterolMg = nutrient("cholesterolMg"),
+            vitamins = emptyMap(), minerals = emptyMap(),
+        )
+    }.also { require(it.size == labels.size) { "Duplicate ingredient aliases in labels" } }
+}
+
 internal data class IngredientUse(
     val item: Item,
     val quantity: String,
@@ -155,10 +186,11 @@ internal data class Step(
 internal data class Plan(
     val name: String, val servings: Int, val description: String?, val steps: List<Step>,
     val profiles: Map<Item, String>, val weights: Map<Item, String>,
+    val labels: Map<Item, Nutrition> = emptyMap(),
 )
 
 internal fun parsePlan(data: Fields): Plan {
-    data.only("name", "servings", "description", "steps", "profiles", "weights", "states")
+    data.only("name", "servings", "description", "steps", "profiles", "weights", "states", "labels")
     val steps = mutableListOf<Step>()
     val raw = data["steps"]
     require(raw is List<*> && raw.isNotEmpty()) { "Expected a list of steps" }
@@ -201,7 +233,7 @@ internal fun parsePlan(data: Fields): Plan {
     val profiles = data.mapOfItems("profiles").toMutableMap()
     for ((item, state) in data.mapOfItems("states")) {
         val profile = nutritionByItem[item].orEmpty().singleOrNull {
-            it.name.substringAfter(", ").equals(state, ignoreCase = true)
+            it.state.equals(state, ignoreCase = true)
         }
         require(profile != null && (item !in profiles || profiles[item] == profile.name)) {
             "Unknown, ambiguous or conflicting nutrition state for ${item.ref}: $state"
@@ -209,7 +241,7 @@ internal fun parsePlan(data: Fields): Plan {
         profiles[item] = profile.name
     }
     return Plan(data.required("name"), data.number("servings"), data["description"]?.let(::scalar),
-        steps, profiles, data.mapOfItems("weights"))
+        steps, profiles, data.mapOfItems("weights"), data.packageLabels())
 }
 
 // One unit per named appliance. A stovetop may have multiple burners.

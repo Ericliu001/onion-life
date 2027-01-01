@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val tunaDrained = Nutrition(
     name = "Canned Tuna, Drained",
+    state = "Drained",
     foodState = "Light tuna in water without salt, drained solids",
     referenceWeightGrams = 100.0,
     energyKcal = 116.0,

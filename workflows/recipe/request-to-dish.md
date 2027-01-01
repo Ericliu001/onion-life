@@ -7,6 +7,8 @@ Return a concept, or carry it directly into [DishToRecipe](dish-to-recipe.md)
 when the user wants cooking instructions. Keep the concept in conversation unless
 the user wants a saved design. The [dish template](template/dish.md) is optional.
 
+For quick dishes, query storageType, processing and preparationRequirements. Compare hands-on prep with actual cooking time. Check package requirements before choosing an appliance.
+
 ## Decide how to involve the user
 
 Infer the mode from the request. Skip a mode-selection question. Change course

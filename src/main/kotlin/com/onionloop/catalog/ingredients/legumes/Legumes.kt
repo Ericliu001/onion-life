@@ -10,4 +10,12 @@ object Legumes : Catalog<Ingredient>("Legume", "Legumes", listOf(
     cannedLentils,
     redLentils,
     tofu,
+    frozenEdamame,
+    frozenLimaBeans,
+    bakedBeans,
+    cannedPintoBeans,
+    cannedCannelliniBeans,
+    refriedBeans,
+    silkenTofu,
+    tempeh,
 ))

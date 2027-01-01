@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.dairy
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val mozzarella = Ingredient(
     name = "Mozzarella",
     aliases = emptyList(),
     category = "Dairy",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Stretchy melting cheese",
     flavour = "Mild",
     aroma = "Milky",

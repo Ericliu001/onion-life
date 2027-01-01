@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.spices
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val chiliFlakes = Ingredient(
     name = "Chili Flakes",
     aliases = listOf("Chilli Flakes"),
     category = "Spice",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Crushed dried peppers",
     flavour = "Hot",
     aroma = "Fruity",

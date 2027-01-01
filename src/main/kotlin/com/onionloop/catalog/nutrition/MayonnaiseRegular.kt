@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val mayonnaiseRegular = Nutrition(
     name = "Mayonnaise, Regular",
+    state = "Regular",
     foodState = "Regular mayonnaise",
     referenceWeightGrams = 100.0,
     energyKcal = 680.0,

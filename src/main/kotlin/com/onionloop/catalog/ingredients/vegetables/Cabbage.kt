@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.vegetables
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val cabbage = Ingredient(
     name = "Cabbage",
     aliases = listOf("Green Cabbage"),
     category = "Vegetable",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Tightly packed leaves",
     flavour = "Mildly sweet",
     aroma = "Sulphurous",

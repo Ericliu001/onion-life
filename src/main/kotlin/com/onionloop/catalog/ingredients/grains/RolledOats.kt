@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.grains
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val rolledOats = Ingredient(
     name = "Rolled Oats",
     aliases = listOf("Oatmeal"),
     category = "Grain",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Flattened oat flakes",
     flavour = "Mild",
     aroma = "Nutty",

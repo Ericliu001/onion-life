@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.legumes
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val redLentils = Ingredient(
     name = "Red Lentils",
     aliases = emptyList(),
     category = "Legume",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Dry split lentils",
     flavour = "Mild",
     aroma = "Earthy",

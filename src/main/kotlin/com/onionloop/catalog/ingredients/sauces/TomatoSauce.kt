@@ -1,12 +1,16 @@
 package com.onionloop.catalog.ingredients.sauces
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val tomatoSauce = Ingredient(
     name = "Tomato Sauce",
     aliases = listOf("Ketchup"),
     category = "Sauce",
-    description = "Sweet tomato condiment",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
+    description = "Sweet tomato condiment (ketchup). For unsweetened cooking sauce use Canned Tomato Sauce.",
     flavour = "Tangy",
     aroma = "Tomato",
     texture = "Thick",

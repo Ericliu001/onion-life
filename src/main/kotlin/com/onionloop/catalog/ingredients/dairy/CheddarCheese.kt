@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.dairy
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val cheddarCheese = Ingredient(
     name = "Cheddar Cheese",
     aliases = emptyList(),
     category = "Dairy",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Firm aged cheese",
     flavour = "Sharp",
     aroma = "Savoury",

@@ -1,0 +1,25 @@
+package com.onionloop.catalog.ingredients.vegetables
+
+import com.onionloop.model.*
+
+internal val frozenSweetPotato = Ingredient(
+    name = "Frozen Sweet Potato",
+    aliases = emptyList(),
+    category = "Vegetable",
+    storageType = StorageType.FROZEN,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.VARIABLE,
+    preparationRequirements = setOf(PreparationRequirement.FOLLOW_PACKAGE),
+    description = "Frozen Sweet Potato (frozen pack)",
+    flavour = "Vegetal",
+    aroma = "Vegetal",
+    texture = "Firm",
+    edibleParts = "Trimmed produce",
+    preparation = "Check whether to cook from frozen",
+    cookingBehaviour = "Use in a thick soup or roast in a single layer.",
+    typicalQuantity = "80 g as a side",
+    selection = "Frozen pack",
+    storage = "Keep frozen",
+    precautions = "Check the package for allergens and preparation requirements",
+    notes = "Reseal remaining frozen portions",
+)

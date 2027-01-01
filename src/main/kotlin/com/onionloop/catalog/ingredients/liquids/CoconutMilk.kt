@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.liquids
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val coconutMilk = Ingredient(
     name = "Coconut Milk",
     aliases = emptyList(),
     category = "Liquid",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.CANNED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Coconut flesh emulsion",
     flavour = "Sweet",
     aroma = "Tropical",

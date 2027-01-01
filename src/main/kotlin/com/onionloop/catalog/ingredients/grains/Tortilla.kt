@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.grains
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val tortilla = Ingredient(
     name = "Tortilla",
     aliases = listOf("Wrap"),
     category = "Grain",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PRECOOKED),
+    cookingState = CookingState.FULLY_COOKED,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Thin wheat flatbread",
     flavour = "Mild",
     aroma = "Toasty",

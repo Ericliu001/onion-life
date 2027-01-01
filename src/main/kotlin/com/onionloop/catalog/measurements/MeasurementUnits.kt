@@ -12,5 +12,11 @@ object MeasurementUnits : Catalog<MeasurementUnit>("MeasurementUnit", "Measureme
     teaspoon,
     tablespoon,
     cup,
+    usCup,
+    usTablespoon,
+    usTeaspoon,
+    ounce,
+    pound,
+    usFluidOunce,
     degreeCelsius,
 ))

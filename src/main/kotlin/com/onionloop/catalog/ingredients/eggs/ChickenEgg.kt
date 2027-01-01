@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.eggs
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val chickenEgg = Ingredient(
     name = "Chicken Egg",
     aliases = listOf("Egg"),
     category = "Egg",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Shell egg",
     flavour = "Mild",
     aroma = "Sulphurous when cooked",

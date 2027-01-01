@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.liquids
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val water = Ingredient(
     name = "Water",
     aliases = emptyList(),
     category = "Liquid",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Potable water",
     flavour = "Neutral",
     aroma = "Odourless",

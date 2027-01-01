@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.meats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val groundBeef = Ingredient(
     name = "Ground Beef",
     aliases = listOf("Beef Mince", "Minced Beef"),
     category = "Meat",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Minced beef",
     flavour = "Rich",
     aroma = "Meaty",

@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val peasFrozen = Nutrition(
     name = "Frozen Peas, Unprepared",
+    state = "Unprepared",
     foodState = "Frozen green peas before cooking",
     referenceWeightGrams = 100.0,
     energyKcal = 77.0,

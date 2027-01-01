@@ -1,6 +1,7 @@
 {
   "name": "Crispy tofu with steamed broccoli and sesame soy",
   "description": "A light dinner for one. Contains soy and sesame. Check soy sauce for wheat.",
+  "states": {"Broccoli": "Raw"},
   "servings": 1,
   "steps": [
     {

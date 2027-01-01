@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.sauces
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val oysterSauce = Ingredient(
     name = "Oyster Sauce",
     aliases = emptyList(),
     category = "Sauce",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Thick oyster extract sauce",
     flavour = "Sweet and salty",
     aroma = "Marine",

@@ -3,7 +3,9 @@ package com.onionloop.recipe
 import com.onionloop.catalog.nutrition.*
 import com.onionloop.model.Nutrition
 import java.math.BigDecimal
-import java.math.RoundingMode
+import com.onionloop.relationships.*
+import com.onionloop.model.Ingredient
+import com.onionloop.model.CookingState
 
 internal data class Total(val unit: String, val value: Double)
 
@@ -23,55 +25,67 @@ internal fun Plan.shoppingList(): Map<Item, Total> {
 }
 
 private val nutrients = linkedMapOf<String, (Nutrition) -> Double?>(
+    "Energy (kJ)" to Nutrition::energyKj, "Cholesterol (mg)" to Nutrition::cholesterolMg,
     "Energy (kcal)" to Nutrition::energyKcal, "Protein (g)" to Nutrition::proteinGrams,
     "Carbohydrate (g)" to Nutrition::carbohydrateGrams, "Sugars (g)" to Nutrition::sugarGrams,
     "Fat (g)" to Nutrition::fatGrams, "Saturated fat (g)" to Nutrition::saturatedFatGrams,
     "Fibre (g)" to Nutrition::fibreGrams, "Sodium (mg)" to Nutrition::sodiumMg,
 )
 
-internal val nutritionByItem = mapOf(
-    "Tomato" to listOf(tomatoRaw),
-    "Carrot" to listOf(carrotRaw),
-    "Chicken Egg" to listOf(chickenEggRaw),
-    "White Rice" to listOf(whiteRiceCooked),
-    "Canola Oil" to listOf(canolaOilPlain),
-    "Soy Sauce" to listOf(soySauceShoyu),
-    "Frozen Peas" to listOf(peasFrozen),
-    "Spring Onion" to listOf(springOnionRaw),
-    "Cucumber" to listOf(cucumberRaw),
-    "Mayonnaise" to listOf(mayonnaiseRegular),
-    "Canned Tuna" to listOf(tunaDrained),
-).mapKeys { resolve("ingredients", it.key) }
+internal data class Portion(val profile: Nutrition, val quantity: Double, val unit: String, val estimate: String?) {
+    val scale = quantity / (profile.referenceWeightGrams ?: profile.referenceVolumeMl!!)
+}
 
 internal data class NutritionResult(
-    val grams: Map<Nutrition, Double>,
+    val portions: List<Portion>,
     val gaps: List<String>,
     val totals: Map<String, Double?>,
     val perServing: Map<String, Double?>,
+    val knownSubtotals: Map<String, Double?>,
+    val missing: Map<String, List<String>>,
 )
 
 internal fun Plan.calculateNutrition(totals: Map<Item, Total> = shoppingList()): NutritionResult {
-    require(totals.keys.containsAll(profiles.keys + weights.keys)) { "Nutrition specified for unused ingredient" }
-    val portions = mutableMapOf<Nutrition, Double>()
+    require(totals.keys.containsAll(profiles.keys + weights.keys + labels.keys)) { "Nutrition specified for unused ingredient" }
+    require(labels.keys.none { it in profiles }) { "Choose a package label or a catalog profile for each ingredient" }
+    val portions = mutableListOf<Portion>()
     val gaps = mutableListOf<String>()
     for ((item, total) in totals) {
         val name = item.entry.name
-        val profile = profiles[item]?.let { NutritionProfiles[it] }
-        if (profile != null) require(profile in nutritionByItem[item].orEmpty()) { "Wrong profile for $name" }
-        val grams = weights[item]?.let {
+        val candidates = nutritionByItem[item].orEmpty()
+        val explicit = profiles[item]?.let { NutritionProfiles[it] }
+        require(explicit == null || explicit in candidates) { "Wrong profile for $name" }
+        val profile = labels[item] ?: explicit ?: candidates.singleOrNull()?.takeIf {
+            // Prepared weights must be requested explicitly for products sold uncooked.
+            it.state !in setOf("Roasted", "Boiled", "Cooked") ||
+                (item.entry as Ingredient).cookingState == CookingState.FULLY_COOKED
+        }
+        val override = weights[item]?.let {
             val (unit, mass) = amount(it)
-            require(unit == "g" && total.unit != "g" && mass.isFinite()) { "Invalid weight override for $name" }
+            require(unit == "g" && total.unit != "g" && profile?.referenceVolumeMl == null) { "Invalid weight override for $name" }
             mass
-        } ?: total.value.takeIf { total.unit == "g" }
-        if (profile == null) gaps += "$name needs a matching nutrition profile"
-        if (grams == null) gaps += "$name needs an edible weight"
-        if (profile != null && grams != null) {
-            portions[profile] = grams
+        }
+        if (profile == null) {
+            gaps += "$name needs a matching profile, state or label"
+            continue
+        }
+        val unit = if (profile.referenceVolumeMl != null) "ml" else "g"
+        val conversion = portionsByItem[item]?.takeIf {
+            unit == "g" && it.unit == total.unit && it.state == profile.state && item !in labels && override == null
+        }
+        val value = override ?: total.value.takeIf { total.unit == unit }
+            ?: conversion?.let { total.value * it.grams / it.amount }
+        if (value == null) gaps += "$name needs an edible quantity in $unit"
+        else portions += Portion(profile, value, unit, conversion?.source)
+    }
+    val missing = nutrients.mapValues { (_, read) ->
+        portions.filter { read(it.profile) == null }.map { it.profile.name }
+    }
+    val known = nutrients.mapValues { (_, read) ->
+        portions.mapNotNull { read(it.profile)?.times(it.scale) }.takeIf { it.isNotEmpty() }?.sum()?.also {
+            require(it.isFinite()) { "Nutrient total too large" }
         }
     }
-    val sums = nutrients.mapValues { (_, read) ->
-        if (gaps.isNotEmpty() || portions.keys.any { read(it) == null }) null
-        else portions.entries.sumOf { (profile, grams) -> read(profile)!! * (grams / profile.referenceWeightGrams) }
-    }
-    return NutritionResult(portions, gaps, sums, sums.mapValues { it.value?.div(servings) })
+    val sums = known.mapValues { (key, value) -> value.takeIf { gaps.isEmpty() && missing.getValue(key).isEmpty() } }
+    return NutritionResult(portions, gaps, sums, sums.mapValues { it.value?.div(servings) }, known, missing)
 }

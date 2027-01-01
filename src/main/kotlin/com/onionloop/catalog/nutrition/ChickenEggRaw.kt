@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val chickenEggRaw = Nutrition(
     name = "Chicken Egg, Raw",
+    state = "Raw",
     foodState = "Whole raw egg without shell",
     referenceWeightGrams = 100.0,
     energyKcal = 143.0,

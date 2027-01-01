@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.dairy
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val greekYogurt = Ingredient(
     name = "Greek Yogurt",
     aliases = listOf("Greek Yoghurt"),
     category = "Dairy",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FERMENTED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Thick cultured milk",
     flavour = "Tangy",
     aroma = "Lactic",

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.seasonings
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val garlicPowder = Ingredient(
     name = "Garlic Powder",
     aliases = emptyList(),
     category = "Seasoning",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Dried ground garlic",
     flavour = "Savoury",
     aroma = "Pungent",

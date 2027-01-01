@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.cookingfats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val sesameOil = Ingredient(
     name = "Sesame Oil",
     aliases = listOf("Toasted Sesame Oil"),
     category = "CookingFat",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Toasted seed oil",
     flavour = "Nutty",
     aroma = "Toasted",

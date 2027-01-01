@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.fruits
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val lemon = Ingredient(
     name = "Lemon",
     aliases = emptyList(),
     category = "Fruit",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Yellow citrus",
     flavour = "Sour",
     aroma = "Citrusy",

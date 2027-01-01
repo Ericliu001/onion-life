@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.fruits
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val blueberry = Ingredient(
     name = "Blueberry",
     aliases = emptyList(),
     category = "Fruit",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Small blue berry",
     flavour = "Sweet and tangy",
     aroma = "Fruity",

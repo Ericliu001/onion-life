@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val soySauceShoyu = Nutrition(
     name = "Soy Sauce, Shoyu",
+    state = "Shoyu",
     foodState = "Brewed soy and wheat sauce",
     referenceWeightGrams = 100.0,
     energyKcal = 53.0,

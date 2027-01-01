@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.legumes
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val tofu = Ingredient(
     name = "Tofu",
     aliases = listOf("Firm Tofu"),
     category = "Legume",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.VARIABLE,
+    preparationRequirements = setOf(PreparationRequirement.FOLLOW_PACKAGE),
     description = "Firm soybean curd",
     flavour = "Mild",
     aroma = "Beany",

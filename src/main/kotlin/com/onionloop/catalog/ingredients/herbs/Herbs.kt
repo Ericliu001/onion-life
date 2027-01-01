@@ -9,4 +9,7 @@ object Herbs : Catalog<Ingredient>("Herb", "Herbs", listOf(
     basil,
     mint,
     rosemary,
+    dill,
+    chives,
+    freshOregano,
 ))
