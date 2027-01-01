@@ -1,0 +1,104 @@
+{
+  "name": "Crispy peanut tofu rice bowl with cucumber",
+  "description": "A warm rice bowl with cool cucumber and tangy peanut sauce. Contains peanuts and soy. Soy sauce may contain wheat.",
+  "servings": 1,
+  "steps": [
+    {
+      "title": "Tear the tofu",
+      "method": "Mixing",
+      "ingredients": {
+        "Tofu": "180 g",
+        "Canola Oil": "5 ml"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Measuring Spoon",
+        "Mixing Bowl"
+      ],
+      "minutes": 2,
+      "activeMinutes": 2,
+      "instructions": "Drain extra-firm tofu and pat dry with a clean tea towel. Tear into roughly 2 cm pieces and toss with the oil in a bowl.",
+      "done": "The rough edges are lightly coated.",
+      "output": "Oiled tofu"
+    },
+    {
+      "title": "Crisp the tofu",
+      "method": "Air Frying",
+      "inputs": [
+        1
+      ],
+      "equipment": [
+        "Air Fryer"
+      ],
+      "heat": "190 °C",
+      "minutes": 14,
+      "activeMinutes": 1,
+      "instructions": "Air fry in one layer for 12–14 minutes, shaking halfway. Start checking at 12 minutes.",
+      "done": "The ridges are golden and crisp and the centres are hot.",
+      "output": "Crispy tofu"
+    },
+    {
+      "title": "Stir the sauce in the serving bowl",
+      "method": "Mixing",
+      "ingredients": {
+        "Peanut Butter": "20 ml",
+        "Soy Sauce": "10 ml",
+        "Rice Vinegar": "10 ml",
+        "Water": "15 ml"
+      },
+      "equipment": [
+        "Microwave Safe Bowl",
+        "Measuring Spoon"
+      ],
+      "startMinute": 3,
+      "minutes": 2,
+      "activeMinutes": 2,
+      "instructions": "Stir smooth peanut butter, soy sauce and unseasoned rice vinegar together in a wide bowl. Add warm water a teaspoon at a time, stirring until smooth.",
+      "done": "The sauce falls from the spoon in a thick ribbon.",
+      "output": "Peanut sauce"
+    },
+    {
+      "title": "Slice the cucumber",
+      "method": [
+        "Washing",
+        "Slicing"
+      ],
+      "ingredients": {
+        "Cucumber": "120 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Chopping Board",
+        "Chef's Knife"
+      ],
+      "startMinute": 10,
+      "minutes": 2,
+      "activeMinutes": 2,
+      "instructions": "Wash a small Lebanese cucumber, trim and slice into half-moons about 5 mm thick.",
+      "done": "The slices are thick enough to crunch.",
+      "output": "Cucumber slices"
+    },
+    {
+      "title": "Warm the rice and assemble",
+      "method": "Plating",
+      "inputs": [
+        2,
+        3,
+        4
+      ],
+      "ingredients": {
+        "White Rice": "125 g"
+      },
+      "equipment": [
+        "Microwave",
+        "Microwave Safe Bowl",
+        "Measuring Spoon"
+      ],
+      "minutes": 2,
+      "activeMinutes": 1,
+      "instructions": "Heat one ready-cooked rice cup in its packaging according to the label. Open away from your face. Fold the rice through the peanut sauce. Arrange the cucumber alongside and pile the tofu on top just before eating.",
+      "done": "The rice is creamy and hot, the cucumber cool and the tofu still crisp.",
+      "output": "Peanut tofu rice bowl"
+    }
+  ]
+}

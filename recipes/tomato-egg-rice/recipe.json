@@ -1,0 +1,159 @@
+{
+  "name": "Chinese tomato and egg rice",
+  "description": "A quick lunch for one using freshly cooked, hot white rice. Contains egg, soy and wheat.",
+  "servings": 1,
+  "profiles": {
+    "Tomato": "Tomato, Raw",
+    "Egg": "Chicken Egg, Raw",
+    "Rice": "White Rice, Cooked",
+    "Canola Oil": "Canola Oil, Plain",
+    "Soy Sauce": "Soy Sauce, Shoyu"
+  },
+  "weights": {
+    "Egg": "100 g"
+  },
+  "steps": [
+    {
+      "title": "Cut the tomatoes",
+      "method": [
+        "Washing",
+        "Slicing"
+      ],
+      "ingredients": {
+        "Tomato": {
+          "quantity": "250 g",
+          "roles": [
+            "ACIDITY",
+            "MOISTURE"
+          ],
+          "preparation": [
+            "Washing",
+            "Slicing"
+          ],
+          "desiredOutcome": "Juicy sauce with some distinct wedges"
+        }
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Chef's Knife",
+        "Chopping Board"
+      ],
+      "minutes": 3,
+      "instructions": "Wash two medium tomatoes, remove the cores and cut into small wedges.",
+      "done": "The wedges are roughly 2 cm wide.",
+      "output": "Tomato wedges",
+      "outputState": {
+        "texture": "firm",
+        "moisture": "juicy",
+        "appearance": "Red wedges about 2 cm wide."
+      }
+    },
+    {
+      "title": "Scramble the eggs",
+      "method": [
+        "Whisking",
+        "Scrambling"
+      ],
+      "ingredients": {
+        "Egg": {
+          "quantity": "2 each",
+          "roles": [
+            "PROTEIN",
+            "TENDERNESS"
+          ],
+          "preparation": "Whisking",
+          "desiredOutcome": "Distinct curds that hold together in the sauce"
+        },
+        "Canola Oil": "5 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Mixing Bowl",
+        "Whisk",
+        "Frying Pan",
+        "Stovetop",
+        "Spatula"
+      ],
+      "safety": "Prevent Cross-Contamination",
+      "heat": "Medium-low",
+      "minutes": 4,
+      "instructions": [
+        "Crack two eggs into the bowl (about 100 g without shells). Wash hands and whisk the eggs.",
+        "Warm the oil in the pan. Pour in the eggs and fold the edges towards the centre until fully set.",
+        "Transfer to a clean plate and clean the spatula."
+      ],
+      "done": "The curds are firm and no liquid egg remains.",
+      "output": "Scrambled eggs",
+      "outputState": {
+        "texture": [
+          "tender",
+          "fully set"
+        ],
+        "appearance": "Yellow curds."
+      }
+    },
+    {
+      "title": "Cook the tomatoes down to a sauce",
+      "method": "Sautéing",
+      "inputs": [
+        1
+      ],
+      "ingredients": {
+        "Canola Oil": "4 g",
+        "Soy Sauce": "5 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Frying Pan",
+        "Stovetop",
+        "Spatula"
+      ],
+      "heat": "Medium",
+      "minutes": 5,
+      "instructions": [
+        "Add the remaining oil to the same pan and cook the tomatoes, stirring often.",
+        "Press a few wedges with the spatula to release their juice. Stir in the soy sauce."
+      ],
+      "done": "The tomatoes have softened and the juices coat the spatula.",
+      "output": "Saucy tomatoes",
+      "outputState": {
+        "temperature": "hot",
+        "moisture": "thick enough to coat a spatula",
+        "appearance": "Soft wedges in red sauce."
+      }
+    },
+    {
+      "title": "Fold the eggs into the tomatoes and serve",
+      "method": [
+        "Sautéing",
+        "Plating"
+      ],
+      "inputs": [
+        2,
+        3
+      ],
+      "ingredients": {
+        "Rice": "150 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Frying Pan",
+        "Stovetop",
+        "Spatula"
+      ],
+      "minutes": 1,
+      "heat": "Low",
+      "instructions": "Fold the eggs into the tomato sauce until hot. Spoon over 150 g of freshly cooked white rice.",
+      "done": "The eggs are coated in sauce and the rice is hot.",
+      "output": "Tomato and egg rice",
+      "outputState": {
+        "texture": [
+          "tender",
+          "saucy"
+        ],
+        "temperature": "hot",
+        "appearance": "Yellow egg curds and red tomato wedges in a glossy sauce spooned over white rice."
+      }
+    }
+  ]
+}

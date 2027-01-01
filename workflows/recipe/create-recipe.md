@@ -6,28 +6,74 @@
    [catalog queries](../../README.md#start-here) to retrieve relevant facts and relationships.
    Check each method’s required capabilities against available equipment.
 
-2. Write `recipes/<slug>/recipe.yaml`. See the [complete example](../../recipes/tomato-egg-rice/recipe.yaml).
+2. Write `recipes/<slug>/recipe.json`. See the [complete example](../../recipes/tomato-egg-rice/recipe.json).
    Enter the creative decisions and step allocations only.
 
-   ```yaml
-   name: Thinly sliced carrots
-   servings: 2
-   profiles:
-     Carrot: Carrot, Raw
-   steps:
-     - method: [Washing, Slicing]
-       ingredients: {Carrot: 200 g}
-       equipment: [Kitchen Scale, Chef's Knife, Chopping Board]
-       minutes: 3
-       instructions: Wash, trim and weigh the carrots. Slice into thin rounds.
-       done: The slices are even and free of grit.
-       output: Carrot rounds
+   ```json
+   {
+     "name": "Thinly sliced carrots",
+     "servings": 2,
+     "profiles": {"Carrot": "Carrot, Raw"},
+     "steps": [
+       {
+         "method": ["Washing", "Slicing"],
+         "ingredients": {"Carrot": "200 g"},
+         "equipment": ["Kitchen Scale", "Chef's Knife", "Chopping Board"],
+         "minutes": 3,
+         "instructions": "Wash, trim and weigh the carrots. Slice into thin rounds.",
+         "done": "The slices are even and free of grit.",
+         "output": "Carrot rounds"
+       }
+     ]
+   }
    ```
 
-3. Compile with `./gradlew -q compileRecipe -Pfile=recipes/<slug>/recipe.yaml`.
+3. Compile with `./gradlew -q compileRecipe -Pfile=recipes/<slug>/recipe.json`.
    Add `-Pout=recipes/<slug>/recipe.md` to write or replace the Markdown after validation.
-   Edit the YAML when making changes. Review the result for taste, doneness, timing,
+   Edit the JSON when making changes. Review the result for taste, doneness, timing,
    food safety and user constraints. Report the path, validation result and material gaps.
+
+## Ingredient uses and food states
+
+Keep a simple quantity such as `"Tomato": "250 g"` or expand an allocation
+inside a step to explain why and how you are using it. For example, the first
+step of the tomato and egg rice recipe includes these fields.
+
+```json
+{
+  "method": ["Washing", "Slicing"],
+  "ingredients": {
+    "Tomato": {
+      "quantity": "250 g",
+      "roles": ["ACIDITY", "MOISTURE"],
+      "preparation": ["Washing", "Slicing"],
+      "desiredOutcome": "Juicy sauce with some distinct wedges"
+    }
+  },
+  "output": "Tomato wedges",
+  "outputState": {
+    "texture": "firm",
+    "moisture": "juicy",
+    "appearance": "Red wedges about 2 cm wide."
+  }
+}
+```
+
+- Only `quantity` is required inside an expanded allocation. Choose roles from
+  `query -Pcatalog=CulinaryFunction`. The ingredient's catalog functions are suggestions.
+  Preparation must reference preparation or processing methods listed in this step.
+- Use `describeTransformation -Pingredient=Tomato -Pmethod=Sautéing` to explore
+  possible results. Pick an outcome and write the instructions and observable
+  completion cues yourself. Consider how previous steps changed the ingredient.
+- Optional `outputState` describes the whole step output. Supply one or more of
+  `texture` (one or several descriptions), `temperature`, `moisture` and `appearance`.
+  Referencing a step as an input brings its state into the receiving step.
+  Describe the new state explicitly. The compiler does not predict changes.
+  Top-level `states` still selects nutrition profiles only.
+- For a food image prompt, put visible colours and plating in the final
+  `appearance`. The image view falls back to the final output and completion cue.
+  The preparation view retains complete steps that include preparation or processing,
+  including any cooking in those steps. Follow the timeline for ordering.
 
 ## Plan fields
 
@@ -37,12 +83,12 @@
   method name in the heading. Instructions may be a single sentence or a list of lines.
 - List all resources under `equipment`, including measuring tools and consumables.
   Use `safety` and `principles` for relevant catalog entries. These fields and `method`
-  accept single names or lists. Use one line per string and quote YAML special characters.
+  accept single names or lists. Keep each string on one line and use unique object keys.
 - Allocate each ingredient when introduced. Use Australian units or `each`.
   The ingredients table doubles as a shopping list, summed in g, ml or each.
-  Pass outputs by step number, e.g. `inputs: [1, 2]`. Each prior output is consumed once in full.
+  Pass outputs by step number, e.g. `"inputs": [1, 2]`. Each prior output is consumed once in full.
   For split portions use the manual workflow below.
-- Steps run sequentially by default. Use `startMinute: 0` or another nonnegative integer
+- Steps run sequentially by default. Use `"startMinute": 0` or another nonnegative integer
   to overlap independent work. Inputs must be ready by that minute. Compilation rejects overlapping use of a single appliance except the stovetop. Check basket size and burner capacity yourself. Preparation sums non-cooking steps, cooking sums steps with a cooking method,
   and elapsed time ends when the last step finishes.
 - Optional `activeMinutes` records hands-on work from zero through the step duration.
@@ -50,10 +96,10 @@
   specify it. Parallel steps can have conflicting attention or cookware requirements.
 - For nutrition, map ingredient names to matching catalog names in `profiles`. Choose the
   correct food state. Alternatively, give the state suffix for a known profile, e.g.
-  `states: {Rice: Cooked, Tomato: Raw}`. Check that the profile describes the actual input,
+  `"states": {"Rice": "Cooked", "Tomato": "Raw"}`. Check that the profile describes the actual input,
   including product type, preparation and salt content. Unknown or conflicting states fail.
   Use edible mass for each ingredient. For volume or count, provide
-  the total edible weight separately, e.g. `weights: {Egg: 100 g}` for two weighed eggs.
+  the total edible weight separately, e.g. `"weights": {"Egg": "100 g"}` for two weighed eggs.
   Missing mappings or weights suppress totals. Unknown nutrient values stay unknown.
   The estimates assume all measured ingredients are consumed.
 

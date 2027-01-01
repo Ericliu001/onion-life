@@ -1,0 +1,121 @@
+{
+  "name": "Soy-butter mushroom and egg rice bowl",
+  "description": "Dinner for one with freshly cooked hot white rice. Rice cooking time is excluded. Contains egg, milk and soy. Soy sauce may contain wheat.",
+  "servings": 1,
+  "steps": [
+    {
+      "title": "Prepare the mushrooms",
+      "method": "Slicing",
+      "ingredients": {
+        "Button Mushroom": "150 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Chef's Knife",
+        "Chopping Board"
+      ],
+      "minutes": 2,
+      "activeMinutes": 2,
+      "instructions": "Wipe the mushrooms clean and slice caps and stems about 5 mm thick.",
+      "done": "The slices are clean and roughly even.",
+      "output": "Sliced mushrooms"
+    },
+    {
+      "title": "Brown the mushrooms and glaze with soy",
+      "method": [
+        "Washing",
+        "Slicing",
+        "Sautéing"
+      ],
+      "inputs": [
+        1
+      ],
+      "ingredients": {
+        "Butter": "5 g",
+        "Spring Onion": "10 g",
+        "Soy Sauce": "5 ml"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Measuring Spoon",
+        "Chef's Knife",
+        "Chopping Board",
+        "Frying Pan",
+        "Stovetop",
+        "Spatula"
+      ],
+      "heat": "Medium",
+      "minutes": 6,
+      "activeMinutes": 3,
+      "principles": [
+        "Maillard Reaction",
+        "Flavour Layering"
+      ],
+      "instructions": [
+        "Melt 5 g unsalted butter in a wide nonstick frying pan. Spread mushrooms in one layer and leave for 2 minutes.",
+        "Meanwhile wash a large spring onion, trim the roots and slice the white and pale green part. Leave the dark green top for serving.",
+        "Stir occasionally until the mushroom juices evaporate and the edges brown. Add the sliced whites for 30 seconds, then toss with 1 teaspoon soy sauce and push to one side."
+      ],
+      "done": "The mushrooms are golden at the edges and glossy with no puddle of sauce.",
+      "output": "Glazed mushrooms"
+    },
+    {
+      "title": "Scramble the eggs beside the mushrooms",
+      "method": [
+        "Whisking",
+        "Scrambling"
+      ],
+      "inputs": [
+        2
+      ],
+      "ingredients": {
+        "Egg": "2 each",
+        "Butter": "5 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Mixing Bowl",
+        "Whisk",
+        "Frying Pan",
+        "Stovetop",
+        "Spatula"
+      ],
+      "safety": "Prevent Cross-Contamination",
+      "heat": "Medium-low",
+      "minutes": 4,
+      "activeMinutes": 4,
+      "instructions": [
+        "Lower the heat. Crack the eggs into a bowl, wash hands and beat the eggs.",
+        "Melt the remaining butter on the clear side. Pour in the eggs and gently fold the set edges inward for 2 to 3 minutes. Keep the mushrooms separate."
+      ],
+      "done": "The eggs form tender, fully set curds with no liquid egg remaining.",
+      "output": "Scrambled eggs and glazed mushrooms"
+    },
+    {
+      "title": "Finish with spring onion greens",
+      "method": [
+        "Slicing",
+        "Plating"
+      ],
+      "inputs": [
+        3
+      ],
+      "ingredients": {
+        "Rice": "180 g",
+        "Spring Onion": "5 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Chef's Knife",
+        "Chopping Board",
+        "Spatula"
+      ],
+      "minutes": 1,
+      "activeMinutes": 1,
+      "principles": "Texture Contrast",
+      "instructions": "Spoon the eggs and mushrooms over freshly cooked hot white rice with a clean spatula. Thinly slice the washed dark green top and scatter it over the bowl.",
+      "done": "The rice is hot and the onion greens are crisp.",
+      "output": "Soy-butter mushroom and egg rice bowl"
+    }
+  ]
+}

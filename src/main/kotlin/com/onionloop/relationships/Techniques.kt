@@ -29,9 +29,10 @@ internal data class MethodKnowledge(
     val effort: Effort,
     val required: Set<Capability>,
     val attention: Effort = effort,
-    val transformations: Set<Transformation> = emptySet(),
+    private val effects: Set<Transformation> = emptySet(),
 ) {
     val item = resolve("methods", name)
+    val transformations = if (item.kind == "CookingMethod") effects + Transformation.HEATING else effects
 }
 
 private val pan = setOf(PAN, HEAT, TURN)
@@ -42,16 +43,16 @@ internal val methods = listOf(
     MethodKnowledge("Mixing", setOf(COATING, CREAMINESS), Effort.MINIMAL, setOf(BOWL, STIR)),
     MethodKnowledge("Plating", setOf(CONTRAST, COLOUR), Effort.MINIMAL, emptySet()),
     MethodKnowledge("Air Frying", setOf(CRUNCH, TOASTED_AROMA), Effort.LOW, setOf(CONVECTION),
-        transformations = setOf(Transformation.BROWNING, Transformation.CRISPING)),
+        effects = setOf(Transformation.BROWNING, Transformation.CRISPING)),
     MethodKnowledge("Microwave Steaming", setOf(TENDERNESS, MOISTURE), Effort.LOW,
-        setOf(MICROWAVE, MICROWAVE_BOWL, VENT), transformations = setOf(Transformation.SOFTENING)),
+        setOf(MICROWAVE, MICROWAVE_BOWL, VENT), effects = setOf(Transformation.SOFTENING)),
     MethodKnowledge("Microwave Reheating", setOf(MOISTURE), Effort.MINIMAL,
-        setOf(MICROWAVE, MICROWAVE_BOWL, STIR), transformations = setOf(Transformation.REHEATING)),
+        setOf(MICROWAVE, MICROWAVE_BOWL, STIR), effects = setOf(Transformation.REHEATING)),
     MethodKnowledge("Scrambling", setOf(TENDERNESS, BODY), Effort.LOW, pan, Effort.HIGH, setOf(Transformation.SETTING)),
     MethodKnowledge("Sautéing", setOf(AROMATIC_DEPTH, TENDERNESS), Effort.LOW, pan, Effort.MODERATE,
-        setOf(Transformation.SOFTENING)),
+        setOf(Transformation.BROWNING, Transformation.SOFTENING)),
     MethodKnowledge("Pan Roasting", setOf(TOASTED_AROMA, AROMATIC_DEPTH), Effort.MODERATE, pan,
-        transformations = setOf(Transformation.BROWNING, Transformation.SOFTENING)),
+        effects = setOf(Transformation.BROWNING, Transformation.SOFTENING)),
     MethodKnowledge("Stir Frying", setOf(CRUNCH, AROMATIC_DEPTH), Effort.MODERATE, pan, Effort.HIGH,
         setOf(Transformation.BROWNING, Transformation.SOFTENING)),
 )

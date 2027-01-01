@@ -23,17 +23,20 @@ internal data class IngredientKnowledge(
 
 }
 
-internal enum class PhysicalProperty { RELEASES_WATER, DENSE, STARCHY, HEAT_SETTING, VOLATILE_AROMATICS, HIGH_SUGAR }
+internal enum class PhysicalProperty { RELEASES_WATER, DENSE, STARCHY, HEAT_SETTING, VOLATILE_AROMATICS, HIGH_SUGAR, LEAFY, MELTABLE, ABSORBENT }
 
 // Typical raw state only. Unlisted foods have no inferred properties.
 private val physicalProperties = buildMap {
     fun register(names: String, vararg properties: PhysicalProperty) {
         for (name in names.split('|')) put(resolve("ingredients", name), properties.toSet())
     }
-    register("Button Mushroom|Portobello Mushroom|Tofu|Zucchini|Tomato|Spinach", PhysicalProperty.RELEASES_WATER)
+    register("Button Mushroom|Portobello Mushroom|Tofu|Zucchini|Tomato", PhysicalProperty.RELEASES_WATER)
     register("Potato|Sweet Potato", PhysicalProperty.DENSE, PhysicalProperty.STARCHY)
     register("Carrot|Pumpkin|Broccoli|Cauliflower", PhysicalProperty.DENSE)
     register("Mint|Basil|Coriander|Parsley|Spring Onion|Sesame Oil", PhysicalProperty.VOLATILE_AROMATICS)
+    register("Spinach", PhysicalProperty.LEAFY, PhysicalProperty.RELEASES_WATER)
+    register("Cheddar Cheese|Mozzarella", PhysicalProperty.MELTABLE)
+    register("Bread|Eggplant", PhysicalProperty.ABSORBENT)
     register("Sugar|Brown Sugar", PhysicalProperty.HIGH_SUGAR)
     register("Chicken Egg", PhysicalProperty.HEAT_SETTING)
 }

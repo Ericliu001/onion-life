@@ -10,7 +10,6 @@ repositories {
 }
 
 dependencies {
-    implementation("org.snakeyaml:snakeyaml-engine:3.0.1")
     implementation("com.google.code.gson:gson:2.11.0")
 }
 
@@ -32,7 +31,7 @@ fun catalogTask(taskName: String, summary: String, vararg optionKeys: String) {
 }
 
 catalogTask("getInventory", "List names grouped by catalog.", "format")
-catalogTask("compileRecipe", "Compile and validate recipe YAML.", "file", "out", "equipment", "strictEquipment")
+catalogTask("compileRecipe", "Compile and validate recipe JSON.", "file", "out", "equipment", "strictEquipment")
 catalogTask("checkRecipe", "Validate recipe Markdown.", "file", "equipment", "strictEquipment")
 catalogTask("listCatalogs", "List catalogs and groups.", "format")
 catalogTask("checkCatalogs", "Validate catalog entries and command registration.")
@@ -46,3 +45,6 @@ file("src/main/resources/catalogs.txt").readLines().forEach { line ->
     catalogTask("list$plural", "List $plural by canonical name.", "format")
     catalogTask("show$kind", "Show $kind by -Pname.", "name", "field", "fields", "format")
 }
+
+catalogTask("describeTransformation", "Match ingredient properties with a method.", "ingredient", "method", "format")
+catalogTask("renderRecipe", "Render one view of a validated recipe.", "file", "view", "out", "equipment", "strictEquipment")

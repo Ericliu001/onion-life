@@ -1,13 +1,13 @@
 # Onion Life
 
 Onion Life exposes cooking catalogs and their relationships, validates recipes and compiles
-YAML into Markdown. The calling agent knows the user, chooses what to query and applies
+JSON into Markdown. The calling agent knows the user, chooses what to query and applies
 personal preferences and constraints. Onion Life stores no user profile.
 
 ## Start here
 
 Use JDK 17 and the Gradle wrapper from the repository root. See the
-[recipe workflow](workflows/recipe/create-recipe.md) and [example plan](recipes/tomato-egg-rice/recipe.yaml).
+[recipe workflow](workflows/recipe/create-recipe.md) and [example plan](recipes/tomato-egg-rice/recipe.json).
 
 ```sh
 ./gradlew -q listCatalogs
@@ -15,7 +15,7 @@ Use JDK 17 and the Gradle wrapper from the repository root. See the
 ./gradlew -q listRelationships
 ./gradlew -q query -Pcatalog=Ingredient -Pnames='Egg|Rice' -Pfields=name,functions
 ./gradlew -q related -Pcatalog=Method -Pname="Air Frying" -Prelation=required -Pfields=name,equipment
-./gradlew -q compileRecipe -Pfile=recipes/tomato-egg-rice/recipe.yaml
+./gradlew -q compileRecipe -Pfile=recipes/tomato-egg-rice/recipe.json
 ```
 
 Use `Ingredient`, `Method` and `Equipment` to query across catalog types. Filter with
@@ -26,7 +26,29 @@ equipment options. The agent determines which items are available.
 For a single `compileRecipe` or `checkRecipe` invocation, optionally supply
 `-Pequipment="Microwave,Air Fryer"` to limit appliances. With `-PstrictEquipment=true`,
 list every available tool, vessel, appliance and consumable. These checks apply only to
-that invocation. Recipe YAML `profiles` maps ingredients to food nutrition records.
+that invocation. The recipe’s `profiles` field maps ingredients to food nutrition records.
+
+## Compose a dish
+
+Use ingredient functions to choose roles for this dish. Query a method against
+an ingredient to see possible outcomes, practical guidance and risks.
+
+```sh
+./gradlew -q describeTransformation -Pingredient="Button Mushroom" -Pmethod="Sautéing" -Pformat=json
+./gradlew -q query -Pcatalog=CulinaryFunction -Pfields=name
+./gradlew -q renderRecipe -Pfile=recipes/tomato-egg-rice/recipe.json -Pview=timeline
+```
+
+A mushroom can brown after evaporation or soften in its juices. Choose the
+outcome that fits the dish. An empty rules list indicates a gap in coverage.
+Rules use typical ingredient properties and do not account for earlier cooking.
+
+The [recipe workflow](workflows/recipe/create-recipe.md#ingredient-uses-and-food-states)
+explains how to record choices and carry intermediate states forward.
+Use `renderRecipe` with `-Pview=shopping|equipment|nutrition|preparation|cooking|timeline|image|full`
+(choose one value). Every view validates the full plan first and accepts the
+same equipment limits and optional Markdown destination as `compileRecipe`.
+Only the full view is a standalone recipe for `checkRecipe`.
 
 ## Find catalog entries
 

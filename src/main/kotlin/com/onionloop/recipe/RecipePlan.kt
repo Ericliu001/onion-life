@@ -1,8 +1,10 @@
 package com.onionloop.recipe
 
-import org.snakeyaml.engine.v2.api.Load
-import org.snakeyaml.engine.v2.api.LoadSettings
-import org.snakeyaml.engine.v2.exceptions.YamlEngineException
+import com.onionloop.relationships.CulinaryFunction
+import com.google.gson.Strictness
+import com.google.gson.stream.JsonReader
+import com.google.gson.stream.JsonToken
+import java.io.IOException
 import java.io.File
 
 internal typealias Fields = Map<String, Any?>
@@ -21,14 +23,46 @@ private fun mapping(value: Any?, label: String): Fields {
     }
 }
 
-internal fun readYaml(file: File): Fields {
+// Check keys before insertion so repeated ingredients cannot silently overwrite quantities.
+private fun JsonReader.readValue(depth: Int = 0): Any? {
+    require(depth <= 32) { "JSON nesting too deep at $path" }
+    return when (peek()) {
+        JsonToken.BEGIN_OBJECT -> {
+            beginObject()
+            val fields = linkedMapOf<String, Any?>()
+            while (hasNext()) {
+                val key = nextName()
+                require(key !in fields) { "Duplicate key at $path" }
+                fields[key] = readValue(depth + 1)
+            }
+            endObject()
+            fields
+        }
+        JsonToken.BEGIN_ARRAY -> {
+            beginArray()
+            val items = buildList { while (hasNext()) add(readValue(depth + 1)) }
+            endArray()
+            items
+        }
+        JsonToken.STRING, JsonToken.NUMBER -> nextString()
+        JsonToken.BOOLEAN -> nextBoolean()
+        JsonToken.NULL -> { nextNull(); null }
+        else -> throw IllegalArgumentException("Unexpected token at $path")
+    }
+}
+
+internal fun readJson(file: File): Fields {
     require(file.isFile && file.canRead()) { "Cannot read $file" }
-    val settings = LoadSettings.builder().setLabel(file.path).setAllowDuplicateKeys(false)
-        .setMaxAliasesForCollections(0).setCodePointLimit(500_000).build()
+    require(file.length() <= 500_000) { "Recipe exceeds 500,000 bytes: $file" }
     return try {
-        mapping(file.bufferedReader().use { Load(settings).loadFromReader(it) }, file.path)
-    } catch (e: YamlEngineException) {
-        throw IllegalArgumentException("Invalid YAML in $file: ${e.message}", e)
+        JsonReader(file.bufferedReader()).use { reader ->
+            reader.strictness = Strictness.STRICT
+            val fields = mapping(reader.readValue(), file.path)
+            require(reader.peek() == JsonToken.END_DOCUMENT) { "Trailing data in $file" }
+            fields
+        }
+    } catch (e: IOException) {
+        throw IllegalArgumentException("Invalid JSON in $file: ${e.message}", e)
     }
 }
 
@@ -55,11 +89,64 @@ private fun Fields.mapOfItems(key: String): Map<Item, String> {
     }
 }
 
+internal data class IngredientUse(
+    val item: Item,
+    val quantity: String,
+    val roles: Set<CulinaryFunction> = emptySet(),
+    val preparation: List<Item> = emptyList(),
+    val desiredOutcome: String? = null,
+)
+
+internal data class FoodState(
+    val texture: List<String>,
+    val temperature: String?,
+    val moisture: String?,
+    val appearance: String?,
+) {
+    fun describe() = listOfNotNull(
+        texture.takeIf { it.isNotEmpty() }?.joinToString(),
+        temperature, moisture, appearance
+    ).joinToString(" · ")
+}
+
+private fun Fields.foodState(): FoodState? {
+    if ("outputState" !in this) return null
+    val state = mapping(this["outputState"], "outputState")
+    state.only("texture", "temperature", "moisture", "appearance")
+    fun text(key: String) = if (key in state) state.required(key) else null
+    return FoodState(state.strings("texture"), text("temperature"), text("moisture"), text("appearance")).also {
+        require(it.describe().isNotEmpty()) { "Empty outputState" }
+    }
+}
+
+private fun Fields.ingredientUses(methods: List<Item>): List<IngredientUse> {
+    if ("ingredients" !in this) return emptyList()
+    val uses = mapping(this["ingredients"], "ingredients").map { (name, value) ->
+        val item = resolve("ingredients", name)
+        if (value !is Map<*, *>) return@map IngredientUse(item, scalar(value))
+        val use = mapping(value, name)
+        use.only("quantity", "roles", "preparation", "desiredOutcome")
+        val roles = use.strings("roles").map { role ->
+            requireNotNull(CulinaryFunction.entries.find { it.name == role }) {
+                "Unknown role '$role' for $name. Query CulinaryFunction."
+            }
+        }.toSet()
+        val preparation = use.strings("preparation").map { resolve("methods", it) }.distinct()
+        require(preparation.all { it in methods && it.kind in setOf("PreparationMethod", "ProcessingMethod") }) {
+            "Preparation for $name must reference preparation or processing methods in this step"
+        }
+        IngredientUse(item, use.required("quantity"), roles, preparation, use["desiredOutcome"]?.let(::scalar))
+    }
+    require(uses.distinctBy { it.item }.size == uses.size) { "Duplicate ingredient aliases in ingredients" }
+    return uses
+}
+
 internal data class Step(
-    val title: String, val output: String, val inputs: List<Int>, val ingredients: Map<Item, String>,
+    val title: String, val output: String, val inputs: List<Int>, val ingredients: List<IngredientUse>,
     val resources: List<Item>, val methods: List<Item>, val rules: List<Item>, val principles: List<Item>,
     val heat: String?, val instructions: List<String>, val done: String, val minutes: Int, val start: Int,
     val activeMinutes: Int? = null,
+    val outputState: FoodState? = null,
 ) {
     val cooking get() = methods.any { it.kind == "CookingMethod" }
     val end get() = start + minutes
@@ -79,7 +166,7 @@ internal fun parsePlan(data: Fields): Plan {
     for ((index, value) in raw.withIndex()) {
         val row = mapping(value, "step ${index + 1}")
         row.only("title", "output", "inputs", "ingredients", "equipment", "method", "safety", "principles",
-            "heat", "instructions", "done", "minutes", "startMinute", "activeMinutes")
+            "heat", "instructions", "done", "minutes", "startMinute", "activeMinutes", "outputState")
         fun lookup(key: String, group: String = key) = row.strings(key).map { resolve(group, it) }.distinct()
         val methods = lookup("method", "methods")
         require(methods.isNotEmpty()) { "Step ${index + 1} needs a method" }
@@ -92,11 +179,12 @@ internal fun parsePlan(data: Fields): Plan {
         }
         val step = Step(
             row["title"]?.let(::scalar) ?: methods.first().entry.name,
-            row.required("output"), inputs, row.mapOfItems("ingredients"),
+            row.required("output"), inputs, row.ingredientUses(methods),
             lookup("equipment"), methods, lookup("safety"), lookup("principles"),
             row["heat"]?.let(::scalar), row.strings("instructions"), row.required("done"),
             row.number("minutes"), start,
             if ("activeMinutes" in row) row.number("activeMinutes", 0) else null,
+            row.foodState(),
         )
         require(step.activeMinutes == null || step.activeMinutes <= step.minutes) {
             "Step ${index + 1} activeMinutes exceeds duration"

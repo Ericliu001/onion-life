@@ -14,8 +14,14 @@ internal fun checkKnowledge(): Map<String, Any> {
     checkGroup("principles", applications.map { it.principle })
     require(ingredients.all { it.functions.isNotEmpty() && it.prepMinutes >= 0 })
     require(capabilities.keys == Capability.entries.toSet() && capabilities.values.all { it.isNotEmpty() })
+    require(rules.distinctBy { it.property to it.transformation }.size == rules.size) { "Duplicate transformation rule" }
+    for (rule in rules) {
+        require(ingredients.any { rule.property in it.properties } && methods.any { rule.transformation in it.transformations }) {
+            "Unreachable transformation rule: $rule"
+        }
+    }
     val profiles = nutritionByItem.values.flatten()
     require(profiles.size == profiles.distinct().size && profiles.toSet() == NutritionProfiles.all.toSet())
     return mapOf("ingredients" to ingredients.size, "methods" to methods.size,
-        "principles" to applications.size, "nutritionProfiles" to profiles.size, "status" to "OK")
+        "rules" to rules.size, "principles" to applications.size, "nutritionProfiles" to profiles.size, "status" to "OK")
 }

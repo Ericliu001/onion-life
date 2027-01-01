@@ -57,6 +57,9 @@ Estimated from edible input weights, assuming all ingredients are consumed.
 #### Ingredients
 - [Vegetable: Tomato] — 250 g
 
+#### Ingredient Uses
+- Tomato — acidity, moisture · Washing, Slicing · Juicy sauce with some distinct wedges
+
 #### Kitchen Tools
 - [KitchenTool: Kitchen Scale]
 - [KitchenTool: Chef's Knife]
@@ -75,6 +78,9 @@ Estimated from edible input weights, assuming all ingredients are consumed.
 #### Completion Indicators
 The wedges are roughly 2 cm wide.
 
+#### Output State
+firm · juicy · Red wedges about 2 cm wide.
+
 #### Output
 Tomato wedges
 
@@ -83,6 +89,9 @@ Tomato wedges
 #### Ingredients
 - [Egg: Chicken Egg] — 2 each
 - [CookingFat: Canola Oil] — 5 g
+
+#### Ingredient Uses
+- Chicken Egg — protein, tenderness · Whisking · Distinct curds that hold together in the sauce
 
 #### Cookware
 - [Cookware: Frying Pan]
@@ -117,6 +126,9 @@ Medium-low
 #### Completion Indicators
 The curds are firm and no liquid egg remains.
 
+#### Output State
+tender, fully set · Yellow curds.
+
 #### Output
 Scrambled eggs
 
@@ -124,6 +136,9 @@ Scrambled eggs
 
 #### Inputs
 - [Step 1: Tomato wedges] — all
+
+#### Input States
+- Tomato wedges — firm · juicy · Red wedges about 2 cm wide.
 
 #### Ingredients
 - [CookingFat: Canola Oil] — 4 g
@@ -155,6 +170,9 @@ Medium
 #### Completion Indicators
 The tomatoes have softened and the juices coat the spatula.
 
+#### Output State
+hot · thick enough to coat a spatula · Soft wedges in red sauce.
+
 #### Output
 Saucy tomatoes
 
@@ -163,6 +181,10 @@ Saucy tomatoes
 #### Inputs
 - [Step 2: Scrambled eggs] — all
 - [Step 3: Saucy tomatoes] — all
+
+#### Input States
+- Scrambled eggs — tender, fully set · Yellow curds.
+- Saucy tomatoes — hot · thick enough to coat a spatula · Soft wedges in red sauce.
 
 #### Ingredients
 - [Grain: White Rice] — 150 g
@@ -192,6 +214,9 @@ Low
 
 #### Completion Indicators
 The eggs are coated in sauce and the rice is hot.
+
+#### Output State
+tender, saucy · hot · Yellow egg curds and red tomato wedges in a glossy sauce spooned over white rice.
 
 #### Output
 Tomato and egg rice

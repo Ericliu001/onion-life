@@ -3,6 +3,7 @@ package com.onionloop.cli
 import com.onionloop.catalog.Registry
 import com.onionloop.query.*
 import com.onionloop.recipe.resolve
+import com.onionloop.relationships.describeTransformation
 import com.onionloop.relationships.Kitchen
 import com.onionloop.relationships.checkKnowledge
 import com.onionloop.schema.*
@@ -30,6 +31,9 @@ private fun kitchen(options: Map<String, String>): Kitchen {
 internal fun command(task: String, options: Map<String, String> = emptyMap()): String {
     val catalogs = Registry.catalogs
     val result = when {
+        task == "describeTransformation" -> describeTransformation(options.required("ingredient"), options.required("method"))
+        task == "renderRecipe" -> return compileFile(File(options.required("file")), options["out"]?.let(::File),
+            kitchen(options), options.required("view"))
         task == "compileRecipe" -> return compileFile(File(options.required("file")), options["out"]?.let(::File), kitchen(options))
         task == "checkRecipe" -> {
             val file = File(options.required("file"))
