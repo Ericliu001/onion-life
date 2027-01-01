@@ -1,7 +1,7 @@
 package com.onionloop.cli
 
 import com.onionloop.recipe.*
-import com.onionloop.knowledge.Kitchen
+import com.onionloop.relationships.Kitchen
 import com.onionloop.catalog.Registry
 import com.onionloop.model.*
 import kotlin.math.abs

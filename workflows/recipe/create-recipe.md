@@ -1,39 +1,10 @@
 # Create a recipe
 
-Choose the [decision query](../../README.md#request-context-for-one-decision) that resolves
-the current uncertainty. Keep the ingredient list, equipment and priorities consistent between
-calls. There is no required sequence of decisions.
-
-1. Start with cooking context. Use the current request over saved preferences. Omit ingredients
-   for open discovery or specify known ingredients and equipment. Clarify unresolved safety
-   constraints. The catalog describes supported items, not the user's pantry.
-
-   ```sh
-   ./gradlew -q getCookingContext -Pdecision=PLAN_DISH -Pingredients="Egg,Rice" \
-     -Pequipment="Frying Pan,Stovetop,Spatula" -PmaxIngredients=5 -PmaxCookingVessels=1
-   ```
-
-   Pass the same equipment and profile options to discovery, compilation and review.
-   For an appliance limit use `-Pequipment="Microwave,Air Fryer"`. Confirm the remaining
-   tools under `needs` and list them in the relevant steps. Add `-PstrictEquipment=true`
-   only for a complete inventory including utensils and cookware. Check transformations
-   and handling advice before choosing how to prepare each ingredient.
-
-   When a choice needs more information, ask a narrower question.
-
-   - Use `SELECT_INGREDIENTS` for a missing function or `BALANCE_FLAVOUR` to check what the
-     existing ingredients already contribute. Taste intensity depends on amounts.
-   - Use `SELECT_COOKING_METHOD` to compare treatments for a component. Use
-     `PLAN_PREPARATION` with `-Pmethods="Air Frying"` once a technique is chosen.
-   - Use `SIMPLIFY_RECIPE` to look for ways to reduce work. Check that any substitution
-     preserves the functions the dish actually needs.
-
-   Invent a simple dish. Look for ways to get more from ingredients already selected, such
-   as varying cuts or adding an aromatic in two stages. Consider an extra ingredient only
-   if its flavour, texture or nutritional contribution justifies the work. Alternatives
-   are optional. Preserve essential functions. Check remaining equipment needs, cooking
-   time for staples, cleanup and ingredient precautions. Use `-Pfunctions=ACIDITY,CRUNCH`
-   to explore a specific idea. Use `getRecipeContext` for additional details only if needed.
+1. Use the current request and what you know about the user to choose the dish and
+   account for dietary needs, time and available equipment. Keep personal preferences
+   in the calling agent. Clarify unresolved safety constraints. Use the
+   [catalog queries](../../README.md#start-here) to retrieve relevant facts and relationships.
+   Check each method’s required capabilities against available equipment.
 
 2. Write `recipes/<slug>/recipe.yaml`. See the [complete example](../../recipes/tomato-egg-rice/recipe.yaml).
    Enter the creative decisions and step allocations only.
@@ -53,17 +24,10 @@ calls. There is no required sequence of decisions.
        output: Carrot rounds
    ```
 
-   If scheduling or equipment use is uncertain, use `PLAN_EXECUTION` with the complete
-   `-Pfile` and an optional `-Pstep`. Use `REVIEW_RECIPE` for whole-dish constraints and
-   nutrition coverage. Correct issues in the YAML before compiling.
-
 3. Compile with `./gradlew -q compileRecipe -Pfile=recipes/<slug>/recipe.yaml`.
    Add `-Pout=recipes/<slug>/recipe.md` to write or replace the Markdown after validation.
    Edit the YAML when making changes. Review the result for taste, doneness, timing,
    food safety and user constraints. Report the path, validation result and material gaps.
-
-The workflow ends with compilation and delivery. `evaluateRecipe` and other analysis
-commands are available separately if requested.
 
 ## Plan fields
 

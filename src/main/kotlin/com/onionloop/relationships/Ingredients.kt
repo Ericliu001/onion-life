@@ -1,6 +1,6 @@
-package com.onionloop.knowledge
+package com.onionloop.relationships
 
-import com.onionloop.knowledge.CulinaryFunction.*
+import com.onionloop.relationships.CulinaryFunction.*
 import com.onionloop.recipe.*
 
 internal enum class CulinaryFunction {
@@ -20,15 +20,7 @@ internal data class IngredientKnowledge(
 ) {
     val properties get() = physicalProperties[item].orEmpty()
 
-    fun handling(changes: Set<Transformation>): String? = when {
-        Transformation.CRISPING in changes && PhysicalProperty.RELEASES_WATER in properties ->
-            "Dry the surface, leave space for evaporation and sauce after crisping."
-        Transformation.CRISPING in changes && PhysicalProperty.STARCHY in properties ->
-            "For crisp edges, dry the surface before air frying."
-        Transformation.SOFTENING in changes && PhysicalProperty.DENSE in properties ->
-            "Use small even pieces and check the thickest centre."
-        else -> null
-    }
+
 }
 
 internal enum class PhysicalProperty { RELEASES_WATER, DENSE, STARCHY, HEAT_SETTING, VOLATILE_AROMATICS, HIGH_SUGAR }

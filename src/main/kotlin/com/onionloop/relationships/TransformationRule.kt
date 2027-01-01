@@ -1,7 +1,7 @@
-package com.onionloop.knowledge
+package com.onionloop.relationships
 
-import com.onionloop.knowledge.PhysicalProperty.*
-import com.onionloop.knowledge.Transformation.*
+import com.onionloop.relationships.PhysicalProperty.*
+import com.onionloop.relationships.Transformation.*
 
 internal data class TransformationRule(
     val property: PhysicalProperty,
@@ -11,7 +11,7 @@ internal data class TransformationRule(
     val risk: String,
 )
 
-private val rules = listOf(
+internal val rules = listOf(
     TransformationRule(RELEASES_WATER, BROWNING, "Surface browning after evaporation",
         "Leave room for evaporation and season with liquids late.", "Crowding traps moisture."),
     TransformationRule(RELEASES_WATER, CRISPING, "Dry, crisp edges",
@@ -30,8 +30,3 @@ private val rules = listOf(
         "Apply sugary coatings near the end.", "Sugar can scorch before the centre cooks."),
 )
 
-// HEATING also applies to specific heat transformations such as crisping and softening.
-internal fun IngredientKnowledge.rulesFor(method: MethodKnowledge) = rules.filter {
-    it.property in properties && (it.transformation in method.transformations ||
-        it.transformation == HEATING && method.item.kind == "CookingMethod")
-}

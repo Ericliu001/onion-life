@@ -31,28 +31,18 @@ fun catalogTask(taskName: String, summary: String, vararg optionKeys: String) {
     }
 }
 
-catalogTask("getInventory", "List compact catalog inventory and preferences.", "profile")
-catalogTask("getRecipeContext", "Batch lookup for recipe planning.", "ingredients", "equipment", "methods",
-    "principles", "safety", "fields", "profile")
-catalogTask("compileRecipe", "Compile and validate recipe YAML.", "file", "out", "equipment", "strictEquipment", "profile")
-catalogTask("listCatalogs", "List catalog commands and reference types.")
+catalogTask("getInventory", "List names grouped by catalog.", "format")
+catalogTask("compileRecipe", "Compile and validate recipe YAML.", "file", "out", "equipment", "strictEquipment")
+catalogTask("checkRecipe", "Validate recipe Markdown.", "file", "equipment", "strictEquipment")
+catalogTask("listCatalogs", "List catalogs and groups.", "format")
 catalogTask("checkCatalogs", "Validate catalog entries and command registration.")
-catalogTask("checkRecipe", "Validate recipe Markdown at -Pfile.", "file", "equipment", "strictEquipment", "profile")
+catalogTask("checkKnowledge", "Validate relationships and catalog coverage.", "format")
+catalogTask("describeCatalog", "List fields and outgoing relationships.", "catalog", "format")
+catalogTask("listRelationships", "List source, field and target catalogs.", "format")
+catalogTask("query", "Read matching records.", "catalog", "name", "names", "where", "fields", "format")
+catalogTask("related", "Follow a named relationship.", "catalog", "name", "relation", "fields", "format")
 file("src/main/resources/catalogs.txt").readLines().forEach { line ->
     val (kind, plural) = line.split(" ")
-    catalogTask("list$plural", "List $plural by canonical name.")
-    catalogTask("show$kind", "Show $kind by -Pname, optionally -Pfield or -Pfields.", "name", "field", "fields")
-}
-
-val cookingOptions = arrayOf("format", "profile", "maxActiveMinutes", "maxElapsedMinutes",
-    "maxIngredients", "maxCookingVessels", "maxPrepMinutes", "strictEquipment", "maxEffort", "exclude", "limit")
-catalogTask("getCookingContext", "Plan a dish from culinary functions and effort limits.",
-    "ingredients", "equipment", "functions", "methods", "benefits",
-    "decision", "priorities", "file", "step", *cookingOptions)
-catalogTask("findIngredients", "Discover full and partial culinary function matches.", "functions", *cookingOptions)
-catalogTask("findMethods", "Find techniques by benefit and available equipment.", "benefits", "equipment", *cookingOptions)
-catalogTask("findEquipment", "Find equipment alternatives by capability.", "method", "format")
-catalogTask("checkKnowledge", "Check planning knowledge against the catalogs.", "format")
-for (task in listOf("evaluateRecipe", "evaluateEffort", "evaluateNutrition", "suggestSimplifications", "compareRecipes")) {
-    catalogTask(task, "Optional recipe analysis.", "file", "files", "equipment", *cookingOptions)
+    catalogTask("list$plural", "List $plural by canonical name.", "format")
+    catalogTask("show$kind", "Show $kind by -Pname.", "name", "field", "fields", "format")
 }

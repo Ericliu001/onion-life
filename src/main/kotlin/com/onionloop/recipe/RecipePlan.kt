@@ -139,13 +139,3 @@ internal fun Plan.applianceConflicts() = buildList {
     }
 }
 
-// A recipe consumes whole outputs. Follow only the inputs feeding this step.
-internal fun Plan.ingredientsAt(number: Int): Set<Item> = buildSet {
-    val pending = ArrayDeque<Int>()
-    pending.add(number)
-    while (pending.isNotEmpty()) {
-        val step = steps[pending.removeLast() - 1]
-        addAll(step.ingredients.keys)
-        pending.addAll(step.inputs)
-    }
-}

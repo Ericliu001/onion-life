@@ -1,7 +1,7 @@
-package com.onionloop.knowledge
+package com.onionloop.relationships
 
-import com.onionloop.knowledge.Capability.*
-import com.onionloop.knowledge.CulinaryFunction.*
+import com.onionloop.relationships.Capability.*
+import com.onionloop.relationships.CulinaryFunction.*
 import com.onionloop.recipe.*
 
 internal enum class Effort { MINIMAL, LOW, MODERATE, HIGH }

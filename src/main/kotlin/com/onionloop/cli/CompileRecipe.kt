@@ -1,7 +1,7 @@
 package com.onionloop.cli
 
 import com.onionloop.recipe.*
-import com.onionloop.knowledge.Kitchen
+import com.onionloop.relationships.Kitchen
 import java.io.File
 
 private val sections = mapOf("Cookware" to "Cookware", "KitchenTool" to "Kitchen Tools",

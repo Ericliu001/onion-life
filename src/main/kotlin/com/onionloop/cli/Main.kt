@@ -1,7 +1,11 @@
 package com.onionloop.cli
 
 import com.onionloop.catalog.Registry
-import com.onionloop.knowledge.Settings
+import com.onionloop.query.*
+import com.onionloop.recipe.resolve
+import com.onionloop.relationships.Kitchen
+import com.onionloop.relationships.checkKnowledge
+import com.onionloop.schema.*
 import java.io.File
 import kotlin.system.exitProcess
 
@@ -15,41 +19,50 @@ fun main(args: Array<String>) {
     }
 }
 
+private fun kitchen(options: Map<String, String>): Kitchen {
+    val equipment = options["equipment"]?.takeIf { it.isNotBlank() }?.split(',').orEmpty()
+    val strict = options["strictEquipment"]?.let {
+        requireNotNull(it.toBooleanStrictOrNull()) { "strictEquipment must be true or false" }
+    } ?: false
+    return Kitchen(equipment.map { resolve("equipment", it) }, strict)
+}
+
 internal fun command(task: String, options: Map<String, String> = emptyMap()): String {
-    fun required(key: String) = requireNotNull(options[key]?.takeIf { it.isNotBlank() }) { "$task requires -P$key" }
     val catalogs = Registry.catalogs
-    return when {
-        task in planningCommands -> cookingCommand(task, options)
-        task == "getInventory" -> inventory(options)
-        task == "getRecipeContext" -> recipeContext(options)
-        task == "compileRecipe" -> compileFile(File(required("file")), options["out"]?.let(::File), Settings(options).kitchen)
-        task == "listCatalogs" -> catalogs.joinToString("\n") { "${it.kind}  list${it.plural}  show${it.kind}" }
+    val result = when {
+        task == "compileRecipe" -> return compileFile(File(options.required("file")), options["out"]?.let(::File), kitchen(options))
+        task == "checkRecipe" -> {
+            val file = File(options.required("file"))
+            require(file.isFile && file.canRead()) { "Cannot read $file" }
+            checkRecipe(file.readText(), kitchen(options))
+            return "Recipe OK: $file"
+        }
         task == "checkCatalogs" -> {
             val commands = Registry::class.java.getResourceAsStream("/catalogs.txt")!!.bufferedReader().readLines()
             require(commands == catalogs.map { "${it.kind} ${it.plural}" }) { "Registry and catalogs.txt differ" }
-            "${catalogs.size} catalogs, ${catalogs.sumOf { it.all.size }} entries OK"
+            return "${catalogs.size} catalogs, ${catalogs.sumOf { it.all.size }} entries OK"
         }
-        task == "checkRecipe" -> {
-            val file = File(required("file"))
-            require(file.isFile && file.canRead()) { "Cannot read $file" }
-            checkRecipe(file.readText(), Settings(options).kitchen)
-            "Recipe OK: $file"
+        task == "checkKnowledge" -> {
+            checkRelationships()
+            checkKnowledge()
         }
-        task.startsWith("list") -> Registry.byPlural.getValue(task.removePrefix("list")).all.joinToString("\n") { it.name }
-        task.startsWith("show") -> {
-            val entry = Registry.byKind.getValue(task.removePrefix("show"))[required("name")]
-            require("field" !in options || "fields" !in options) { "Choose either -Pfield or -Pfields" }
-            val keys = when {
-                "field" in options -> listOf(required("field"))
-                "fields" in options -> required("fields").split(',').map(String::trim)
-                else -> return entry.toPrompt()
-            }
-            val fields = entry.fields()
-            keys.joinToString("\n") { key ->
-                val value = requireNotNull(fields[key]) { "Unknown field '$key'. Available: ${fields.keys.joinToString()}" }
-                if (keys.size == 1) value else "$key: $value"
-            }
+        task == "getInventory" -> byKind.mapValues { (_, entries) -> entries.map { it["name"] } }
+        task == "listCatalogs" -> (byKind.keys + groups.keys).associateWith { kind ->
+            Registry.byKind[kind]?.let { "list${it.plural}  show$kind" } ?: "query -Pcatalog=$kind"
         }
+        task == "describeCatalog" -> describe(options.required("catalog"))
+        task == "listRelationships" -> relations.map { mapOf("source" to it.source, "field" to it.field, "target" to it.target) }
+        task.startsWith("list") -> Registry.byPlural.getValue(task.removePrefix("list")).all.map { it.name }
+        task.startsWith("show") || task == "query" || task == "related" -> query(task, options)
         else -> throw IllegalArgumentException("Unknown task $task")
+    }
+    return when (options["format"] ?: "text") {
+        "json" -> json(result)
+        "text" -> when {
+            task.startsWith("list") && result is List<*> && task != "listRelationships" -> result.joinToString("\n")
+            task.startsWith("show") && result is Map<*, *> && result.size == 1 -> render(result.values.single())
+            else -> render(result)
+        }
+        else -> throw IllegalArgumentException("Use -Pformat=text or json")
     }
 }
