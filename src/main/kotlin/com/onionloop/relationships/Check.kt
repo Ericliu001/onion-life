@@ -10,6 +10,7 @@ internal fun checkKnowledge(): Map<String, Any> {
         require(catalog.toSet() == registered.toSet()) { "Missing $group: ${(catalog - registered.toSet()).map { it.ref }}" }
     }
     checkGroup("ingredients", ingredients.map { it.item })
+    checkGroup("ingredients", planning.map { it.item })
     checkGroup("methods", methods.map { it.item })
     checkGroup("principles", applications.map { it.principle })
     require(ingredients.all { it.functions.isNotEmpty() && it.prepMinutes >= 0 })

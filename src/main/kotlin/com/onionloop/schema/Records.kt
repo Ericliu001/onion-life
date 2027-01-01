@@ -18,6 +18,8 @@ private fun fields(value: Any): Record = gson.fromJson(gson.toJsonTree(value), r
 private fun Iterable<Enum<*>>.names() = map { it.name }
 private fun Iterable<Item>.equipmentNames() = map { it.entry.name }
 
+private val planningByItem = planning.associateBy { it.item }
+
 private val details = buildMap<Item, Record> {
     for (food in ingredients) put(food.item, mapOf(
         "functions" to food.functions.names(),
@@ -25,7 +27,16 @@ private val details = buildMap<Item, Record> {
         "prepMinutes" to food.prepMinutes,
         "tip" to food.tip,
         "nutritionProfiles" to nutritionByItem[food.item].orEmpty().map { it.name },
-    ))
+    ) + planningByItem.getValue(food.item).let { plan -> mapOf(
+        "keeps" to plan.keeps.name,
+        "keepsOpened" to plan.keepsOpened.name,
+        "freezing" to plan.freezing.name,
+        "soldAs" to plan.soldAs,
+        "afterOpening" to plan.afterOpening,
+        "freezingTip" to plan.freezingTip,
+        "useUp" to plan.useUp,
+        "cookedYield" to plan.cookedYield,
+    ) })
     for (method in methods) put(method.item, mapOf(
         "benefits" to method.benefits.names(),
         "effort" to method.effort.name,
@@ -77,6 +88,7 @@ internal val relations = listOf(
     Relation("Method", "equipment", "Equipment"),
     Relation("Capability", "equipment", "Equipment"),
     Relation("CulinaryPrinciple", "functions", "CulinaryFunction"),
+    Relation("Recipe", "perishables", "Ingredient"),
     Relation("TransformationRule", "property", "PhysicalProperty"),
     Relation("TransformationRule", "transformation", "Transformation"),
 )

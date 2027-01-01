@@ -5,7 +5,8 @@ import java.io.File
 // Keep templates out of discovery and never interpret a supplied name as a path.
 private val workflows = mapOf(
     "RequestToDish" to File("workflows/recipe/request-to-dish.md"),
-    "DishToRecipe" to File("workflows/recipe/dish-to-recipe.md")
+    "DishToRecipe" to File("workflows/recipe/dish-to-recipe.md"),
+    "RequestToMealPlan" to File("workflows/recipe/request-to-meal-plan.md")
 )
 
 internal fun listWorkflows(query: String): Map<String, String> =

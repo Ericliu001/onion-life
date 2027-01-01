@@ -1,0 +1,122 @@
+{
+  "name": "Black bean and corn chilli",
+  "description": "A batch of four made from tins, frozen corn and long-keeping vegetables. Check the spice labels for allergens.",
+  "servings": 4,
+  "steps": [
+    {
+      "title": "Chop the vegetables",
+      "method": [
+        "Washing",
+        "Slicing"
+      ],
+      "ingredients": {
+        "Onion": "150 g",
+        "Carrot": "200 g",
+        "Garlic": "10 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Chef's Knife",
+        "Chopping Board"
+      ],
+      "minutes": 7,
+      "activeMinutes": 7,
+      "instructions": "Wash and trim the carrots. Peel the onion and garlic. Chop everything finely, keeping the carrot pieces under 1 cm.",
+      "done": "The pieces are small and even.",
+      "output": "Chopped vegetables"
+    },
+    {
+      "title": "Soften the vegetables and toast the spice",
+      "method": "Sautéing",
+      "inputs": [
+        1
+      ],
+      "ingredients": {
+        "Canola Oil": "20 ml",
+        "Ground Cumin": "2 tsp",
+        "Paprika": "2 tsp",
+        "Chili Flakes": "¼ tsp"
+      },
+      "equipment": [
+        "Measuring Spoon",
+        "Dutch Oven",
+        "Stovetop",
+        "Spatula"
+      ],
+      "heat": "Medium",
+      "minutes": 9,
+      "activeMinutes": 9,
+      "instructions": [
+        "Warm the oil in the pot. Cook the vegetables for about eight minutes, stirring often.",
+        "Stir in the cumin, paprika and chilli flakes for one minute."
+      ],
+      "done": "The onion is soft and the spices smell fragrant.",
+      "output": "Spiced vegetables"
+    },
+    {
+      "title": "Simmer the chilli",
+      "method": "Simmering",
+      "inputs": [
+        2
+      ],
+      "ingredients": {
+        "Canned Black Beans": "480 g",
+        "Canned Tomatoes": "800 g",
+        "Frozen Corn": "200 g",
+        "Water": "150 ml",
+        "Salt": "½ tsp"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Colander",
+        "Measuring Cup",
+        "Measuring Spoon",
+        "Dutch Oven",
+        "Stovetop",
+        "Spatula"
+      ],
+      "heat": "Medium-high to boil, then low",
+      "minutes": 28,
+      "activeMinutes": 7,
+      "instructions": [
+        "Drain and rinse the beans, then weigh 480 g, about two 400 g tins. Add to the pot with the tomatoes, corn, water and salt.",
+        "Bring to a boil, then lower the heat and simmer for about 23 minutes. Stir now and then."
+      ],
+      "done": "The carrot is tender and the sauce coats the beans.",
+      "output": "Bean chilli",
+      "outputState": {
+        "texture": "chunky",
+        "temperature": "hot",
+        "appearance": "Dark red sauce with black beans and yellow corn."
+      }
+    },
+    {
+      "title": "Serve and store the rest",
+      "method": "Cooling and Portioning",
+      "inputs": [
+        3
+      ],
+      "equipment": [
+        "Ladle",
+        "Storage Container"
+      ],
+      "safety": [
+        "Cool Leftovers Quickly",
+        "Refrigerate Leftovers",
+        "Freeze and Thaw Leftovers",
+        "Reheat Until Steaming Hot"
+      ],
+      "minutes": 5,
+      "activeMinutes": 5,
+      "instructions": [
+        "Serve the portions being eaten now.",
+        "Divide the rest into single-portion containers. Cover, label with the date, and refrigerate or freeze within two hours of cooking."
+      ],
+      "done": "Every stored portion is labelled and in the fridge or freezer.",
+      "output": "Four chilli portions",
+      "outputState": {
+        "appearance": "A bowl of dark red chilli with black beans and yellow corn."
+      }
+    }
+  ]
+}

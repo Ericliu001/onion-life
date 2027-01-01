@@ -5,4 +5,9 @@ import com.onionloop.model.FoodSafetyRule
 
 object FoodSafetyRules : Catalog<FoodSafetyRule>("FoodSafetyRule", "FoodSafetyRules", listOf(
     preventCrossContamination,
+    coolLeftoversQuickly,
+    refrigerateLeftovers,
+    storeCookedRiceAndPasta,
+    freezeAndThawLeftovers,
+    reheatUntilSteamingHot,
 ))

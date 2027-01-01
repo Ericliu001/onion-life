@@ -39,6 +39,8 @@ Turn a dish concept or direct request into a timed recipe, then compile and vali
    Add `-Pout=recipes/<slug>/recipe.md` to write or replace the Markdown after validation.
    Edit the JSON when making changes. Review the result for taste, doneness, timing,
    food safety and user constraints. Report the path, validation result and material gaps.
+   To make a recipe in this repository searchable for meal plans, add an entry under
+   `src/main/kotlin/com/onionloop/catalog/recipes/` and register it in `Recipes.kt`.
 
 ## Ingredient uses and food states
 

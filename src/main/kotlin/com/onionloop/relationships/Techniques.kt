@@ -5,7 +5,8 @@ import com.onionloop.relationships.CulinaryFunction.*
 import com.onionloop.recipe.*
 
 internal enum class Effort { MINIMAL, LOW, MODERATE, HIGH }
-internal enum class Capability { PAN, HEAT, TURN, CUT, BOARD, BOWL, STIR, BEAT, CONVECTION, MICROWAVE, MICROWAVE_BOWL, VENT }
+internal enum class Capability { PAN, HEAT, TURN, CUT, BOARD, BOWL, STIR, BEAT, CONVECTION, MICROWAVE, MICROWAVE_BOWL, VENT,
+    POT, OVEN, OVEN_DISH, RICE_VESSEL, RICE_HEAT, CONTAINER }
 internal enum class Transformation { BROWNING, CRISPING, SOFTENING, REHEATING, SETTING, HEATING }
 
 internal val capabilities = mapOf(
@@ -21,6 +22,12 @@ internal val capabilities = mapOf(
     BOWL to listOf("Mixing Bowl", "Microwave Safe Bowl"),
     STIR to listOf("Spatula", "Ladle"),
     BEAT to listOf("Whisk"),
+    POT to listOf("Saucepan", "Stockpot", "Dutch Oven"),
+    OVEN to listOf("Oven"),
+    OVEN_DISH to listOf("Baking Tray", "Baking Dish", "Dutch Oven"),
+    RICE_VESSEL to listOf("Rice Cooker", "Saucepan", "Dutch Oven"),
+    RICE_HEAT to listOf("Rice Cooker", "Stovetop"),
+    CONTAINER to listOf("Storage Container"),
 ).mapValues { (_, names) -> names.map { resolve("equipment", it) } }
 
 internal data class MethodKnowledge(
@@ -55,6 +62,17 @@ internal val methods = listOf(
         effects = setOf(Transformation.BROWNING, Transformation.SOFTENING)),
     MethodKnowledge("Stir Frying", setOf(CRUNCH, AROMATIC_DEPTH), Effort.MODERATE, pan, Effort.HIGH,
         setOf(Transformation.BROWNING, Transformation.SOFTENING)),
+    MethodKnowledge("Simmering", setOf(TENDERNESS, BODY, AROMATIC_DEPTH), Effort.LOW, setOf(POT, HEAT, STIR),
+        effects = setOf(Transformation.SOFTENING)),
+    MethodKnowledge("Boiling", setOf(TENDERNESS), Effort.LOW, setOf(POT, HEAT),
+        effects = setOf(Transformation.SOFTENING)),
+    MethodKnowledge("Baking", setOf(TOASTED_AROMA, CRUNCH), Effort.LOW, setOf(OVEN, OVEN_DISH), Effort.MINIMAL,
+        setOf(Transformation.BROWNING, Transformation.SOFTENING)),
+    MethodKnowledge("Rice Cooking", setOf(TENDERNESS, BODY), Effort.LOW, setOf(RICE_VESSEL, RICE_HEAT), Effort.MINIMAL,
+        setOf(Transformation.SOFTENING)),
+    MethodKnowledge("Cooling and Portioning", emptySet(), Effort.LOW, setOf(CONTAINER)),
+    MethodKnowledge("Freezing", emptySet(), Effort.MINIMAL, setOf(CONTAINER)),
+    MethodKnowledge("Thawing", emptySet(), Effort.MINIMAL, emptySet()),
 )
 
 internal fun MethodKnowledge.missing(available: List<Item>) =

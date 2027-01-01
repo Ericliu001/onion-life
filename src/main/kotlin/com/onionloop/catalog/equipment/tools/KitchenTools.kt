@@ -19,4 +19,5 @@ object KitchenTools : Catalog<KitchenTool>("KitchenTool", "KitchenTools", listOf
     measuringCup,
     ladle,
     kitchenThermometer,
+    storageContainer,
 ))
