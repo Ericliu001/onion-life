@@ -5,7 +5,7 @@ import com.onionloop.recipe.*
 
 internal enum class CulinaryFunction {
     SWEETNESS, SALTINESS, ACIDITY, BITTERNESS, UMAMI, RICHNESS, PUNGENCY, FRESHNESS,
-    AROMATIC_DEPTH, FRAGRANCE, TOASTED_AROMA, CRUNCH, CREAMINESS, TENDERNESS, CHEWINESS,
+    AROMATIC_DEPTH, FRAGRANCE, TOASTED_AROMA, FERMENTED_AROMA, CRUNCH, CREAMINESS, TENDERNESS, CHEWINESS,
     MOISTURE, LUBRICATION, BODY, BINDING, THICKENING, EMULSIFYING, COATING, PROTEIN,
     CARBOHYDRATE, FIBRE, FAT, COLOUR, CONTRAST, LIFT
 }
@@ -108,8 +108,12 @@ internal val ingredients = buildList {
     addFoods("Mozzarella", 1, RICHNESS, CHEWINESS, PROTEIN)
     addFoods("Mayonnaise", 0, COATING, CREAMINESS, RICHNESS, ACIDITY)
     addFoods("Mustard", 0, PUNGENCY, ACIDITY, EMULSIFYING)
-    addFoods("Soy Sauce|Oyster Sauce|Fish Sauce", 0, UMAMI, SALTINESS,
-        tip = "Taste before adding extra salt.")
+    addFoods("Soy Sauce", 0, UMAMI, SALTINESS, FERMENTED_AROMA,
+        tip = "Taste after reducing before adding more soy sauce, as evaporation concentrates the salt.")
+    addFoods("Oyster Sauce", 0, UMAMI, SALTINESS, SWEETNESS, BODY, COATING,
+        tip = "Stir in a little water to help the sauce spread evenly, then reduce to a glaze.")
+    addFoods("Fish Sauce", 0, UMAMI, SALTINESS, FERMENTED_AROMA, PUNGENCY,
+        tip = "Add gradually. Cook longer for a milder aroma or add near the end for a more pungent finish.")
     addFoods("Tomato Sauce", 0, ACIDITY, SWEETNESS, COLOUR)
     addFoods("Vegetable Stock|Chicken Stock", 0, MOISTURE, UMAMI)
     addFoods("Water", 0, MOISTURE)

@@ -47,9 +47,8 @@ These are decisions to make as needed, in whatever order fits the request.
    rule list means coverage is missing. Account for earlier cooking and
    identify what could undo the result, such as sauce soaking a crisp crust.
 4. **Balance the dish.** Give each ingredient a purpose. Use `query` on
-   Ingredient functions to find a missing quality. Consider whether richness
-   needs acidity, soft textures need contrast or a second salty sauce is
-   redundant. Avoid adding ingredients merely to fill every role.
+   Ingredient functions to find a missing quality. Avoid adding ingredients
+   merely to fill every role.
 5. **Check the effort.** Compare hands-on work, elapsed time, purchases and
    cleanup with the benefit of each extra step. Reuse a pan or overlap
    independent work when feasible. If the brief cannot fit, explain the
