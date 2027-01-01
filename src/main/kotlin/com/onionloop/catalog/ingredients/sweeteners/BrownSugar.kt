@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.sweeteners
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val brownSugar = Ingredient(
     name = "Brown Sugar",
     aliases = emptyList(),
     category = "Sweetener",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Sugar with molasses",
     flavour = "Sweet",
     aroma = "Caramel",

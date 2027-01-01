@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.seasonings
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val salt = Ingredient(
     name = "Salt",
     aliases = emptyList(),
     category = "Seasoning",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Fine table salt",
     flavour = "Salty",
     aroma = "Odourless",

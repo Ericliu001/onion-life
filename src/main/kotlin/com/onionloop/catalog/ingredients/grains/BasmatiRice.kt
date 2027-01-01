@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.grains
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val basmatiRice = Ingredient(
     name = "Basmati Rice",
     aliases = emptyList(),
     category = "Grain",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Slender long grain rice",
     flavour = "Mild",
     aroma = "Nutty",

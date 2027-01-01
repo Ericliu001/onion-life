@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.grains
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val riceNoodles = Ingredient(
     name = "Rice Noodles",
     aliases = emptyList(),
     category = "Grain",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Dried rice strands",
     flavour = "Neutral",
     aroma = "Rice-like",

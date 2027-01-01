@@ -1,6 +1,7 @@
 {
   "name": "Soy-butter mushroom and egg rice bowl",
   "description": "Dinner for one with freshly cooked hot white rice. Rice cooking time is excluded. Contains egg, milk and soy. Soy sauce may contain wheat.",
+  "states": {"Rice": "Cooked"},
   "servings": 1,
   "steps": [
     {

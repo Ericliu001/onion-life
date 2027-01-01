@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val tomatoRaw = Nutrition(
     name = "Tomato, Raw",
+    state = "Raw",
     foodState = "Red ripe tomato, raw",
     referenceWeightGrams = 100.0,
     energyKcal = 18.0,

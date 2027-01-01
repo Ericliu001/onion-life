@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.vegetables
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val onion = Ingredient(
     name = "Onion",
     aliases = listOf("Brown Onion", "Yellow Onion"),
     category = "Vegetable",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Layered bulb",
     flavour = "Sharp",
     aroma = "Pungent",

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.sauces
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val tomatoPaste = Ingredient(
     name = "Tomato Paste",
     aliases = emptyList(),
     category = "Sauce",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.CANNED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Concentrated tomatoes",
     flavour = "Rich",
     aroma = "Tomato",

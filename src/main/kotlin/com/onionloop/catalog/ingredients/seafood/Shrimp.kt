@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.seafood
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val shrimp = Ingredient(
     name = "Shrimp",
-    aliases = listOf("Prawns"),
+    aliases = listOf("Prawn", "Prawns"),
     category = "Seafood",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Raw peeled crustaceans",
     flavour = "Sweet",
     aroma = "Marine",

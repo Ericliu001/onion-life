@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.spices
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val groundCumin = Ingredient(
     name = "Ground Cumin",
     aliases = emptyList(),
     category = "Spice",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Powdered cumin seed",
     flavour = "Warm and earthy",
     aroma = "Pungent",

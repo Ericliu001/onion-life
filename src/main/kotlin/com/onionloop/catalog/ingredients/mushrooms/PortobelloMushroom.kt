@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.mushrooms
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val portobelloMushroom = Ingredient(
     name = "Portobello Mushroom",
     aliases = listOf("Flat Mushroom"),
     category = "Mushroom",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Large open cap",
     flavour = "Savoury",
     aroma = "Earthy",

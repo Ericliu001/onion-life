@@ -52,6 +52,28 @@ For a single `compileRecipe` or `checkRecipe` invocation, optionally supply
 list every available tool, vessel, appliance and consumable. These checks apply only to
 that invocation. The recipe’s `profiles` field maps ingredients to food nutrition records.
 
+## Find food by retail form
+
+A food describes a generic purchase. Storage refers to the unopened form.
+Use aliases such as `Chicken Mince`, `Ground Chicken`, `Frozen Chips` or
+`Frozen French Fries`. For the legacy sweet condiment use `Ketchup` (Tomato Sauce).
+For cooking use `Canned Tomato Sauce` or `Tomato Pasta Sauce`.
+
+```sh
+./gradlew -q query -Pcatalog=Ingredient -Pwhere='storageType=FROZEN' -Pfields=name,processing,cookingState,preparationRequirements
+./gradlew -q query -Pcatalog=Ingredient -Pwhere='preparationRequirements=READY_TO_EAT;functions=PROTEIN' -Pfields=name,functions,nutritionProfiles
+./gradlew -q related -Pcatalog=Ingredient -Pname='White Rice' -Prelation=nutritionProfiles -Pfields=name,state,foodState,basis,energyKcal,source
+./gradlew -q query -Pcatalog=Ingredient -Pwhere='hasNutrition=false' -Pfields=name,nutritionUnavailableReason
+```
+
+A frozen product can be raw, partly cooked or ready to reheat. Check the actual
+label for allergens, thawing, appliance compatibility and cooking instructions.
+Preparation minutes exclude cooking. An empty transformation result indicates a gap.
+
+Use `oz` and `lb` for mass, `us-cup`, `us-tbsp`, `us-tsp` and `us-fl-oz` for US
+customary volume. Existing `cup` and `tbsp` still mean 250 ml and 20 ml.
+For package quantities use measured amounts. See [recipe nutrition](workflows/recipe/dish-to-recipe.md#nutrition-inputs).
+
 ## Plan several days
 
 The calling agent makes the plan. These catalogs supply the facts for it.
@@ -184,7 +206,8 @@ zero. Never report a partial nutrient sum as a meal total.
 - Use the existing models in `model/`. Ingredient categories share Ingredient and method categories share
   Technique. Keep catalog entries independent.
   Maintain ingredient, method and principle relationships in `relationships/` and
-  nutrition mappings in `recipe/RecipeNutrition.kt`.
+  nutrition mappings or documented gaps in `relationships/Nutrition.kt`.
+  Add sourced count or volume equivalents in `relationships/Portions.kt` when available.
   Every ingredient needs an entry in `relationships/Planning.kt`.
 - List each recipe in `catalog/recipes/` so that `query` can find it. Keep its portions, time
   and perishables in step with the recipe file.
@@ -200,3 +223,22 @@ After catalog changes, run the following checks.
 ./gradlew -q checkKnowledge
 ./gradlew -q checkRecipe -Pfile=recipes/cumin-carrots/recipe.md
 ```
+
+## Nutrition data provenance
+
+The additional composition records use [USDA Standard Reference release 28](https://fdc.nal.usda.gov/download-datasets/)
+with NDB numbers from [the SR28 data mirror](https://github.com/maxsu/USDA-SR28).
+Match FOOD_DES and NUT_DATA on the NDB number. Values per 100 g use nutrient
+codes 208 (kcal), 203 (protein), 204 (fat), 205 (carbohydrate), 269 (sugars),
+291 (fibre), 606 (saturated fat), 307 (sodium), 601 (cholesterol), 301 (calcium),
+303 (iron), 306 (potassium) and 401 (vitamin C). WEIGHT supplies estimated
+edible portions. A kitchen cup in those estimates is approximated as 240 ml.
+Rice vinegar uses [MEXT 17016](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=17_17016_7).
+The microwave jasmine rice profile averages two plain pouch labels, leaving
+less-than values unknown. Other microwave grain proxies use plain cooked grains.
+
+Review `basis`, `foodState` and `source` before using a value. A proxy can differ
+in variety, cut, moisture, sugar, fat or sodium. Product labels and national
+databases may also define carbohydrate differently. Use a consistent basis for
+comparisons. `checkKnowledge` counts ingredients with at least one profile,
+including proxies. This does not guarantee completeness for every nutrient or state.

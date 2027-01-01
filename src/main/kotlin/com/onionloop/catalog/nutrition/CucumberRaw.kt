@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val cucumberRaw = Nutrition(
     name = "Cucumber, Raw",
+    state = "Raw",
     foodState = "Raw with peel",
     referenceWeightGrams = 100.0,
     energyKcal = 15.0,

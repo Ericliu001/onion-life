@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.cookingfats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val oliveOil = Ingredient(
     name = "Olive Oil",
     aliases = emptyList(),
     category = "CookingFat",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Oil pressed from olives",
     flavour = "Fruity",
     aroma = "Grassy",

@@ -1,6 +1,7 @@
 {
   "name": "Batch-cooked white rice",
   "description": "A base for four meals, with about 145 g of cooked rice in each portion. Weigh the cooked rice, as the yield varies with the pan and the variety.",
+  "states": {"White Rice": "Dry"},
   "servings": 4,
   "steps": [
     {

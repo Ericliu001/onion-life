@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.sauces
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val mayonnaise = Ingredient(
     name = "Mayonnaise",
     aliases = emptyList(),
     category = "Sauce",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Emulsified dressing",
     flavour = "Tangy",
     aroma = "Mild",

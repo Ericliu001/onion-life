@@ -1,6 +1,7 @@
 {
   "name": "Crispy beef and mozzarella tortillas with avocado salsa",
   "description": "A summery lunch for one. Spiced beef mince and stretchy cheese in tortillas crisped in the air fryer, with a cool tomato, avocado and lime salsa made while they cook. Contains milk and wheat.",
+  "states": {"Lime": "Juice"},
   "servings": 1,
   "steps": [
     {

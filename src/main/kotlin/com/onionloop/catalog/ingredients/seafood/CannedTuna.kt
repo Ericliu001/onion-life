@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.seafood
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val cannedTuna = Ingredient(
     name = "Canned Tuna",
     aliases = listOf("Tinned Tuna"),
     category = "Seafood",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.CANNED),
+    cookingState = CookingState.FULLY_COOKED,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Cooked tuna in springwater",
     flavour = "Savoury",
     aroma = "Marine",

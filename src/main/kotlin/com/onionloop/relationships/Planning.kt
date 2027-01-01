@@ -349,4 +349,163 @@ internal val planning = buildList {
         "Tap or bottle", "Keep covered",
         "Not needed",
         "Cooking or drinking")
+    addFoods("Frozen Broccoli|Frozen Green Beans|Frozen Brussels Sprouts|Frozen Cauliflower|Frozen Chopped Onion|Frozen Snow Peas|Frozen Peas and Carrots|Frozen Bell Pepper|Frozen Zucchini|Frozen Asparagus|Frozen Stir Fry Vegetables|Frozen Cauliflower Rice|Frozen Corn on the Cob", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Spread over a wide pan so steam can escape.")
+    addFoods("Frozen Butternut Squash|Frozen Sweet Potato", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Use in a thick soup or roast in a single layer.")
+    addFoods("Frozen Spinach|Frozen Collard Greens", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Drain excess liquid after cooking before adding to fillings.")
+    addFoods("Frozen Edamame|Frozen Lima Beans", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Cook as directed and scatter over a grain bowl.")
+    addFoods("Frozen Blackberries|Frozen Blueberries|Frozen Sour Cherries|Frozen Strawberries|Frozen Raspberries|Frozen Mixed Berries|Frozen Mango|Frozen Pineapple|Frozen Banana", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Use the released juice in a fruit sauce or oat topping.")
+    addFoods("Frozen French Fries|Frozen Hash Browns|Frozen Potato Puffs|Frozen Potato Wedges|Frozen Sweet Potato Fries|Frozen Roast Potatoes", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Leave gaps between pieces for a crisp finish.")
+    addFoods("Frozen Onion Rings", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Serve dips separately to keep the coating crisp.")
+    addFoods("Frozen Chicken Nuggets|Frozen Chicken Tenders|Frozen Chicken Patties|Frozen Fish Sticks|Frozen Breaded Fish|Frozen Breaded Shrimp", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Space pieces apart and check the package for cooking instructions.")
+    addFoods("Frozen Raw Shrimp|Frozen Cod Fillet|Frozen Salmon Fillet|Frozen Seafood Mix|Frozen Squid Rings", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Check thawing directions and drain excess moisture before browning.")
+    addFoods("Frozen Cooked Shrimp", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Follow the package directions and avoid prolonged reheating.")
+    addFoods("Frozen Chicken Breast|Frozen Chicken Wings|Frozen Beef Patties", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Check package thawing directions before portioning for cooking.")
+    addFoods("Frozen Meatballs|Frozen Falafel", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Use the cooking method specified on the pack before adding to a sauce.")
+    addFoods("Frozen Pork Dumplings|Frozen Pork and Chive Dumplings|Frozen Chicken Dumplings|Frozen Vegetable Dumplings|Frozen Wontons|Frozen Bao Buns|Frozen Pierogi", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Check the filling and use the package method before adding sauce or broth.")
+    addFoods("Frozen Spring Rolls|Frozen Samosas|Frozen Egg Rolls", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Keep pieces separate and serve with a dipping sauce.")
+    addFoods("Frozen Lasagna|Frozen Cheese Lasagna|Frozen Spaghetti Bolognese|Frozen Fried Rice|Frozen Chicken Curry|Frozen Macaroni and Cheese|Frozen Pizza|Frozen Cheese Pizza|Frozen Pepperoni Pizza|Frozen Burrito", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Check the sauce and seasoning before adding garnishes.")
+    addFoods("Frozen Puff Pastry|Frozen Shortcrust Pastry", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Keep dough cold while shaping and bake as directed.")
+    addFoods("Frozen Waffles|Frozen Garlic Bread", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Heat according to the pack just before serving.")
+    addFoods("Microwave White Rice|Microwave Jasmine Rice|Microwave Brown Rice|Microwave Basmati Rice|Microwave Quinoa|Microwave Mixed Grains", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Shelf-stable pack", "Refrigerate unused portions according to the label", "Follow package advice for freezing",
+        "Loosen the grains after heating and portion by actual pouch or cup weight.")
+    addFoods("Frozen Udon Noodles", KEEPS_WELL, KEEPS_WELL, WELL,
+        "Frozen pack", "Reseal remaining frozen portions", "Keep frozen until needed",
+        "Separate strands gently after heating.")
+    addFoods("Fresh Egg Noodles|Fresh Udon Noodles|Fresh Ravioli|Fresh Tortellini|Potato Gnocchi", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Separate strands as they soften and check seasoning before adding sauce.")
+    addFoods("Instant Noodles|Instant Mashed Potatoes|Instant Oats", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Shelf-stable pack", "Check refrigeration instructions after opening", "Follow package advice for freezing",
+        "Check whether boiling or soaking is required and add seasoning gradually.")
+    addFoods("Prepared Tomato Soup|Prepared Pumpkin Soup|Prepared Mushroom Soup|Prepared Chicken Noodle Soup|Prepared Vegetable Soup|Prepared Lentil Soup|Prepared Minestrone", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Shelf-stable pack", "Refrigerate unused portions according to the label", "Follow package advice for freezing",
+        "Use as a quick soup base and taste before adding salt.")
+    addFoods("Instant Miso Soup|Instant Chicken Soup|Instant Tomato Soup", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Shelf-stable pack", "Check refrigeration instructions after opening", "Follow package advice for freezing",
+        "Measure dilution water according to the label.")
+    addFoods("Beetroot|Baby Carrots|Radish|Red Cabbage|Napa Cabbage|Celeriac|Fennel Bulb|Romaine Lettuce|Iceberg Lettuce|Snow Peas|Jalapeno|Pickling Cucumber", USE_FIRST, USE_FIRST, POORLY,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Check suitability before freezing",
+        "Slice thinly and dress just before serving.")
+    addFoods("Kale|Swiss Chard|Collard Greens|Arugula|Watercress|Mustard Greens|Endive|Salad Mix|Shredded Cabbage|Coleslaw Mix", USE_FIRST, USE_FIRST, POORLY,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Check suitability before freezing",
+        "Separate thick stems from leaves for more even cooking.")
+    addFoods("Asparagus|Brussels Sprouts|Leek|Parsnip|Butternut Squash|Turnip|Taro|Yam|Sweet Corn|Rutabaga|Okra", USE_FIRST, USE_FIRST, POORLY,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Check suitability before freezing",
+        "Cut into similar sized pieces before roasting or simmering.")
+    addFoods("Mung Bean Sprouts|Baby Corn|Chinese Broccoli", USE_FIRST, USE_FIRST, POORLY,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Check suitability before freezing",
+        "Cook in a wide pan and drain extra liquid before seasoning.")
+    addFoods("Shallot|Red Chili|Peeled Garlic", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Follow package advice for freezing",
+        "Chop finely and add to a dressing or cook gently in oil.")
+    addFoods("Shiitake Mushroom|Oyster Mushroom|Enoki Mushroom|Cremini Mushroom|Shimeji Mushroom", USE_FIRST, USE_FIRST, POORLY,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Check suitability before freezing",
+        "Cook thoroughly in small batches so moisture can evaporate.")
+    addFoods("Grapes|Pear|Mango|Pineapple|Watermelon|Kiwi|Peach|Plum|Apricot|Nectarine|Sweet Cherries|Raspberries|Blackberries|Grapefruit|Mandarin|Cantaloupe|Honeydew Melon|Papaya|Pomegranate|Fresh Fig|Guava|Passion Fruit|Cranberries|Asian Pear", USE_FIRST, USE_FIRST, POORLY,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Check suitability before freezing",
+        "Use ripe pieces in fruit salads or spoon over yogurt.")
+    addFoods("Raisins|Dates|Dried Apricots|Prunes|Dried Figs|Dried Cranberries", KEEPS_WELL, KEEPS_WELL, NOT_NEEDED,
+        "Shelf-stable pack", "Reseal and keep dry", "Follow package advice for freezing",
+        "Chop into oats or soften in warm liquid for a sauce.")
+    addFoods("Ground Chicken|Ground Turkey|Ground Lamb", USE_FIRST, USE_FIRST, WELL,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Wrap in cooking portions before freezing",
+        "Brown in batches and break into small crumbles for a filling.")
+    addFoods("Chicken Wings|Chicken Drumsticks|Pork Belly|Pork Tenderloin|Beef Strips|Lamb Chops", USE_FIRST, USE_FIRST, WELL,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Wrap in cooking portions before freezing",
+        "Allow room around each piece for even browning.")
+    addFoods("Rotisserie Chicken|Cooked Chicken Breast|Sliced Ham|Sliced Turkey Breast", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Slice across the grain for sandwiches or add near the end of cooking.")
+    addFoods("Rainbow Trout|Blue Mussels|Scallops|Squid|Cod Fillet|Tilapia", USE_FIRST, USE_FIRST, WELL,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Wrap in cooking portions before freezing",
+        "Drain excess surface liquid for better browning.")
+    addFoods("Canned Sardines|Canned Salmon|Canned Crab", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Can or jar", "Refrigerate unused portions in a covered container", "Follow package advice for freezing",
+        "Check for bones and use flaked fish in rice bowls or toast.")
+    addFoods("Baked Beans|Canned Pinto Beans|Canned Cannellini Beans|Refried Beans", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Can or jar", "Refrigerate unused portions in a covered container", "Follow package advice for freezing",
+        "For a thicker sauce mash a spoonful of beans.")
+    addFoods("Silken Tofu|Tempeh", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Simmer gently in a seasoned broth.")
+    addFoods("Canned Corn|Canned Beets|Canned Green Beans", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Can or jar", "Refrigerate unused portions in a covered container", "Follow package advice for freezing",
+        "Drain before adding to a salad or skillet.")
+    addFoods("Cottage Cheese|Ricotta|Plain Yogurt", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Spoon over toast or fold into a filling.")
+    addFoods("Cream Cheese|Sour Cream", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Stir in off heat for a smoother sauce.")
+    addFoods("Feta Cheese|Blue Cheese|Goat Cheese", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Crumble over salads or grain bowls before serving.")
+    addFoods("Gouda|Swiss Cheese|Brie|Colby Cheese", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Grate or slice thinly for even melting.")
+    addFoods("Soy Milk|Oat Milk|Almond Milk", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Check for added sugar before using in a savoury dish.")
+    addFoods("Bagel|Pita Bread|Naan|Rye Bread|Whole Wheat Bread|Sourdough Bread|English Muffin|Burger Bun|Baguette|Flatbread", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Shelf-stable pack", "Check refrigeration instructions after opening", "Follow package advice for freezing",
+        "Split or slice and toast lightly for sandwiches.")
+    addFoods("Breadcrumbs|Panko", KEEPS_WELL, KEEPS_WELL, NOT_NEEDED,
+        "Shelf-stable pack", "Reseal and keep dry", "Follow package advice for freezing",
+        "Sprinkle on top of a bake or use for breading.")
+    addFoods("Quinoa|Pearl Barley|Couscous|Bulgur|Millet|Buckwheat|Sushi Rice|Wild Rice|Whole Wheat Pasta|Rice Vermicelli|Soba Noodles|Egg Noodles", KEEPS_WELL, KEEPS_WELL, NOT_NEEDED,
+        "Shelf-stable pack", "Reseal and keep dry", "Follow package advice for freezing",
+        "Measure dry before cooking and allow for expansion.")
+    addFoods("Hoisin Sauce|Teriyaki Sauce|Gochujang|Miso Paste|Pesto|Tomato Pasta Sauce|Canned Tomato Sauce|Tomato Passata|Curry Paste|Curry Sauce|Salsa|Sriracha|Chili Crisp|Barbecue Sauce|Worcestershire Sauce|Tahini", KEEPS_WELL, USE_FIRST, NOT_NEEDED,
+        "Shelf-stable pack", "Check refrigeration instructions after opening", "Follow package advice for freezing",
+        "Taste before adding salt and thin with a little cooking liquid.")
+    addFoods("Hummus|Guacamole|Tzatziki", USE_FIRST, USE_FIRST, POORLY,
+        "Chilled pack", "Cover and follow the use-by date", "Check suitability before freezing",
+        "Spread on a wrap or serve alongside crunchy vegetables.")
+    addFoods("Dill|Chives|Fresh Oregano", USE_FIRST, USE_FIRST, POORLY,
+        "Loose or packaged", "Cover cut portions and refrigerate", "Check suitability before freezing",
+        "Chop and scatter over the finished dish.")
+    addFoods("Dried Thyme|Dried Oregano|Bay Leaf|Ground Coriander|Five Spice Powder|Ground Cloves|Ground Nutmeg|Ground Ginger|Smoked Paprika|Onion Powder", KEEPS_WELL, KEEPS_WELL, NOT_NEEDED,
+        "Shelf-stable pack", "Reseal and keep dry", "Follow package advice for freezing",
+        "Add in small amounts and adjust after tasting.")
+    addFoods("Cashews|Walnuts|Pecans|Pistachios|Pumpkin Seeds|Sunflower Seeds|Chia Seeds|Flaxseed", KEEPS_WELL, KEEPS_WELL, NOT_NEEDED,
+        "Shelf-stable pack", "Reseal and keep dry", "Follow package advice for freezing",
+        "Scatter over salads or toast gently for extra aroma.")
+    addFoods("Honey|Maple Syrup", KEEPS_WELL, KEEPS_WELL, NOT_NEEDED,
+        "Shelf-stable pack", "Reseal and keep dry", "Follow package advice for freezing",
+        "Stir into dressings or brush on late in cooking.")
 }

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.floursandstarches
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val selfRisingFlour = Ingredient(
     name = "Self Rising Flour",
     aliases = listOf("Self Raising Flour", "Self-Raising Flour"),
     category = "FlourAndStarch",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Wheat flour with raising agents",
     flavour = "Mild",
     aroma = "Wheaty",

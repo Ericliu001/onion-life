@@ -1,0 +1,25 @@
+package com.onionloop.catalog.ingredients.meats
+
+import com.onionloop.model.*
+
+internal val beefStrips = Ingredient(
+    name = "Beef Strips",
+    aliases = emptyList(),
+    category = "Meat",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
+    description = "Beef Strips (loose or packaged)",
+    flavour = "Savoury",
+    aroma = "Meaty",
+    texture = "Firm",
+    edibleParts = "Edible meat without bones or shells",
+    preparation = "Portion before cooking",
+    cookingBehaviour = "Allow room around each piece for even browning.",
+    typicalQuantity = "120 g as a main",
+    selection = "Loose or packaged",
+    storage = "Keep refrigerated",
+    precautions = "Keep raw juices away from ready-to-eat food and verify doneness",
+    notes = "Cover cut portions and refrigerate",
+)

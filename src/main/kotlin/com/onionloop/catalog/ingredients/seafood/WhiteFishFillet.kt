@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.seafood
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val whiteFishFillet = Ingredient(
     name = "White Fish Fillet",
     aliases = emptyList(),
     category = "Seafood",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Mild lean fish cut",
     flavour = "Delicate",
     aroma = "Marine",

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.meats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val chickenBreast = Ingredient(
     name = "Chicken Breast",
     aliases = emptyList(),
     category = "Meat",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Lean poultry cut",
     flavour = "Mild",
     aroma = "Savoury",

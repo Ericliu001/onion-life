@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.floursandstarches
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val cornstarch = Ingredient(
     name = "Cornstarch",
     aliases = listOf("Cornflour (Maize)", "Maize Starch"),
     category = "FlourAndStarch",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.FOLLOW_PACKAGE),
     description = "Maize starch",
     flavour = "Neutral",
     aroma = "Neutral",

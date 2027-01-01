@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.vegetables
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val ginger = Ingredient(
     name = "Ginger",
     aliases = emptyList(),
     category = "Vegetable",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Knobbly rhizome",
     flavour = "Hot",
     aroma = "Citrusy",

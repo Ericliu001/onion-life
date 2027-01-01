@@ -23,9 +23,9 @@ internal data class IngredientKnowledge(
 
 }
 
-internal enum class PhysicalProperty { RELEASES_WATER, DENSE, STARCHY, HEAT_SETTING, VOLATILE_AROMATICS, HIGH_SUGAR, LEAFY, MELTABLE, ABSORBENT }
+internal enum class PhysicalProperty { RELEASES_WATER, DENSE, STARCHY, HEAT_SETTING, VOLATILE_AROMATICS, HIGH_SUGAR, LEAFY, MELTABLE, ABSORBENT, BREADED, PRECOOKED_STARCH }
 
-// Typical raw state only. Unlisted foods have no inferred properties.
+// Typical purchased state only. Unlisted foods have no inferred properties.
 private val physicalProperties = buildMap {
     fun register(names: String, vararg properties: PhysicalProperty) {
         for (name in names.split('|')) put(resolve("ingredients", name), properties.toSet())
@@ -39,6 +39,43 @@ private val physicalProperties = buildMap {
     register("Bread|Eggplant", PhysicalProperty.ABSORBENT)
     register("Sugar|Brown Sugar", PhysicalProperty.HIGH_SUGAR)
     register("Chicken Egg", PhysicalProperty.HEAT_SETTING)
+    register("Frozen Broccoli|Frozen Green Beans|Frozen Brussels Sprouts|Frozen Cauliflower|Frozen Chopped Onion|Frozen Snow Peas|Frozen Peas and Carrots|Frozen Bell Pepper|Frozen Zucchini|Frozen Asparagus|Frozen Stir Fry Vegetables|Frozen Cauliflower Rice|Frozen Corn on the Cob", PhysicalProperty.RELEASES_WATER)
+    register("Frozen Butternut Squash|Frozen Sweet Potato", PhysicalProperty.DENSE)
+    register("Frozen Spinach|Frozen Collard Greens", PhysicalProperty.LEAFY, PhysicalProperty.RELEASES_WATER)
+    register("Frozen Edamame|Frozen Lima Beans", PhysicalProperty.DENSE)
+    register("Frozen Blackberries|Frozen Blueberries|Frozen Sour Cherries|Frozen Strawberries|Frozen Raspberries|Frozen Mixed Berries|Frozen Mango|Frozen Pineapple|Frozen Banana", PhysicalProperty.RELEASES_WATER)
+    register("Frozen French Fries|Frozen Hash Browns|Frozen Potato Puffs|Frozen Potato Wedges|Frozen Sweet Potato Fries|Frozen Roast Potatoes", PhysicalProperty.STARCHY)
+    register("Frozen Onion Rings", PhysicalProperty.BREADED)
+    register("Frozen Chicken Nuggets|Frozen Chicken Tenders|Frozen Chicken Patties|Frozen Fish Sticks|Frozen Breaded Fish|Frozen Breaded Shrimp", PhysicalProperty.BREADED)
+    register("Frozen Raw Shrimp|Frozen Cod Fillet|Frozen Salmon Fillet|Frozen Seafood Mix|Frozen Squid Rings", PhysicalProperty.RELEASES_WATER)
+    register("Frozen Chicken Breast|Frozen Chicken Wings|Frozen Beef Patties", PhysicalProperty.RELEASES_WATER)
+    register("Frozen Pork Dumplings|Frozen Pork and Chive Dumplings|Frozen Chicken Dumplings|Frozen Vegetable Dumplings|Frozen Wontons|Frozen Bao Buns|Frozen Pierogi", PhysicalProperty.STARCHY)
+    register("Frozen Spring Rolls|Frozen Samosas|Frozen Egg Rolls", PhysicalProperty.STARCHY)
+    register("Frozen Puff Pastry|Frozen Shortcrust Pastry", PhysicalProperty.STARCHY)
+    register("Frozen Waffles|Frozen Garlic Bread", PhysicalProperty.STARCHY)
+    register("Microwave White Rice|Microwave Jasmine Rice|Microwave Brown Rice|Microwave Basmati Rice|Microwave Quinoa|Microwave Mixed Grains", PhysicalProperty.PRECOOKED_STARCH)
+    register("Frozen Udon Noodles", PhysicalProperty.PRECOOKED_STARCH)
+    register("Fresh Egg Noodles|Fresh Udon Noodles|Fresh Ravioli|Fresh Tortellini|Potato Gnocchi", PhysicalProperty.STARCHY)
+    register("Instant Noodles|Instant Mashed Potatoes|Instant Oats", PhysicalProperty.STARCHY)
+    register("Beetroot|Baby Carrots|Radish|Red Cabbage|Napa Cabbage|Celeriac|Fennel Bulb|Romaine Lettuce|Iceberg Lettuce|Snow Peas|Jalapeno|Pickling Cucumber", PhysicalProperty.RELEASES_WATER)
+    register("Kale|Swiss Chard|Collard Greens|Arugula|Watercress|Mustard Greens|Endive|Salad Mix|Shredded Cabbage|Coleslaw Mix", PhysicalProperty.LEAFY)
+    register("Asparagus|Brussels Sprouts|Leek|Parsnip|Butternut Squash|Turnip|Taro|Yam|Sweet Corn|Rutabaga|Okra", PhysicalProperty.DENSE)
+    register("Mung Bean Sprouts|Baby Corn|Chinese Broccoli", PhysicalProperty.RELEASES_WATER)
+    register("Shallot|Red Chili|Peeled Garlic", PhysicalProperty.VOLATILE_AROMATICS)
+    register("Shiitake Mushroom|Oyster Mushroom|Enoki Mushroom|Cremini Mushroom|Shimeji Mushroom", PhysicalProperty.RELEASES_WATER)
+    register("Grapes|Pear|Mango|Pineapple|Watermelon|Kiwi|Peach|Plum|Apricot|Nectarine|Sweet Cherries|Raspberries|Blackberries|Grapefruit|Mandarin|Cantaloupe|Honeydew Melon|Papaya|Pomegranate|Fresh Fig|Guava|Passion Fruit|Cranberries|Asian Pear", PhysicalProperty.RELEASES_WATER)
+    register("Raisins|Dates|Dried Apricots|Prunes|Dried Figs|Dried Cranberries", PhysicalProperty.HIGH_SUGAR)
+    register("Ground Chicken|Ground Turkey|Ground Lamb", PhysicalProperty.RELEASES_WATER)
+    register("Rainbow Trout|Blue Mussels|Scallops|Squid|Cod Fillet|Tilapia", PhysicalProperty.RELEASES_WATER)
+    register("Baked Beans|Canned Pinto Beans|Canned Cannellini Beans|Refried Beans", PhysicalProperty.STARCHY)
+    register("Canned Corn|Canned Beets|Canned Green Beans", PhysicalProperty.RELEASES_WATER)
+    register("Gouda|Swiss Cheese|Brie|Colby Cheese", PhysicalProperty.MELTABLE)
+    register("Bagel|Pita Bread|Naan|Rye Bread|Whole Wheat Bread|Sourdough Bread|English Muffin|Burger Bun|Baguette|Flatbread", PhysicalProperty.STARCHY)
+    register("Breadcrumbs|Panko", PhysicalProperty.ABSORBENT)
+    register("Quinoa|Pearl Barley|Couscous|Bulgur|Millet|Buckwheat|Sushi Rice|Wild Rice|Whole Wheat Pasta|Rice Vermicelli|Soba Noodles|Egg Noodles", PhysicalProperty.STARCHY)
+    register("Dill|Chives|Fresh Oregano", PhysicalProperty.VOLATILE_AROMATICS)
+    register("Dried Thyme|Dried Oregano|Bay Leaf|Ground Coriander|Five Spice Powder|Ground Cloves|Ground Nutmeg|Ground Ginger|Smoked Paprika|Onion Powder", PhysicalProperty.VOLATILE_AROMATICS)
+    register("Honey|Maple Syrup", PhysicalProperty.HIGH_SUGAR)
 }
 
 internal val ingredients = buildList {
@@ -126,4 +163,110 @@ internal val ingredients = buildList {
     addFoods("Garlic Powder|Ground Cinnamon|Ground Cumin|Curry Powder", 0, AROMATIC_DEPTH, FRAGRANCE)
     addFoods("Ground Turmeric|Paprika", 0, COLOUR, AROMATIC_DEPTH)
     addFoods("Black Pepper|Chili Flakes", 0, PUNGENCY, AROMATIC_DEPTH)
+    addFoods("Frozen Broccoli|Frozen Green Beans|Frozen Brussels Sprouts|Frozen Cauliflower|Frozen Chopped Onion|Frozen Snow Peas|Frozen Peas and Carrots|Frozen Bell Pepper|Frozen Zucchini|Frozen Asparagus|Frozen Stir Fry Vegetables|Frozen Cauliflower Rice|Frozen Corn on the Cob", 0, FIBRE, COLOUR,
+        tip = "Spread over a wide pan so steam can escape.")
+    addFoods("Frozen Butternut Squash|Frozen Sweet Potato", 0, FIBRE, BODY,
+        tip = "Use in a thick soup or roast in a single layer.")
+    addFoods("Frozen Spinach|Frozen Collard Greens", 0, FIBRE, COLOUR,
+        tip = "Drain excess liquid after cooking before adding to fillings.")
+    addFoods("Frozen Edamame|Frozen Lima Beans", 0, PROTEIN, FIBRE,
+        tip = "Cook as directed and scatter over a grain bowl.")
+    addFoods("Frozen Blackberries|Frozen Blueberries|Frozen Sour Cherries|Frozen Strawberries|Frozen Raspberries|Frozen Mixed Berries|Frozen Mango|Frozen Pineapple|Frozen Banana", 0, SWEETNESS, ACIDITY,
+        tip = "Use the released juice in a fruit sauce or oat topping.")
+    addFoods("Frozen French Fries|Frozen Hash Browns|Frozen Potato Puffs|Frozen Potato Wedges|Frozen Sweet Potato Fries|Frozen Roast Potatoes", 0, CARBOHYDRATE, CRUNCH,
+        tip = "Leave gaps between pieces for a crisp finish.")
+    addFoods("Frozen Onion Rings", 0, CRUNCH, CARBOHYDRATE,
+        tip = "Serve dips separately to keep the coating crisp.")
+    addFoods("Frozen Chicken Nuggets|Frozen Chicken Tenders|Frozen Chicken Patties|Frozen Fish Sticks|Frozen Breaded Fish|Frozen Breaded Shrimp", 0, PROTEIN, CRUNCH,
+        tip = "Space pieces apart and check the package for cooking instructions.")
+    addFoods("Frozen Raw Shrimp|Frozen Cod Fillet|Frozen Salmon Fillet|Frozen Seafood Mix|Frozen Squid Rings", 0, PROTEIN, TENDERNESS,
+        tip = "Check thawing directions and drain excess moisture before browning.")
+    addFoods("Frozen Cooked Shrimp", 0, PROTEIN, TENDERNESS,
+        tip = "Follow the package directions and avoid prolonged reheating.")
+    addFoods("Frozen Chicken Breast|Frozen Chicken Wings|Frozen Beef Patties", 0, PROTEIN, UMAMI,
+        tip = "Check package thawing directions before portioning for cooking.")
+    addFoods("Frozen Meatballs|Frozen Falafel", 0, PROTEIN, UMAMI,
+        tip = "Use the cooking method specified on the pack before adding to a sauce.")
+    addFoods("Frozen Pork Dumplings|Frozen Pork and Chive Dumplings|Frozen Chicken Dumplings|Frozen Vegetable Dumplings|Frozen Wontons|Frozen Bao Buns|Frozen Pierogi", 0, CARBOHYDRATE, CHEWINESS,
+        tip = "Check the filling and use the package method before adding sauce or broth.")
+    addFoods("Frozen Spring Rolls|Frozen Samosas|Frozen Egg Rolls", 0, CRUNCH, CARBOHYDRATE,
+        tip = "Keep pieces separate and serve with a dipping sauce.")
+    addFoods("Frozen Lasagna|Frozen Cheese Lasagna|Frozen Spaghetti Bolognese|Frozen Fried Rice|Frozen Chicken Curry|Frozen Macaroni and Cheese|Frozen Pizza|Frozen Cheese Pizza|Frozen Pepperoni Pizza|Frozen Burrito", 0, CARBOHYDRATE, UMAMI,
+        tip = "Check the sauce and seasoning before adding garnishes.")
+    addFoods("Frozen Puff Pastry|Frozen Shortcrust Pastry", 0, FAT, CARBOHYDRATE,
+        tip = "Keep dough cold while shaping and bake as directed.")
+    addFoods("Frozen Waffles|Frozen Garlic Bread", 0, CARBOHYDRATE, CRUNCH,
+        tip = "Heat according to the pack just before serving.")
+    addFoods("Microwave White Rice|Microwave Jasmine Rice|Microwave Brown Rice|Microwave Basmati Rice|Microwave Quinoa|Microwave Mixed Grains", 0, CARBOHYDRATE,
+        tip = "Loosen the grains after heating and portion by actual pouch or cup weight.")
+    addFoods("Frozen Udon Noodles", 0, CARBOHYDRATE, CHEWINESS,
+        tip = "Separate strands gently after heating.")
+    addFoods("Fresh Egg Noodles|Fresh Udon Noodles|Fresh Ravioli|Fresh Tortellini|Potato Gnocchi", 1, CARBOHYDRATE, CHEWINESS,
+        tip = "Separate strands as they soften and check seasoning before adding sauce.")
+    addFoods("Instant Noodles|Instant Mashed Potatoes|Instant Oats", 0, CARBOHYDRATE, BODY,
+        tip = "Check whether boiling or soaking is required and add seasoning gradually.")
+    addFoods("Prepared Tomato Soup|Prepared Pumpkin Soup|Prepared Mushroom Soup|Prepared Chicken Noodle Soup|Prepared Vegetable Soup|Prepared Lentil Soup|Prepared Minestrone", 0, MOISTURE, BODY,
+        tip = "Use as a quick soup base and taste before adding salt.")
+    addFoods("Instant Miso Soup|Instant Chicken Soup|Instant Tomato Soup", 0, UMAMI, MOISTURE,
+        tip = "Measure dilution water according to the label.")
+    addFoods("Beetroot|Baby Carrots|Radish|Red Cabbage|Napa Cabbage|Celeriac|Fennel Bulb|Romaine Lettuce|Iceberg Lettuce|Snow Peas|Jalapeno|Pickling Cucumber", 2, FRESHNESS, CRUNCH,
+        tip = "Slice thinly and dress just before serving.")
+    addFoods("Kale|Swiss Chard|Collard Greens|Arugula|Watercress|Mustard Greens|Endive|Salad Mix|Shredded Cabbage|Coleslaw Mix", 2, FIBRE, COLOUR,
+        tip = "Separate thick stems from leaves for more even cooking.")
+    addFoods("Asparagus|Brussels Sprouts|Leek|Parsnip|Butternut Squash|Turnip|Taro|Yam|Sweet Corn|Rutabaga|Okra", 2, FIBRE, BODY,
+        tip = "Cut into similar sized pieces before roasting or simmering.")
+    addFoods("Mung Bean Sprouts|Baby Corn|Chinese Broccoli", 2, FIBRE, CRUNCH,
+        tip = "Cook in a wide pan and drain extra liquid before seasoning.")
+    addFoods("Shallot|Red Chili|Peeled Garlic", 2, AROMATIC_DEPTH, PUNGENCY,
+        tip = "Chop finely and add to a dressing or cook gently in oil.")
+    addFoods("Shiitake Mushroom|Oyster Mushroom|Enoki Mushroom|Cremini Mushroom|Shimeji Mushroom", 2, UMAMI, CHEWINESS,
+        tip = "Cook thoroughly in small batches so moisture can evaporate.")
+    addFoods("Grapes|Pear|Mango|Pineapple|Watermelon|Kiwi|Peach|Plum|Apricot|Nectarine|Sweet Cherries|Raspberries|Blackberries|Grapefruit|Mandarin|Cantaloupe|Honeydew Melon|Papaya|Pomegranate|Fresh Fig|Guava|Passion Fruit|Cranberries|Asian Pear", 2, SWEETNESS, FRESHNESS,
+        tip = "Use ripe pieces in fruit salads or spoon over yogurt.")
+    addFoods("Raisins|Dates|Dried Apricots|Prunes|Dried Figs|Dried Cranberries", 0, SWEETNESS, CHEWINESS,
+        tip = "Chop into oats or soften in warm liquid for a sauce.")
+    addFoods("Ground Chicken|Ground Turkey|Ground Lamb", 2, PROTEIN, UMAMI,
+        tip = "Brown in batches and break into small crumbles for a filling.")
+    addFoods("Chicken Wings|Chicken Drumsticks|Pork Belly|Pork Tenderloin|Beef Strips|Lamb Chops", 2, PROTEIN, RICHNESS,
+        tip = "Allow room around each piece for even browning.")
+    addFoods("Rotisserie Chicken|Cooked Chicken Breast|Sliced Ham|Sliced Turkey Breast", 1, PROTEIN, SALTINESS,
+        tip = "Slice across the grain for sandwiches or add near the end of cooking.")
+    addFoods("Rainbow Trout|Blue Mussels|Scallops|Squid|Cod Fillet|Tilapia", 2, PROTEIN, UMAMI,
+        tip = "Drain excess surface liquid for better browning.")
+    addFoods("Canned Sardines|Canned Salmon|Canned Crab", 1, PROTEIN, UMAMI,
+        tip = "Check for bones and use flaked fish in rice bowls or toast.")
+    addFoods("Baked Beans|Canned Pinto Beans|Canned Cannellini Beans|Refried Beans", 1, PROTEIN, FIBRE,
+        tip = "For a thicker sauce mash a spoonful of beans.")
+    addFoods("Silken Tofu|Tempeh", 1, PROTEIN, BODY,
+        tip = "Simmer gently in a seasoned broth.")
+    addFoods("Canned Corn|Canned Beets|Canned Green Beans", 1, FIBRE, SWEETNESS,
+        tip = "Drain before adding to a salad or skillet.")
+    addFoods("Cottage Cheese|Ricotta|Plain Yogurt", 0, PROTEIN, CREAMINESS,
+        tip = "Spoon over toast or fold into a filling.")
+    addFoods("Cream Cheese|Sour Cream", 0, RICHNESS, CREAMINESS,
+        tip = "Stir in off heat for a smoother sauce.")
+    addFoods("Feta Cheese|Blue Cheese|Goat Cheese", 0, SALTINESS, UMAMI,
+        tip = "Crumble over salads or grain bowls before serving.")
+    addFoods("Gouda|Swiss Cheese|Brie|Colby Cheese", 0, FAT, RICHNESS,
+        tip = "Grate or slice thinly for even melting.")
+    addFoods("Soy Milk|Oat Milk|Almond Milk", 0, MOISTURE, BODY,
+        tip = "Check for added sugar before using in a savoury dish.")
+    addFoods("Bagel|Pita Bread|Naan|Rye Bread|Whole Wheat Bread|Sourdough Bread|English Muffin|Burger Bun|Baguette|Flatbread", 1, CARBOHYDRATE, CHEWINESS,
+        tip = "Split or slice and toast lightly for sandwiches.")
+    addFoods("Breadcrumbs|Panko", 0, CARBOHYDRATE, CRUNCH,
+        tip = "Sprinkle on top of a bake or use for breading.")
+    addFoods("Quinoa|Pearl Barley|Couscous|Bulgur|Millet|Buckwheat|Sushi Rice|Wild Rice|Whole Wheat Pasta|Rice Vermicelli|Soba Noodles|Egg Noodles", 1, CARBOHYDRATE, FIBRE,
+        tip = "Measure dry before cooking and allow for expansion.")
+    addFoods("Hoisin Sauce|Teriyaki Sauce|Gochujang|Miso Paste|Pesto|Tomato Pasta Sauce|Canned Tomato Sauce|Tomato Passata|Curry Paste|Curry Sauce|Salsa|Sriracha|Chili Crisp|Barbecue Sauce|Worcestershire Sauce|Tahini", 0, UMAMI, BODY,
+        tip = "Taste before adding salt and thin with a little cooking liquid.")
+    addFoods("Hummus|Guacamole|Tzatziki", 0, BODY, CREAMINESS,
+        tip = "Spread on a wrap or serve alongside crunchy vegetables.")
+    addFoods("Dill|Chives|Fresh Oregano", 2, FRESHNESS, FRAGRANCE,
+        tip = "Chop and scatter over the finished dish.")
+    addFoods("Dried Thyme|Dried Oregano|Bay Leaf|Ground Coriander|Five Spice Powder|Ground Cloves|Ground Nutmeg|Ground Ginger|Smoked Paprika|Onion Powder", 0, AROMATIC_DEPTH, FRAGRANCE,
+        tip = "Add in small amounts and adjust after tasting.")
+    addFoods("Cashews|Walnuts|Pecans|Pistachios|Pumpkin Seeds|Sunflower Seeds|Chia Seeds|Flaxseed", 0, CRUNCH, FAT,
+        tip = "Scatter over salads or toast gently for extra aroma.")
+    addFoods("Honey|Maple Syrup", 0, SWEETNESS,
+        tip = "Stir into dressings or brush on late in cooking.")
 }

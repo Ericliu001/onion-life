@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.grains
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val jasmineRice = Ingredient(
     name = "Jasmine Rice",
     aliases = emptyList(),
     category = "Grain",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.DRIED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Fragrant long grain rice",
     flavour = "Mildly sweet",
     aroma = "Floral",

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.sauces
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val soySauce = Ingredient(
     name = "Soy Sauce",
     aliases = emptyList(),
     category = "Sauce",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.FERMENTED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Fermented seasoning liquid",
     flavour = "Salty and savoury",
     aroma = "Fermented",

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.meats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val beefSteak = Ingredient(
     name = "Beef Steak",
     aliases = emptyList(),
     category = "Meat",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Whole beef cut",
     flavour = "Rich",
     aroma = "Beefy",

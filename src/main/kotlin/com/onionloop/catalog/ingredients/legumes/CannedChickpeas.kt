@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.legumes
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val cannedChickpeas = Ingredient(
     name = "Canned Chickpeas",
     aliases = listOf("Tinned Chickpeas", "Canned Garbanzo Beans"),
     category = "Legume",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.CANNED),
+    cookingState = CookingState.FULLY_COOKED,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Cooked pulses in brine",
     flavour = "Nutty",
     aroma = "Earthy",

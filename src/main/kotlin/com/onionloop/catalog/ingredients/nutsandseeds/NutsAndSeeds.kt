@@ -8,4 +8,12 @@ object NutsAndSeeds : Catalog<Ingredient>("NutAndSeed", "NutsAndSeeds", listOf(
     peanutButter,
     almonds,
     peanuts,
+    cashews,
+    walnuts,
+    pecans,
+    pistachios,
+    pumpkinSeeds,
+    sunflowerSeeds,
+    chiaSeeds,
+    flaxseed,
 ))

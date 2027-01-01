@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.cookingfats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val vegetableOil = Ingredient(
     name = "Vegetable Oil",
     aliases = emptyList(),
     category = "CookingFat",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Blended plant oil",
     flavour = "Neutral",
     aroma = "Mild",

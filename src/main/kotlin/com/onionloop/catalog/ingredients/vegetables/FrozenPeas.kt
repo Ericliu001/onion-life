@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.vegetables
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val frozenPeas = Ingredient(
     name = "Frozen Peas",
     aliases = emptyList(),
     category = "Vegetable",
+    storageType = StorageType.FROZEN,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.VARIABLE,
+    preparationRequirements = setOf(PreparationRequirement.FOLLOW_PACKAGE),
     description = "Frozen green peas",
     flavour = "Sweet",
     aroma = "Grassy",

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.meats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val sausage = Ingredient(
     name = "Sausage",
     aliases = emptyList(),
     category = "Meat",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Seasoned meat in casing",
     flavour = "Savoury",
     aroma = "Spiced",

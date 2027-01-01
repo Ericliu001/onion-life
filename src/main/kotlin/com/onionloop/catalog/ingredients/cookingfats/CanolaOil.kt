@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.cookingfats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val canolaOil = Ingredient(
     name = "Canola Oil",
     aliases = listOf("Rapeseed Oil", "Cooking Oil"),
     category = "CookingFat",
+    storageType = StorageType.AMBIENT,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Neutral seed oil",
     flavour = "Mild",
     aroma = "Neutral",

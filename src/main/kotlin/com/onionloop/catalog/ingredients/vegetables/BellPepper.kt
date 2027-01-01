@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.vegetables
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val bellPepper = Ingredient(
     name = "Bell Pepper",
     aliases = listOf("Capsicum", "Sweet Pepper"),
     category = "Vegetable",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Hollow coloured pepper",
     flavour = "Sweet",
     aroma = "Grassy",

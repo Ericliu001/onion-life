@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.herbs
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val mint = Ingredient(
     name = "Mint",
     aliases = emptyList(),
     category = "Herb",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.FRESH),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Cool leafy herb",
     flavour = "Refreshing",
     aroma = "Menthol",

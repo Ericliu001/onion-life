@@ -4,6 +4,7 @@ import com.onionloop.model.Nutrition
 
 internal val springOnionRaw = Nutrition(
     name = "Spring Onion, Raw",
+    state = "Raw",
     foodState = "Raw tops and bulb",
     referenceWeightGrams = 100.0,
     energyKcal = 32.0,

@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.meats
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val bacon = Ingredient(
     name = "Bacon",
     aliases = emptyList(),
     category = "Meat",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.RAW,
+    preparationRequirements = setOf(PreparationRequirement.COOK_BEFORE_EATING),
     description = "Cured pork rashers",
     flavour = "Salty",
     aroma = "Smoky",

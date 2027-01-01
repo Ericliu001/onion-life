@@ -7,6 +7,8 @@ day-by-day plan, a shopping list and a use-up list. Onion Life provides recipes
 and cooking knowledge. The calling agent makes the plan, does the arithmetic and
 keeps user preferences. Keep the plan in conversation unless the user wants a file.
 
+For convenience foods, check storageType alongside keepsOpened and the package instructions. Use actual portions when comparing nutrition and planning leftovers.
+
 ## Settle the brief
 
 Use the interaction modes in [RequestToDish](request-to-dish.md#decide-how-to-involve-the-user).

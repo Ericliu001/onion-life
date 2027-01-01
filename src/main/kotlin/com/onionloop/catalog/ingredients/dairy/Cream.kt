@@ -1,11 +1,15 @@
 package com.onionloop.catalog.ingredients.dairy
 
-import com.onionloop.model.Ingredient
+import com.onionloop.model.*
 
 internal val cream = Ingredient(
     name = "Cream",
-    aliases = listOf("Pouring Cream"),
+    aliases = listOf("Heavy Cream", "Pouring Cream"),
     category = "Dairy",
+    storageType = StorageType.REFRIGERATED,
+    processing = setOf(ProcessingType.PREPARED),
+    cookingState = CookingState.NOT_APPLICABLE,
+    preparationRequirements = setOf(PreparationRequirement.READY_TO_EAT),
     description = "Liquid dairy fat emulsion",
     flavour = "Rich",
     aroma = "Milky",
