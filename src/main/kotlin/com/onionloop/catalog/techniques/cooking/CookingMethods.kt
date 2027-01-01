@@ -11,4 +11,8 @@ object CookingMethods : Catalog<Technique>("CookingMethod", "CookingMethods", li
     sauting,
     scrambling,
     stirFrying,
+    simmering,
+    boiling,
+    baking,
+    riceCooking,
 ))

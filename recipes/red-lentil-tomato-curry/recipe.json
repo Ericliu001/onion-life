@@ -1,0 +1,146 @@
+{
+  "name": "Red lentil and tomato curry",
+  "description": "A freezer-friendly batch of four. Uses a whole tin each of tomatoes and coconut milk. Check the curry powder label for allergens.",
+  "servings": 4,
+  "steps": [
+    {
+      "title": "Chop the aromatics",
+      "method": "Slicing",
+      "ingredients": {
+        "Onion": "150 g",
+        "Garlic": "10 g",
+        "Ginger": "15 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Chef's Knife",
+        "Chopping Board"
+      ],
+      "minutes": 6,
+      "activeMinutes": 6,
+      "instructions": "Peel and finely chop the onion, garlic and ginger.",
+      "done": "The pieces are small and even.",
+      "output": "Chopped aromatics"
+    },
+    {
+      "title": "Cook the aromatics and spice",
+      "method": "Sautéing",
+      "inputs": [
+        1
+      ],
+      "ingredients": {
+        "Canola Oil": "20 ml",
+        "Curry Powder": "4 tsp"
+      },
+      "equipment": [
+        "Measuring Spoon",
+        "Dutch Oven",
+        "Stovetop",
+        "Spatula"
+      ],
+      "heat": "Medium",
+      "minutes": 7,
+      "activeMinutes": 7,
+      "instructions": [
+        "Warm the oil in the pot. Cook the onion, garlic and ginger for about six minutes, stirring often.",
+        "Stir in the curry powder for one minute."
+      ],
+      "done": "The onion is soft and the spice smells fragrant.",
+      "output": "Spiced onion base"
+    },
+    {
+      "title": "Simmer the lentils",
+      "method": "Simmering",
+      "inputs": [
+        2
+      ],
+      "ingredients": {
+        "Red Lentils": "250 g",
+        "Canned Tomatoes": "400 g",
+        "Coconut Milk": "400 ml",
+        "Water": "500 ml",
+        "Salt": "½ tsp"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Measuring Cup",
+        "Measuring Spoon",
+        "Dutch Oven",
+        "Stovetop",
+        "Spatula"
+      ],
+      "heat": "Medium-high to boil, then low",
+      "minutes": 25,
+      "activeMinutes": 6,
+      "instructions": [
+        "Rinse and drain the lentils. Add them to the pot with the tomatoes, coconut milk, water and salt, scraping the base.",
+        "Bring to a boil, then lower the heat and simmer for about 20 minutes. Stir every few minutes and add a splash of water if it catches."
+      ],
+      "done": "The lentils have collapsed and the curry falls slowly from the spatula.",
+      "output": "Lentil curry",
+      "outputState": {
+        "texture": "thick",
+        "temperature": "hot",
+        "appearance": "Golden orange curry flecked with tomato."
+      }
+    },
+    {
+      "title": "Wilt the spinach",
+      "method": [
+        "Washing",
+        "Simmering"
+      ],
+      "inputs": [
+        3
+      ],
+      "ingredients": {
+        "Spinach": "120 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Dutch Oven",
+        "Stovetop",
+        "Spatula"
+      ],
+      "heat": "Low",
+      "minutes": 4,
+      "activeMinutes": 4,
+      "instructions": "Wash the spinach well and roughly tear any large leaves. Stir through the curry until wilted.",
+      "done": "The leaves have collapsed and the curry is bubbling.",
+      "output": "Finished curry",
+      "outputState": {
+        "texture": "thick",
+        "temperature": "hot",
+        "appearance": "Golden orange curry with dark green wilted spinach."
+      }
+    },
+    {
+      "title": "Serve and store the rest",
+      "method": "Cooling and Portioning",
+      "inputs": [
+        4
+      ],
+      "equipment": [
+        "Ladle",
+        "Storage Container"
+      ],
+      "safety": [
+        "Cool Leftovers Quickly",
+        "Refrigerate Leftovers",
+        "Freeze and Thaw Leftovers",
+        "Reheat Until Steaming Hot"
+      ],
+      "minutes": 5,
+      "activeMinutes": 5,
+      "instructions": [
+        "Serve the portions being eaten now.",
+        "Divide the rest into single-portion containers. Cover, label with the date, and refrigerate or freeze within two hours of cooking."
+      ],
+      "done": "Every stored portion is labelled and in the fridge or freezer.",
+      "output": "Four curry portions",
+      "outputState": {
+        "appearance": "A bowl of golden orange lentil curry with dark green spinach."
+      }
+    }
+  ]
+}

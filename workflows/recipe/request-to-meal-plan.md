@@ -35,26 +35,35 @@ Infer the style from the request. Use the mix if nothing points elsewhere.
 
 1. **Use what is there.** List food at home by use-by date. Give the soonest
    items a meal before adding purchases.
-2. **Choose dishes as a set.** Look in `recipes/` first, then design new dishes
+2. **Choose dishes as a set.** Search the recipe list first, then design new dishes
    with [RequestToDish](request-to-dish.md). If a dish leaves part of a pack,
-   choose a second dish that uses the rest. Vary flavours and textures between
-   days. Query ingredient functions for alternatives.
+   choose a second dish that uses the rest. Each ingredient's `useUp` field has ideas.
+   Vary flavours and textures between days.
 
    ```sh
-   ./gradlew -q query -Pcatalog=Ingredient -Pwhere='functions=PROTEIN' -Pfields=name,storage
+   ./gradlew -q query -Pcatalog=Recipe -Pfields=name,portions,totalMinutes,planningRole,perishables,leftovers
+   ./gradlew -q query -Pcatalog=Recipe -Pwhere='perishables=Tofu' -Pfields=name,file,leftovers
+   ./gradlew -q query -Pcatalog=Recipe -Pwhere='leftovers=FREEZES' -Pfields=name,portions,leftoverTip
    ```
 
-3. **Order the days.** Cook fragile food first, such as leafy greens, tender herbs,
-   mushrooms, and fresh meat and fish. Keep cabbage, carrots, eggs, tins and frozen
-   food for later. Put quick meals on busy days. A use-by date overrides
-   this order. Freeze raw food before that date if its day falls later.
+   `planningRole` marks a `COMPLETE_MEAL`, a `BASE` to build on, a `SIDE` or a
+   `PANTRY_MEAL`. `leftovers` is `EAT_FRESH`, `FRIDGE` or `FREEZES`.
+3. **Order the days.** Look up how each ingredient keeps. Cook `USE_FIRST` food in
+   the first two days, `MIDWEEK` food by about day four and `KEEPS_WELL` food any time.
+   Once a pack is opened or cut, `keepsOpened` applies from that day. Put quick
+   meals on busy days. A use-by date overrides this order. Freeze raw food
+   before that date if its day falls later and `freezing` allows it.
+
+   ```sh
+   ./gradlew -q query -Pcatalog=Ingredient -Pnames='Spinach|Cabbage|Tofu' -Pfields=name,keeps,keepsOpened,soldAs,afterOpening,freezing,freezingTip,useUp
+   ```
 4. **Place every cooked portion.** Give each one a day and a meal before settling
    the batch size. Apply the [storage limits](#storage-limits). Freeze portions
    for later days on the day of cooking, rather than when the fridge limit arrives.
    Choose dishes that reheat well. Crisp coatings soften, so keep sauces and
    crunchy toppings separate or cook those dishes fresh.
-5. **Leave room for change.** For plans of four days or more, include one meal made
-   from pantry or frozen food. It can move if the user eats out.
+5. **Leave room for change.** For plans of four days or more, include one `PANTRY_MEAL`
+   or frozen meal. It can move if the user eats out.
 6. **Add up the shopping.** Get each recipe's quantities, multiply by the
    batches cooked, then subtract food at home. Round up to pack sizes the user
    can buy. Ask or state an assumption if sizes are unknown.
@@ -65,7 +74,8 @@ Infer the style from the request. Use the mix if nothing points elsewhere.
 
    Read the ingredients table in `recipe.md` if a recipe has no JSON. Keep g
    and ml separate unless you know the weight of that volume. Check whether rice
-   is listed cooked or dry, and buy dry rice for the cooked amount needed.
+   is listed cooked or dry. Most rice bowl recipes here list cooked rice. Divide by
+   the multiple in `cookedYield` to get the dry amount to buy.
 7. **Give the remainder a use.** Assign what is left of each perishable pack to
    a meal, a snack or the freezer. If it has no use, buy a smaller amount, swap
    the dish or tell the user.
@@ -76,23 +86,27 @@ Track split portions in the meal plan.
 
 ## Storage limits
 
-These limits follow [NSW Food Authority leftovers advice](https://www.foodauthority.nsw.gov.au/node/23948),
-reviewed 2027-01-01. Check local guidance outside Australia. Use stricter advice
-for people at higher risk, such as those who are pregnant, older, very young or
-have weakened immunity.
+Read the current limits before placing portions. They cover cooling, the fridge,
+rice and pasta, freezing and reheating.
 
-| Food or step | Limit |
-|---|---|
-| Cooling | Divide into small portions and refrigerate or freeze within 2 hours |
-| Leftovers in the fridge | Eat within 3 days, kept below 5°C |
-| Cooked rice and pasta in the fridge | Eat within 2 days and reheat only once |
-| Frozen leftovers | Up to 3 months. Thaw in the fridge and use within 24 hours |
-| Reheating | Steaming hot throughout, at least 60°C. Stir food heated in a microwave |
+```sh
+./gradlew -q query -Pcatalog=FoodSafetyRule -Pwhere='category=Leftovers' -Pfields=name,applicability,requirements,source
+```
+
+The rules follow New South Wales advice. Check local guidance elsewhere. Use stricter
+advice for people at higher risk, such as those who are pregnant, older, very young or
+have weakened immunity.
 
 A mixed dish takes the shortest limit of its parts, counted from when its oldest cooked
 part was made. A curry stored with rice has 2 days. Without a freezer,
 cook again within these limits instead of making a larger batch. Follow the pack
 label for raw food and opened packs.
+
+Use the storage methods for how to cool, freeze and thaw portions.
+
+```sh
+./gradlew -q query -Pcatalog=StorageMethod -Pfields=name,procedure,commonMistakes
+```
 
 ## Check before replying
 

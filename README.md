@@ -52,6 +52,29 @@ For a single `compileRecipe` or `checkRecipe` invocation, optionally supply
 list every available tool, vessel, appliance and consumable. These checks apply only to
 that invocation. The recipe’s `profiles` field maps ingredients to food nutrition records.
 
+## Plan several days
+
+The calling agent makes the plan. These catalogs supply the facts for it.
+
+```sh
+./gradlew -q query -Pcatalog=Ingredient -Pwhere='keeps=USE_FIRST' -Pfields=name,useUp
+./gradlew -q query -Pcatalog=Recipe -Pwhere='leftovers=FREEZES' -Pfields=name,file,portions
+./gradlew -q query -Pcatalog=FoodSafetyRule -Pwhere='category=Leftovers' -Pfields=name,requirements
+```
+
+| Field | Values |
+|---|---|
+| Ingredient `keeps`, `keepsOpened` | `USE_FIRST` (two days), `MIDWEEK` (three to five), `KEEPS_WELL` (a week or more) |
+| Ingredient `freezing` | `WELL`, `COOKED_ONLY` (blanch or cook first), `POORLY`, `NOT_NEEDED` (pantry goods) |
+| Recipe `leftovers` | `EAT_FRESH`, `FRIDGE`, `FREEZES` |
+| Recipe `planningRole` | `COMPLETE_MEAL`, `BASE`, `SIDE`, `PANTRY_MEAL` |
+
+Ingredients also have `soldAs`, `afterOpening`, `freezingTip`, `useUp` and, for dry
+staples, `cookedYield`. Ratings are guides for ordering meals. Pack labels and use-by
+dates take precedence. Recipe `perishables` lists the fresh, chilled and tinned
+ingredients to use once opened. Follow [RequestToMealPlan](workflows/recipe/request-to-meal-plan.md)
+to combine them.
+
 ## Compose a dish
 
 Use ingredient functions to choose roles for this dish. Query a method against
@@ -162,6 +185,9 @@ zero. Never report a partial nutrient sum as a meal total.
   Technique. Keep catalog entries independent.
   Maintain ingredient, method and principle relationships in `relationships/` and
   nutrition mappings in `recipe/RecipeNutrition.kt`.
+  Every ingredient needs an entry in `relationships/Planning.kt`.
+- List each recipe in `catalog/recipes/` so that `query` can find it. Keep its portions, time
+  and perishables in step with the recipe file.
 - For a new catalog, add its object to Registry and its singular and plural tokens to
   `src/main/resources/catalogs.txt` in the same order. Gradle registers both commands from that file.
 - Include sources for nutrition and safety data. Record the food state, reference mass and units

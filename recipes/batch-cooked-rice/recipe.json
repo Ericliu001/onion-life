@@ -1,0 +1,82 @@
+{
+  "name": "Batch-cooked white rice",
+  "description": "A base for four meals, with about 145 g of cooked rice in each portion. Weigh the cooked rice, as the yield varies with the pan and the variety.",
+  "servings": 4,
+  "steps": [
+    {
+      "title": "Rinse the rice",
+      "method": "Washing",
+      "ingredients": {
+        "White Rice": "240 g"
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Colander"
+      ],
+      "minutes": 2,
+      "activeMinutes": 2,
+      "instructions": "Weigh the dry rice. Rinse in a fine colander until the water runs mostly clear. Drain well.",
+      "done": "The water runs mostly clear and the rice has stopped dripping.",
+      "output": "Rinsed rice"
+    },
+    {
+      "title": "Cook and rest the rice",
+      "method": "Rice Cooking",
+      "inputs": [
+        1
+      ],
+      "ingredients": {
+        "Water": "360 ml"
+      },
+      "equipment": [
+        "Measuring Cup",
+        "Saucepan",
+        "Stovetop",
+        "Spatula"
+      ],
+      "heat": "High to boil, then lowest",
+      "minutes": 25,
+      "activeMinutes": 4,
+      "instructions": [
+        "Bring the rice and water to a boil. Stir once, cover and cook on the lowest heat for 12 minutes.",
+        "Take off the heat and rest covered for 10 minutes. Fluff with the spatula. For a rice cooker, use its own water markings and program."
+      ],
+      "done": "The water is absorbed and the grains are tender.",
+      "output": "Cooked rice",
+      "outputState": {
+        "texture": "tender",
+        "temperature": "hot",
+        "appearance": "Fluffy separate white grains."
+      }
+    },
+    {
+      "title": "Portion and chill",
+      "method": "Cooling and Portioning",
+      "inputs": [
+        2
+      ],
+      "equipment": [
+        "Kitchen Scale",
+        "Spatula",
+        "Storage Container"
+      ],
+      "safety": [
+        "Cool Leftovers Quickly",
+        "Store Cooked Rice and Pasta",
+        "Freeze and Thaw Leftovers",
+        "Reheat Until Steaming Hot"
+      ],
+      "minutes": 5,
+      "activeMinutes": 5,
+      "instructions": [
+        "Weigh the cooked rice and divide into four. Serve any portion being eaten now.",
+        "Spread the rest in shallow containers. Cover, label with the date, and refrigerate or freeze within two hours of cooking."
+      ],
+      "done": "Every stored portion is labelled and in the fridge or freezer.",
+      "output": "Four rice portions",
+      "outputState": {
+        "appearance": "Fluffy white rice in a bowl."
+      }
+    }
+  ]
+}
