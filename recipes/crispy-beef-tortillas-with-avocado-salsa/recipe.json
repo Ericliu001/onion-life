@@ -1,0 +1,230 @@
+{
+  "name": "Crispy beef and mozzarella tortillas with avocado salsa",
+  "description": "A summery lunch for one. Spiced beef mince and stretchy cheese in tortillas crisped in the air fryer, with a cool tomato, avocado and lime salsa made while they cook. Contains milk and wheat.",
+  "servings": 1,
+  "steps": [
+    {
+      "title": "Brown the spiced beef",
+      "method": [
+        "Sautéing",
+        "Mixing"
+      ],
+      "ingredients": {
+        "Ground Beef": {
+          "quantity": "120 g",
+          "roles": [
+            "PROTEIN",
+            "UMAMI",
+            "RICHNESS"
+          ],
+          "desiredOutcome": "Browned, crumbly and cooked through"
+        },
+        "Ground Cumin": "2 g",
+        "Paprika": "1 g",
+        "Tomato Paste": {
+          "quantity": "10 g",
+          "roles": [
+            "UMAMI",
+            "BODY"
+          ],
+          "desiredOutcome": "Coats the mince and holds the filling together"
+        },
+        "Salt": "1 g",
+        "Mozzarella": {
+          "quantity": "40 g",
+          "roles": [
+            "CHEWINESS",
+            "RICHNESS"
+          ],
+          "desiredOutcome": "Melted and stretchy"
+        }
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Measuring Spoon",
+        "Frying Pan",
+        "Stovetop",
+        "Spatula",
+        "Microwave Safe Bowl"
+      ],
+      "heat": "Medium-high",
+      "minutes": 8,
+      "activeMinutes": 8,
+      "safety": "Prevent Cross-Contamination",
+      "principles": [
+        "Maillard Reaction",
+        "Aromatic Blooming",
+        "Moisture Management"
+      ],
+      "instructions": [
+        "Heat a wide nonstick frying pan. Add the mince straight from the pack, press it flat and leave for 2 minutes to brown. Wash your hands.",
+        "Break it up and cook for another 3 to 4 minutes until no pink remains and the liquid has evaporated.",
+        "Stir in about 1 teaspoon of cumin, ½ teaspoon of paprika, 2 teaspoons of tomato paste and a small pinch of salt. Cook for 1 minute, until fragrant.",
+        "Tip into a clean bowl, leaving excess fat behind, and stir in the shredded mozzarella. Wash the spatula and your hands."
+      ],
+      "done": "The mince is browned all through with no pink, and the filling is moist but not wet.",
+      "output": "Beef and cheese filling",
+      "startMinute": 0
+    },
+    {
+      "title": "Fill, fold and air fry",
+      "method": "Air Frying",
+      "inputs": [
+        1
+      ],
+      "ingredients": {
+        "Tortilla": {
+          "quantity": "80 g",
+          "roles": [
+            "CARBOHYDRATE",
+            "CRUNCH"
+          ],
+          "desiredOutcome": "Golden and crisp outside"
+        },
+        "Olive Oil": "5 ml"
+      },
+      "equipment": [
+        "Measuring Spoon",
+        "Spatula",
+        "Air Fryer",
+        "Tongs"
+      ],
+      "heat": "190°C",
+      "minutes": 8,
+      "activeMinutes": 3,
+      "principles": [
+        "Maillard Reaction",
+        "Surface Area"
+      ],
+      "instructions": [
+        "Spread the filling over half of each of two medium wheat tortillas, leaving a 1 cm border. Fold over, press firmly and rub the outsides with the oil.",
+        "Lay them flat in the air fryer basket in a single layer, with the open edges against the basket sides or each other so the fan cannot lift them. Cook in two batches if they do not fit.",
+        "Air fry at 190°C for 5 to 6 minutes, turning carefully halfway. Check early, as thin tortillas colour quickly."
+      ],
+      "done": "Both sides are crisp and golden, and the filling is steaming hot with melted cheese.",
+      "output": "Crisp beef tortillas",
+      "outputState": {
+        "texture": [
+          "crisp outside",
+          "stretchy inside"
+        ],
+        "temperature": "hot"
+      },
+      "startMinute": 8
+    },
+    {
+      "title": "Chop the salsa",
+      "method": [
+        "Washing",
+        "Slicing",
+        "Mixing"
+      ],
+      "ingredients": {
+        "Tomato": {
+          "quantity": "100 g",
+          "roles": [
+            "ACIDITY",
+            "MOISTURE",
+            "COLOUR"
+          ],
+          "preparation": [
+            "Washing",
+            "Slicing"
+          ],
+          "desiredOutcome": "Juicy, distinct pieces"
+        },
+        "Avocado": {
+          "quantity": "70 g",
+          "roles": [
+            "CREAMINESS",
+            "RICHNESS"
+          ],
+          "preparation": [
+            "Washing",
+            "Slicing"
+          ],
+          "desiredOutcome": "Soft chunks that hold their shape"
+        },
+        "Spring Onion": {
+          "quantity": "10 g",
+          "roles": [
+            "FRESHNESS",
+            "PUNGENCY"
+          ],
+          "preparation": [
+            "Washing",
+            "Slicing"
+          ]
+        },
+        "Lime": {
+          "quantity": "10 ml",
+          "roles": [
+            "ACIDITY",
+            "FRESHNESS"
+          ]
+        }
+      },
+      "equipment": [
+        "Kitchen Scale",
+        "Measuring Spoon",
+        "Chef's Knife",
+        "Chopping Board",
+        "Mixing Bowl",
+        "Spatula"
+      ],
+      "minutes": 5,
+      "activeMinutes": 5,
+      "principles": "Texture Contrast",
+      "instructions": [
+        "With clean hands and a clean board, wash the tomato, avocado, spring onion and lime while the tortillas cook.",
+        "Cut one small tomato and the flesh of about half an avocado into 1 cm pieces. Thinly slice the spring onion.",
+        "Fold gently in a bowl with 2 teaspoons of lime juice (about half a lime). Leave the salt until serving so the tomato stays juicy."
+      ],
+      "done": "The avocado is coated in lime and the pieces are still distinct.",
+      "output": "Unsalted salsa",
+      "outputState": {
+        "texture": [
+          "juicy",
+          "creamy"
+        ],
+        "temperature": "cool"
+      },
+      "startMinute": 10,
+      "safety": "Prevent Cross-Contamination"
+    },
+    {
+      "title": "Salt the salsa and serve",
+      "method": [
+        "Slicing",
+        "Plating"
+      ],
+      "inputs": [
+        2,
+        3
+      ],
+      "ingredients": {
+        "Salt": "1 g"
+      },
+      "equipment": [
+        "Chef's Knife",
+        "Chopping Board",
+        "Measuring Spoon",
+        "Spatula",
+        "Tongs"
+      ],
+      "minutes": 1,
+      "activeMinutes": 1,
+      "principles": "Texture Contrast",
+      "instructions": [
+        "Rest the tortillas for 30 seconds, then cut each in half.",
+        "Stir a small pinch of salt into the salsa, adding more only to taste. Serve it beside the tortillas so they stay crisp."
+      ],
+      "done": "The tortillas are still crisp and the salsa is cool and glossy.",
+      "output": "Crispy beef tortillas with avocado salsa",
+      "outputState": {
+        "appearance": "Golden folded tortillas cut into wedges showing melted cheese and browned beef, with a bright red and green salsa alongside."
+      },
+      "startMinute": 16
+    }
+  ]
+}
