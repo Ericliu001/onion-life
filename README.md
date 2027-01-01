@@ -6,8 +6,29 @@ personal preferences and constraints. Onion Life stores no user profile.
 
 ## Start here
 
-Use JDK 17 and the Gradle wrapper from the repository root. See the
-[recipe workflow](workflows/recipe/create-recipe.md) and [example plan](recipes/tomato-egg-rice/recipe.json).
+Use JDK 17 and the Gradle wrapper from the repository root.
+
+## Discover workflows
+
+```sh
+./gradlew -q listWorkflows
+./gradlew -q listWorkflows -Pquery=flavour -Pformat=json
+./gradlew -q showWorkflow -Pname=RequestToDish
+./gradlew -q showWorkflow -Pname=DishToRecipe
+```
+
+Search matches names and summaries case-insensitively. Use the exact listed
+name to retrieve Markdown. Both tasks accept `-Pformat=json` and return a
+name-to-summary object or a Markdown string respectively.
+
+- [RequestToDish](workflows/recipe/request-to-dish.md) helps design a dish.
+  The calling agent asks questions as meaningful choices arise. Collaboration
+  is the default. Infer autonomous or guided mode from the user's request.
+- [DishToRecipe](workflows/recipe/dish-to-recipe.md) takes a concept or a
+  direct request and produces a validated recipe. Start here for a known dish.
+  See the [example plan](recipes/tomato-egg-rice/recipe.json).
+
+## Catalog commands
 
 ```sh
 ./gradlew -q listCatalogs
@@ -43,7 +64,7 @@ A mushroom can brown after evaporation or soften in its juices. Choose the
 outcome that fits the dish. An empty rules list indicates a gap in coverage.
 Rules use typical ingredient properties and do not account for earlier cooking.
 
-The [recipe workflow](workflows/recipe/create-recipe.md#ingredient-uses-and-food-states)
+The [recipe workflow](workflows/recipe/dish-to-recipe.md#ingredient-uses-and-food-states)
 explains how to record choices and carry intermediate states forward.
 Use `renderRecipe` with `-Pview=shopping|equipment|nutrition|preparation|cooking|timeline|image|full`
 (choose one value). Every view validates the full plan first and accepts the
@@ -87,7 +108,7 @@ or report the gap. Never invent references.
 2. Look up each ingredient, technique and resource you plan to use. Check relevant principles,
    measurement units and safety rules. Catalog entries are independent. Decide how they fit
    together based on the user's needs.
-3. Create a new dish directory for a new recipe. Copy the Markdown inside the template's code
+3. Create a new dish directory for a new recipe. Copy the Markdown inside the [recipe template](workflows/recipe/template/recipe.md)'s code
    fence and replace the placeholders. Preserve heading levels, table headers and em dashes.
 4. Give each step ingredients or earlier inputs, at least one technique, instructions,
    observable completion indicators and one named output. List equipment wherever used.
@@ -127,7 +148,7 @@ check cannot establish food safety or confirm that a product is available at a l
 
 For nutrition estimates, look up profiles separately, for example
 `./gradlew -q showNutritionProfile -Pname="Carrot, Raw"`. Match food state and edible mass.
-Follow the [workflow](workflows/recipe/create-recipe.md) for scaling. Unknown values are not
+Follow the [workflow](workflows/recipe/dish-to-recipe.md) for scaling. Unknown values are not
 zero. Never report a partial nutrient sum as a meal total.
 
 ## Extending the catalog

@@ -33,6 +33,8 @@ fun catalogTask(taskName: String, summary: String, vararg optionKeys: String) {
 catalogTask("getInventory", "List names grouped by catalog.", "format")
 catalogTask("compileRecipe", "Compile and validate recipe JSON.", "file", "out", "equipment", "strictEquipment")
 catalogTask("checkRecipe", "Validate recipe Markdown.", "file", "equipment", "strictEquipment")
+catalogTask("listWorkflows", "List workflows, optionally filtered by -Pquery.", "query", "format")
+catalogTask("showWorkflow", "Read workflow Markdown by -Pname.", "name", "format")
 catalogTask("listCatalogs", "List catalogs and groups.", "format")
 catalogTask("checkCatalogs", "Validate catalog entries and command registration.")
 catalogTask("checkKnowledge", "Validate relationships and catalog coverage.", "format")

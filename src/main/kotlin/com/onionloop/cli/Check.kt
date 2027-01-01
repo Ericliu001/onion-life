@@ -20,7 +20,7 @@ private class Inventory {
     }
 }
 
-/** Reads the restricted heading and reference syntax in workflows/recipe/template.md. */
+/** Reads the restricted heading and reference syntax in workflows/recipe/template/recipe.md. */
 internal fun checkRecipe(markdown: String, kitchen: Kitchen = Kitchen(emptyList(), false)) {
     val techniques = mutableListOf<Item>()
     val resources = mutableListOf<Item>()

@@ -1,10 +1,17 @@
-# Create a recipe
+# Dish to recipe
 
-1. Use the current request and what you know about the user to choose the dish and
-   account for dietary needs, time and available equipment. Keep personal preferences
-   in the calling agent. Clarify unresolved safety constraints. Use the
-   [catalog queries](../../README.md#start-here) to retrieve relevant facts and relationships.
-   Check each method’s required capabilities against available equipment.
+Turn a dish concept or direct request into a timed recipe, then compile and validate it.
+
+1. Start with the chosen dish, any design notes and the user's latest answers.
+   If the dish is already clear, proceed directly. For open creative decisions
+   follow [RequestToDish](request-to-dish.md) in the same interaction mode.
+   No saved concept is required. Preserve agreed choices and ask only about
+   new material uncertainties, such as unavailable equipment that changes
+   the intended texture. Clarify unresolved safety constraints.
+   Use the [catalog queries](../../README.md#start-here) to check ingredient
+   names, transformations and equipment. Translate the desired outcomes into
+   observable completion cues. Check elapsed time, hands-on work and cleanup
+   against the brief.
 
 2. Write `recipes/<slug>/recipe.json`. See the [complete example](../../recipes/tomato-egg-rice/recipe.json).
    Enter the creative decisions and step allocations only.
@@ -116,7 +123,7 @@ step of the tomato and egg rice recipe includes these fields.
 4. Design the sequence. Decide cuts, quantities, equipment, timing and doneness from the retrieved
    knowledge. Consider flavour, texture, equipment capacity and food safety. Check authoritative
    guidance for material safety gaps before recommending a procedure.
-5. Write `recipes/<dish-slug>/recipe.md` using [the template](template.md). Use a new slug for
+5. Write `recipes/<dish-slug>/recipe.md` using [the template](template/recipe.md). Use a new slug for
    a different recipe. Include every resource at the step where it is used. Introduce ingredients
    once per allocation. Use earlier outputs for subsequent processing. State how much of a split
    output is used and account for the rest. Merge independent branches by listing their inputs.

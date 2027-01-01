@@ -1,7 +1,7 @@
 # Recipe Markdown format
 
 Copy the fenced content and replace placeholders. Use the exact heading levels, step numbering,
-table header, em dash and reference spelling shown. See [cumin carrots](../../recipes/cumin-carrots/recipe.md)
+table header, em dash and reference spelling shown. See [cumin carrots](../../../recipes/cumin-carrots/recipe.md)
 for a completed recipe.
 
 - Repeat the step block in order. Every step needs Ingredients or Inputs, at least one Technique,

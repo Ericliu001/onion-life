@@ -31,6 +31,8 @@ private fun kitchen(options: Map<String, String>): Kitchen {
 internal fun command(task: String, options: Map<String, String> = emptyMap()): String {
     val catalogs = Registry.catalogs
     val result = when {
+        task == "listWorkflows" -> listWorkflows(options["query"].orEmpty())
+        task == "showWorkflow" -> showWorkflow(options.required("name"))
         task == "describeTransformation" -> describeTransformation(options.required("ingredient"), options.required("method"))
         task == "renderRecipe" -> return compileFile(File(options.required("file")), options["out"]?.let(::File),
             kitchen(options), options.required("view"))
