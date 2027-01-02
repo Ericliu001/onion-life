@@ -1,10 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val baking = Technique(
+internal data object Baking : CookingTechnique(
     name = "Baking",
-    category = "Cooking",
     description = "Cook with dry heat in an oven",
     principle = "Hot air heats the surface and then the centre",
     purpose = "Cook traybakes and baked dishes with little attention",

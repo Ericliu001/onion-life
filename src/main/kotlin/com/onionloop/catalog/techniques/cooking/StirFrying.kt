@@ -1,9 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val stirFrying = Technique(
-    name = "Stir Frying", category = "Cooking",
+internal data object StirFrying : CookingTechnique(
+    name = "Stir Frying",
     description = "Toss small pieces rapidly in a hot pan",
     principle = "Frequent movement distributes heat",
     purpose = "Cook quickly while retaining texture",

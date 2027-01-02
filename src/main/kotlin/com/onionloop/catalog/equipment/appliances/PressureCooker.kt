@@ -1,12 +1,14 @@
 package com.onionloop.catalog.equipment.appliances
 
+import com.onionloop.catalog.techniques.Braising
+import com.onionloop.catalog.techniques.PressureCooking
 import com.onionloop.model.Appliance
 
 internal val pressureCooker = Appliance(
     name = "Pressure Cooker",
     description = "Electric sealed cooker",
     operatingPrinciple = "Trapped steam raises the boiling point",
-    functions = listOf("Pressure cook", "Braise"),
+    functions = listOf(PressureCooking, Braising),
     settings = "Pressure level and time",
     temperatureRange = "Depends on operating pressure",
     usage = "Add required liquid and lock lid according to manual",

@@ -38,6 +38,7 @@ name-to-summary object or a Markdown string respectively.
 ./gradlew -q describeCatalog -Pcatalog=Ingredient
 ./gradlew -q listRelationships
 ./gradlew -q query -Pcatalog=Ingredient -Pnames='Egg|Rice' -Pfields=name,functions
+./gradlew -q related -Pcatalog=Appliance -Pname="Food Processor" -Prelation=functions -Pfields=name,description
 ./gradlew -q related -Pcatalog=Method -Pname="Air Frying" -Prelation=required -Pfields=name,equipment
 ./gradlew -q compileRecipe -Pfile=recipes/tomato-egg-rice/recipe.json
 ```
@@ -220,7 +221,12 @@ zero. Never report a partial nutrient sum as a meal total.
 - Define a value in its own Kotlin file under `src/main/kotlin/com/onionloop/catalog/`.
   Register it in the corresponding catalog's ordered list. Keep names unique within that catalog.
 - Use the existing models in `model/`. Ingredient categories share Ingredient and method categories share
-  Technique. Maintain culinary relationships in `relationships/`.
+  `Technique`. Maintain culinary relationships in `relationships/`.
+- Define each technique as a `data object` extending `CookingTechnique` in the shared
+  `com.onionloop.catalog.techniques` package. Use the appropriate category directory and
+  register the object in its method catalog. Only `name` and `description` are mandatory.
+  Reference the objects directly in `Appliance.functions`. Query output uses their catalog names.
+  When a method lists an `alternative` capability, it can replace the entire `required` set.
 - Attach nutrition records directly in the ingredient definition, for example
   `nutritionProfiles = listOf(whiteRiceDry, whiteRiceCooked)`. Each state must be unique.
   For a food without data, set `nutritionProfiles = emptyList()` and provide a nonblank

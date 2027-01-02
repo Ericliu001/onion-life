@@ -1,10 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val microwaveSteaming = Technique(
+internal data object MicrowaveSteaming : CookingTechnique(
     name = "Microwave Steaming",
-    category = "Cooking",
     description = "Soften vegetables with steam in a vented microwave-safe bowl",
     principle = "Water in the bowl and food produces steam",
     purpose = "Tenderise without surface browning",

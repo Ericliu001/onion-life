@@ -14,7 +14,8 @@ internal class Kitchen(val available: List<Item>, val strict: Boolean) {
         for (method in methods.filter { it.item in techniques }) {
             if (!constrained && method.item.kind != "CookingMethod") continue
             for (need in method.missing(resources)) {
-                val choices = capabilities.getValue(need).joinToString(" or ") { it.entry.name }
+                val choices = listOfNotNull(need, method.alternative)
+                    .flatMap { capabilities.getValue(it) }.joinToString(" or ") { it.entry.name }
                 add("Step $step needs $choices for ${method.name}")
             }
         }

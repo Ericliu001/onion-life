@@ -1,10 +1,12 @@
 package com.onionloop.model
 
+import com.onionloop.catalog.techniques.CookingTechnique
+
 data class Appliance(
     override val name: String,
     val description: String,
     val operatingPrinciple: String,
-    val functions: List<String>,
+    val functions: List<CookingTechnique>,
     val settings: String,
     val temperatureRange: String,
     val usage: String,
@@ -16,7 +18,7 @@ data class Appliance(
         "name" to name,
         "description" to description,
         "operatingPrinciple" to operatingPrinciple,
-        "functions" to functions.joinToString("; "),
+        "functions" to functions.joinToString("; ") { it.name },
         "settings" to settings,
         "temperatureRange" to temperatureRange,
         "usage" to usage,

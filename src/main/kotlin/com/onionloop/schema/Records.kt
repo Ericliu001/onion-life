@@ -3,7 +3,9 @@ package com.onionloop.schema
 import com.google.gson.GsonBuilder
 import com.google.gson.ToNumberPolicy
 import com.google.gson.reflect.TypeToken
+import com.onionloop.model.Appliance
 import com.onionloop.model.Ingredient
+import com.onionloop.model.Technique
 import com.onionloop.recipe.Item
 import com.onionloop.recipe.items
 import com.onionloop.relationships.*
@@ -43,7 +45,9 @@ private val details = buildMap<Item, Record> {
         "attention" to method.attention.name,
         "transformations" to method.transformations.names(),
         "required" to method.required.names(),
-        "equipment" to method.required.flatMap { capabilities.getValue(it) }.distinct().equipmentNames(),
+        "alternative" to listOfNotNull(method.alternative).names(),
+        "equipment" to (method.required + listOfNotNull(method.alternative))
+            .flatMap { capabilities.getValue(it) }.distinct().equipmentNames(),
     ))
     for (application in applications) put(application.principle, mapOf("functions" to application.functions.names()))
 }
@@ -53,7 +57,12 @@ private fun record(kind: String, name: String): Record = mapOf("kind" to kind, "
 internal val records = buildList {
     for (item in items) {
         val entry = item.entry
-        val row = mapOf("kind" to item.kind) + fields(entry) + details[item].orEmpty()
+        val attributes = when (entry) {
+            is Appliance -> fields(entry) + ("functions" to entry.functions.map { it.name })
+            is Technique -> fields(entry).filterValues { it != null }
+            else -> fields(entry)
+        }
+        val row = mapOf("kind" to item.kind) + attributes + details[item].orEmpty()
         // Keep the query relation compact. Follow it with related for full panels.
         add(if (entry is Ingredient) row + mapOf(
             "hasNutrition" to entry.hasNutrition,
@@ -85,6 +94,8 @@ internal fun rows(catalog: String) = kinds(catalog).flatMap { byKind.getValue(it
 internal data class Relation(val source: String, val field: String, val target: String)
 
 internal val relations = listOf(
+    Relation("Appliance", "functions", "Method"),
+    Relation("Method", "alternative", "Capability"),
     Relation("Ingredient", "functions", "CulinaryFunction"),
     Relation("Ingredient", "properties", "PhysicalProperty"),
     Relation("Ingredient", "nutritionProfiles", "NutritionProfile"),

@@ -1,10 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val airFrying = Technique(
+internal data object AirFrying : CookingTechnique(
     name = "Air Frying",
-    category = "Cooking",
     description = "Brown food in a basket with circulating hot air",
     principle = "Airflow removes surface moisture and promotes browning",
     purpose = "Crisp the outside while cooking the centre",

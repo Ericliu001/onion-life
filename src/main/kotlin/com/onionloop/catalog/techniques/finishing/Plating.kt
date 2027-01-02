@@ -1,15 +1,11 @@
-package com.onionloop.catalog.techniques.finishing
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val plating = Technique(
+internal data object Plating : CookingTechnique(
     name = "Plating",
-    category = "Finishing",
     description = "Arrange food for serving",
     principle = "Portion and distribute components",
     purpose = "Present equal servings",
     procedure = listOf("Divide portions", "Arrange neatly"),
-    heatLevel = "None",
     temperature = "Serving temperature",
     duration = "Just before serving",
     flavourEffect = "Distributes seasoning",

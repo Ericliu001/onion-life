@@ -1,15 +1,11 @@
-package com.onionloop.catalog.techniques.storage
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val freezing = Technique(
+internal data object Freezing : CookingTechnique(
     name = "Freezing",
-    category = "Storage",
     description = "Freeze raw or cooked food in usable portions",
     principle = "Cold stops microbial growth but does not reliably kill bacteria",
     purpose = "Keep food beyond its fridge limit",
     procedure = listOf("Pack in meal-size portions", "Press out air and leave room for liquids to expand", "Label with the contents and date", "Freeze flat in a single layer"),
-    heatLevel = "None",
     temperature = "-18°C or colder",
     duration = "Use cooked leftovers within 3 months",
     flavourEffect = "Seasoning can fade or change, so taste after reheating",

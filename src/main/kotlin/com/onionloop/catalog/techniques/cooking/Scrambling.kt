@@ -1,9 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val scrambling = Technique(
-    name = "Scrambling", category = "Cooking",
+internal data object Scrambling : CookingTechnique(
+    name = "Scrambling",
     description = "Fold beaten eggs in a warm pan",
     principle = "Gentle heat sets egg proteins into curds",
     purpose = "Form tender curds",
