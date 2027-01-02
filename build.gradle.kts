@@ -40,7 +40,7 @@ catalogTask("checkCatalogs", "Validate catalog entries and command registration.
 catalogTask("checkKnowledge", "Validate relationships and catalog coverage.", "format")
 catalogTask("describeCatalog", "List fields and outgoing relationships.", "catalog", "format")
 catalogTask("listRelationships", "List source, field and target catalogs.", "format")
-catalogTask("query", "Read matching records.", "catalog", "name", "names", "where", "fields", "format")
+catalogTask("query", "Read matching records.", "catalog", "name", "names", "where", "fields", "market", "format")
 catalogTask("related", "Follow a named relationship.", "catalog", "name", "relation", "fields", "format")
 file("src/main/resources/catalogs.txt").readLines().forEach { line ->
     val (kind, plural) = line.split(" ")

@@ -8,6 +8,10 @@ internal val chickenEgg = Ingredient(
     aliases = listOf("Egg"),
     category = "Egg",
     nutritionProfiles = listOf(chickenEggRaw),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.CARTON, 6.0, "each", setOf("AU")),
+        PurchaseOption(PackagingType.CARTON, 12.0, "each", setOf("AU", "US")),
+    ),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

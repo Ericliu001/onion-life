@@ -8,6 +8,11 @@ internal val spinach = Ingredient(
     aliases = listOf("Baby Spinach"),
     category = "Vegetable",
     nutritionProfiles = listOf(spinachRaw),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.BAG, 120.0, "g", setOf("AU")),
+        PurchaseOption(PackagingType.BAG, 280.0, "g", setOf("AU")),
+        PurchaseOption(PackagingType.PACKET, 5.0, "oz", setOf("US")),
+    ),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

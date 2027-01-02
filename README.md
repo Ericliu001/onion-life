@@ -74,6 +74,22 @@ Use `oz` and `lb` for mass, `us-cup`, `us-tbsp`, `us-tsp` and `us-fl-oz` for US
 customary volume. Existing `cup` and `tbsp` still mean 250 ml and 20 ml.
 For package quantities use measured amounts. See [recipe nutrition](workflows/recipe/dish-to-recipe.md#nutrition-inputs).
 
+## Compare purchase options
+
+```sh
+./gradlew -q query -Pcatalog=Ingredient -Pnames='Potato|Chicken Breast|Chicken Egg' -Pmarket=AU -Pfields=name,purchaseOptions,soldAs -Pformat=json
+```
+
+Each ingredient owns its `purchaseOptions`. Use a two-letter country code to
+filter the options. Omit `-Pmarket` to see all markets. An empty list means
+coverage is missing. Use `soldAs` for general guidance in that case.
+
+For whole packs, `quantity` and `unit` describe one pack. Count a tray marked
+“approx. 1 kg” as exactly 1 kg for planning. Only loose goods have
+`variableQuantity=true`, so 1 kg loose allows a 600 g purchase.
+Use `drainedQuantity` in the same unit for drained recipes when supplied.
+See [pack sizes and sources](docs/purchase-options.md).
+
 ## Plan several days
 
 The calling agent makes the plan. These catalogs supply the facts for it.

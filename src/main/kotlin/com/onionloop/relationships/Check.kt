@@ -29,6 +29,10 @@ internal fun checkKnowledge(): Map<String, Any> {
     }
     val foods = ingredients.map { it.item.entry as Ingredient }
     for (food in foods) {
+        require(food.purchaseOptions.distinct().size == food.purchaseOptions.size) { "Duplicate pack for ${food.name}" }
+        for (option in food.purchaseOptions) {
+            amount("${option.quantity} ${option.unit}")
+        }
         require(food.processing.isNotEmpty() && food.preparationRequirements.isNotEmpty())
         for (alias in food.aliases) require(resolve("ingredients", alias).entry == food) { "Shadowed alias $alias" }
     }

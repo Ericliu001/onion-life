@@ -42,6 +42,19 @@ Infer the style from the request. Use the mix if nothing points elsewhere.
    choose a second dish that uses the rest. Each ingredient's `useUp` field has ideas.
    Vary flavours and textures between days.
 
+   Compare purchase options before settling on dishes. Use the shopper's market
+   (AU below), and prefer known store sizes over catalog examples.
+
+   ```sh
+   ./gradlew -q query -Pcatalog=Ingredient -Pnames='Potato|Chicken Breast|Tofu' -Pmarket=AU -Pfields=name,purchaseOptions,soldAs,keepsOpened,useUp -Pformat=json
+   ```
+
+   For example, two dishes using 600 g and 400 g of chicken share one 1 kg
+   tray. Count “approx. 1 kg” as exactly 1 kg. If the user prefers a 3 kg
+   potato bag and the dishes need 600 g, plan for the remaining 2.4 kg.
+   Otherwise consider buying 600 g loose. Carry forward food that keeps
+   well without increasing portions just to empty a pack.
+
    ```sh
    ./gradlew -q query -Pcatalog=Recipe -Pfields=name,portions,totalMinutes,planningRole,perishables,leftovers
    ./gradlew -q query -Pcatalog=Recipe -Pwhere='perishables=Tofu' -Pfields=name,file,leftovers
@@ -67,8 +80,13 @@ Infer the style from the request. Use the mix if nothing points elsewhere.
 5. **Leave room for change.** For plans of four days or more, include one `PANTRY_MEAL`
    or frozen meal. It can move if the user eats out.
 6. **Add up the shopping.** Get each recipe's quantities, multiply by the
-   batches cooked, then subtract food at home. Round up to pack sizes the user
-   can buy. Ask or state an assumption if sizes are unknown.
+   batches cooked and total each ingredient across meals in compatible units.
+   Subtract usable stock once. Skip purchases when stock covers demand.
+   Compare combinations of whole packs for the shortfall. Only loose items
+   (`variableQuantity=true`) allow fractional purchases by weight. For drained
+   food use `drainedQuantity` per pack in the same unit, or check the label.
+   If options are empty, use `soldAs` and ask or state an assumption.
+   Keep recipe and nutrition amounts at the quantities actually used.
 
    ```sh
    ./gradlew -q renderRecipe -Pfile=recipes/tomato-egg-rice/recipe.json -Pview=shopping
@@ -115,7 +133,7 @@ Use the storage methods for how to cool, freeze and thaw portions.
 - Every planned meal has a dish and enough portions.
 - Every cooked portion is eaten within its limit or frozen on cooking day.
 - Every perishable pack is used up or has a stated use.
-- Shopping totals match the recipes, less the food at home.
+- Usable stock plus purchases equals recipe use plus the remaining stock.
 - Dishes fit the user's allergies, equipment and time on that day.
 
 Fix any failure and check again. Onion Life validates recipes, not meal plans.
@@ -131,7 +149,7 @@ Give the user these three parts, with any assumptions.
    | Mon | Dinner | Lentil curry | Cook 4 portions | 1 in the fridge for Tue, 2 in the freezer |
    | Tue | Lunch | Lentil curry | Reheat 1 portion | — |
 
-2. **Shopping list** — Amount to buy, grouped by type of food. Leave out what is at home.
+2. **Shopping list** — Show pack counts and sizes or loose amounts, grouped by type of food. Leave out what is at home.
 3. **Use-up list** — Each leftover amount, its use and the day.
 
 Offer full recipes for the chosen dishes. If plans change, ask what was eaten and

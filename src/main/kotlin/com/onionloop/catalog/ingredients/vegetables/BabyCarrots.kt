@@ -8,6 +8,9 @@ internal val babyCarrots = Ingredient(
     aliases = emptyList(),
     category = "Vegetable",
     nutritionProfiles = listOf(babyCarrotsRaw),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.BAG, 1.0, "lb", setOf("US")),
+    ),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.RAW,

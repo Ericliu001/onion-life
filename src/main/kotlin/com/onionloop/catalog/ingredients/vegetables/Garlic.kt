@@ -8,6 +8,9 @@ internal val garlic = Ingredient(
     aliases = emptyList(),
     category = "Vegetable",
     nutritionProfiles = listOf(garlicRaw),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.PACKET, 3.0, "each", setOf("AU", "US")),
+    ),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

@@ -22,6 +22,7 @@ data class Ingredient(
     val storage: String,
     val precautions: String,
     val notes: String,
+    val purchaseOptions: List<PurchaseOption> = emptyList(),
 ) : Prompt {
     val hasNutrition: Boolean get() = nutritionProfiles.isNotEmpty()
 
@@ -53,6 +54,7 @@ data class Ingredient(
         "preparation" to preparation,
         "cookingBehaviour" to cookingBehaviour,
         "typicalQuantity" to typicalQuantity,
+        "purchaseOptions" to purchaseOptions.joinToString().ifEmpty { "unknown" },
         "selection" to selection,
         "storage" to storage,
         "precautions" to precautions,

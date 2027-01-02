@@ -8,6 +8,10 @@ internal val buttonMushroom = Ingredient(
     aliases = emptyList(),
     category = "Mushroom",
     nutritionProfiles = listOf(buttonMushroomRaw),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.TRAY, 200.0, "g", setOf("AU")),
+        PurchaseOption(PackagingType.TRAY, 8.0, "oz", setOf("US")),
+    ),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

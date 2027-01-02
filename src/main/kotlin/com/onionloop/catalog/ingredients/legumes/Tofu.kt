@@ -8,6 +8,10 @@ internal val tofu = Ingredient(
     aliases = listOf("Firm Tofu"),
     category = "Legume",
     nutritionProfiles = listOf(tofuAsSold),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.PACKET, 450.0, "g", setOf("AU")),
+        PurchaseOption(PackagingType.PACKET, 14.0, "oz", setOf("US")),
+    ),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

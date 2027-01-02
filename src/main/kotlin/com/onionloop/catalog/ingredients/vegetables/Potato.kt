@@ -8,6 +8,13 @@ internal val potato = Ingredient(
     aliases = emptyList(),
     category = "Vegetable",
     nutritionProfiles = listOf(potatoRaw),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.LOOSE, 1.0, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.BAG, 2.0, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.BAG, 3.0, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.LOOSE, 1.0, "lb", setOf("US")),
+        PurchaseOption(PackagingType.BAG, 5.0, "lb", setOf("US")),
+    ),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

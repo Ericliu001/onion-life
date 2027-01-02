@@ -8,6 +8,11 @@ internal val onion = Ingredient(
     aliases = listOf("Brown Onion", "Yellow Onion"),
     category = "Vegetable",
     nutritionProfiles = listOf(onionRaw),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.LOOSE, 1.0, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.BAG, 1.0, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.BAG, 3.0, "lb", setOf("US")),
+    ),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,
