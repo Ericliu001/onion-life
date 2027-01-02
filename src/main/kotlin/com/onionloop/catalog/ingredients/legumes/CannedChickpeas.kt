@@ -8,6 +8,9 @@ internal val cannedChickpeas = Ingredient(
     aliases = listOf("Tinned Chickpeas", "Canned Garbanzo Beans"),
     category = "Legume",
     nutritionProfiles = listOf(cannedChickpeasDrained),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.CAN, 400.0, "g", setOf("AU"), drainedQuantity = 240.0),
+    ),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

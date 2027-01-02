@@ -8,6 +8,12 @@ internal val milk = Ingredient(
     aliases = emptyList(),
     category = "Dairy",
     nutritionProfiles = listOf(milkAsSold),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.BOTTLE, 1.0, "L", setOf("AU")),
+        PurchaseOption(PackagingType.BOTTLE, 2.0, "L", setOf("AU")),
+        PurchaseOption(PackagingType.BOTTLE, 3.0, "L", setOf("AU")),
+        PurchaseOption(PackagingType.CARTON, 64.0, "us-fl-oz", setOf("US")),
+    ),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.NOT_APPLICABLE,

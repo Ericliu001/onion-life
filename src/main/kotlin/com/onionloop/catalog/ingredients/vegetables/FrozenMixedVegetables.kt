@@ -8,6 +8,10 @@ internal val frozenMixedVegetables = Ingredient(
     aliases = emptyList(),
     category = "Vegetable",
     nutritionProfiles = listOf(frozenMixedVegetablesUnprepared),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.BAG, 1.0, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.BAG, 12.0, "oz", setOf("US")),
+    ),
     storageType = StorageType.FROZEN,
     processing = setOf(ProcessingType.PREPARED),
     cookingState = CookingState.VARIABLE,

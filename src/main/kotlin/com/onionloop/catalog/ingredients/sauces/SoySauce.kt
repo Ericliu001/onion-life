@@ -8,6 +8,10 @@ internal val soySauce = Ingredient(
     aliases = emptyList(),
     category = "Sauce",
     nutritionProfiles = listOf(soySauceShoyu),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.BOTTLE, 500.0, "ml", setOf("AU")),
+        PurchaseOption(PackagingType.BOTTLE, 10.0, "us-fl-oz", setOf("US")),
+    ),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.FERMENTED),
     cookingState = CookingState.NOT_APPLICABLE,

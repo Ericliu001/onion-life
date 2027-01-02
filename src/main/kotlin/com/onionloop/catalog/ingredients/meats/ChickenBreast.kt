@@ -9,6 +9,11 @@ internal val chickenBreast = Ingredient(
     aliases = emptyList(),
     category = "Meat",
     nutritionProfiles = listOf(chickenBreastRaw, chickenBreastRoasted),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.TRAY, 1.0, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.TRAY, 1.4, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.TRAY, 1.13, "lb", setOf("US")),
+    ),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

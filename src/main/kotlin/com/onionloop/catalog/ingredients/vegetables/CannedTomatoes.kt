@@ -8,6 +8,10 @@ internal val cannedTomatoes = Ingredient(
     aliases = listOf("Tinned Tomatoes"),
     category = "Vegetable",
     nutritionProfiles = listOf(cannedTomatoesAsSold),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.CAN, 400.0, "g", setOf("AU")),
+        PurchaseOption(PackagingType.CAN, 14.5, "oz", setOf("US")),
+    ),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.CANNED),
     cookingState = CookingState.FULLY_COOKED,

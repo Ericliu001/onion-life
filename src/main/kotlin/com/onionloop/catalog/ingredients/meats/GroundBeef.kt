@@ -8,6 +8,11 @@ internal val groundBeef = Ingredient(
     aliases = listOf("Beef Mince", "Minced Beef"),
     category = "Meat",
     nutritionProfiles = listOf(groundBeefRaw),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.TRAY, 500.0, "g", setOf("AU")),
+        PurchaseOption(PackagingType.TRAY, 1.0, "kg", setOf("AU")),
+        PurchaseOption(PackagingType.TRAY, 1.0, "lb", setOf("US")),
+    ),
     storageType = StorageType.REFRIGERATED,
     processing = setOf(ProcessingType.FRESH),
     cookingState = CookingState.RAW,

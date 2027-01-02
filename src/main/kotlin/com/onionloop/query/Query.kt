@@ -1,5 +1,6 @@
 package com.onionloop.query
 
+import com.onionloop.model.marketCode
 import com.onionloop.schema.*
 
 internal fun Map<String, String>.required(key: String) =
@@ -60,8 +61,20 @@ internal fun query(task: String, options: Map<String, String>): Any {
     validate(catalog, conditions.map { it.first })
     val keys = options["field"]?.let { listOf(it) } ?: options["fields"]?.parts(',')
     if (keys != null) validate(catalog, keys)
+    val market = options["market"]?.let {
+        validate(catalog, listOf("purchaseOptions"))
+        marketCode(it)
+    }
     val result = entries.filter { row ->
         conditions.all { (field, value) -> row.valuesOf(field).any { value.equals(it.toString(), true) } }
-    }.map { row -> keys?.associateWith { row[it] } ?: row }
+    }.map { row ->
+        val selected = keys?.associateWith { row[it] } ?: row
+        if (market == null || "purchaseOptions" !in selected) selected else {
+            val optionsForMarket = selected.valuesOf("purchaseOptions").filter { option ->
+                market in ((option as Map<*, *>)["markets"] as List<*>)
+            }
+            selected + ("purchaseOptions" to optionsForMarket)
+        }
+    }
     return if (show) result.single() else result
 }

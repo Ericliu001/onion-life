@@ -8,6 +8,9 @@ internal val microwaveWhiteRice = Ingredient(
     aliases = listOf("Microwave Rice", "Ready Rice"),
     category = "Grain",
     nutritionProfiles = listOf(microwaveWhiteRiceCooked),
+    purchaseOptions = listOf(
+        PurchaseOption(PackagingType.POUCH, 250.0, "g", setOf("AU")),
+    ),
     storageType = StorageType.AMBIENT,
     processing = setOf(ProcessingType.PRECOOKED),
     cookingState = CookingState.FULLY_COOKED,
