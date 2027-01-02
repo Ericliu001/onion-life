@@ -6,6 +6,7 @@ import java.io.File
 private val workflows = mapOf(
     "RequestToDish" to File("workflows/recipe/request-to-dish.md"),
     "DishToRecipe" to File("workflows/recipe/dish-to-recipe.md"),
+    "IngredientToMeals" to File("workflows/recipe/ingredient-to-meals.md"),
     "RequestToMealPlan" to File("workflows/recipe/request-to-meal-plan.md")
 )
 

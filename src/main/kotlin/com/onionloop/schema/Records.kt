@@ -8,7 +8,9 @@ import com.onionloop.model.Ingredient
 import com.onionloop.model.Technique
 import com.onionloop.recipe.Item
 import com.onionloop.recipe.items
+import com.onionloop.recipe.resolve
 import com.onionloop.relationships.*
+import java.io.File
 
 internal typealias Record = Map<String, Any?>
 
@@ -89,7 +91,27 @@ internal fun kinds(catalog: String) = groups[catalog] ?: listOf(catalog).also {
     require(catalog in byKind) { "Unknown catalog '$catalog'. Use listCatalogs." }
 }
 
-internal fun rows(catalog: String) = kinds(catalog).flatMap { byKind.getValue(it) }
+// The Markdown ingredient table is shared by generated and hand-written recipes.
+// Read it only for recipe queries and relationship checks.
+private val recipeRows by lazy {
+    byKind.getValue("Recipe").map { row ->
+        val file = File(row.getValue("file") as String)
+        val names = file.useLines { lines ->
+            lines.map { it.trim() }
+                .dropWhile { it != "## Ingredients" }
+                .takeWhile { it == "## Ingredients" || !it.startsWith("## ") }
+                .filter { it.startsWith("| [") }
+                .map { resolve("ingredients", it.substringAfter('[').substringBefore(']')).entry.name }
+                .distinct().toList()
+        }
+        require(names.isNotEmpty()) { "Missing ingredient references in $file" }
+        row + ("ingredients" to names)
+    }
+}
+
+internal fun rows(catalog: String) = kinds(catalog).flatMap {
+    if (it == "Recipe") recipeRows else byKind.getValue(it)
+}
 
 internal data class Relation(val source: String, val field: String, val target: String)
 
@@ -105,6 +127,7 @@ internal val relations = listOf(
     Relation("Method", "equipment", "Equipment"),
     Relation("Capability", "equipment", "Equipment"),
     Relation("CulinaryPrinciple", "functions", "CulinaryFunction"),
+    Relation("Recipe", "ingredients", "Ingredient"),
     Relation("Recipe", "perishables", "Ingredient"),
     Relation("TransformationRule", "property", "PhysicalProperty"),
     Relation("TransformationRule", "transformation", "Transformation"),
