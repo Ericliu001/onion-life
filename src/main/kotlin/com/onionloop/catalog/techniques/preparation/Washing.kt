@@ -1,15 +1,11 @@
-package com.onionloop.catalog.techniques.preparation
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val washing = Technique(
+internal data object Washing : CookingTechnique(
     name = "Washing",
-    category = "Preparation",
     description = "Rinse produce",
     principle = "Running water loosens grit",
     purpose = "Remove dirt",
     procedure = listOf("Rinse under running water", "Rub gently", "Drain"),
-    heatLevel = "None",
     temperature = "Cool",
     duration = "Until clean",
     flavourEffect = "Removes grit",

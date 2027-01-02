@@ -68,7 +68,10 @@ internal fun query(task: String, options: Map<String, String>): Any {
     val result = entries.filter { row ->
         conditions.all { (field, value) -> row.valuesOf(field).any { value.equals(it.toString(), true) } }
     }.map { row ->
-        val selected = keys?.associateWith { row[it] } ?: row
+        val projected = keys?.filter { it in row }?.associateWith { row[it] } ?: row
+        val selected = if (row["kind"] in kinds("Method")) {
+            projected.filterValues { it !is List<*> || it.isNotEmpty() }
+        } else projected
         if (market == null || "purchaseOptions" !in selected) selected else {
             val optionsForMarket = selected.valuesOf("purchaseOptions").filter { option ->
                 market in ((option as Map<*, *>)["markets"] as List<*>)

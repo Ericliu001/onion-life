@@ -1,16 +1,12 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val sauting = Technique(
+internal data object Sauteing : CookingTechnique(
     name = "Sautéing",
-    category = "Cooking",
     description = "Cook in a little fat while moving food",
     principle = "Thin fat film distributes heat",
     purpose = "Quick even heating",
     procedure = listOf("Warm fat", "Add food", "Toss frequently"),
     heatLevel = "Adjust to avoid scorching",
-    temperature = "Depends on ingredient",
     duration = "Brief, until fragrant or tender",
     flavourEffect = "Releases aromas",
     textureEffect = "Can retain bite",

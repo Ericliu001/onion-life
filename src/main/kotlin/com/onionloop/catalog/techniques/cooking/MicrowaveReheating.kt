@@ -1,10 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val microwaveReheating = Technique(
+internal data object MicrowaveReheating : CookingTechnique(
     name = "Microwave Reheating",
-    category = "Cooking",
     description = "Heat already cooked food in a microwave-safe bowl",
     principle = "Redistributing food and standing time help reduce cold spots",
     purpose = "Warm a cooked component",

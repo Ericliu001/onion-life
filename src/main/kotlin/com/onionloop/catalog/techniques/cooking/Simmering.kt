@@ -1,10 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val simmering = Technique(
+internal data object Simmering : CookingTechnique(
     name = "Simmering",
-    category = "Cooking",
     description = "Cook gently in liquid just below a boil",
     principle = "Steady moist heat softens food while flavours mix",
     purpose = "Cook soups, stews, curries and sauces",

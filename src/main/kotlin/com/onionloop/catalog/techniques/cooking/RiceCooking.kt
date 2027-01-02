@@ -1,10 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val riceCooking = Technique(
+internal data object RiceCooking : CookingTechnique(
     name = "Rice Cooking",
-    category = "Cooking",
     description = "Cook rice in a measured amount of water until it is absorbed",
     principle = "Starch swells as the grains take up hot water",
     purpose = "Cook rice for one meal or several",

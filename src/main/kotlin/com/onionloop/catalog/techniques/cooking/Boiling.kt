@@ -1,10 +1,7 @@
-package com.onionloop.catalog.techniques.cooking
+package com.onionloop.catalog.techniques
 
-import com.onionloop.model.Technique
-
-internal val boiling = Technique(
+internal data object Boiling : CookingTechnique(
     name = "Boiling",
-    category = "Cooking",
     description = "Cook in plenty of rapidly bubbling water",
     principle = "Moving water transfers heat quickly and evenly",
     purpose = "Cook pasta, potatoes and firm vegetables",
