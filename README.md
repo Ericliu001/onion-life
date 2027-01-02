@@ -15,6 +15,7 @@ Use JDK 17 and the Gradle wrapper from the repository root.
 ./gradlew -q listWorkflows -Pquery=flavour -Pformat=json
 ./gradlew -q showWorkflow -Pname=RequestToDish
 ./gradlew -q showWorkflow -Pname=DishToRecipe
+./gradlew -q showWorkflow -Pname=IngredientToMeals
 ./gradlew -q showWorkflow -Pname=RequestToMealPlan
 ```
 
@@ -28,6 +29,8 @@ name-to-summary object or a Markdown string respectively.
 - [DishToRecipe](workflows/recipe/dish-to-recipe.md) takes a concept or a
   direct request and produces a validated recipe. Start here for a known dish.
   See the [example plan](recipes/tomato-egg-rice/recipe.json).
+- [IngredientToMeals](workflows/recipe/ingredient-to-meals.md) starts from food
+  on special or already at home and helps the agent plan meals and one shop.
 - [RequestToMealPlan](workflows/recipe/request-to-meal-plan.md) guides the agent in planning
   several days of meals, by batch cooking or a different dish each day, without wasting food.
 
@@ -90,6 +93,18 @@ For whole packs, `quantity` and `unit` describe one pack. Count a tray marked
 `variableQuantity=true`, so 1 kg loose allows a 600 g purchase.
 Use `drainedQuantity` in the same unit for drained recipes when supplied.
 See [pack sizes and sources](docs/purchase-options.md).
+
+## Find recipes by ingredient
+
+Use canonical names from the Ingredient catalogue. The `ingredients` relation
+includes every item in each registered recipe’s Markdown ingredient table,
+including pantry staples. Combine filters to require both items.
+
+```sh
+./gradlew -q query -Pcatalog=Recipe -Pwhere='ingredients=Soy Sauce' -Pfields=name,ingredients,file
+./gradlew -q query -Pcatalog=Recipe -Pwhere='ingredients=Tofu;ingredients=Soy Sauce' -Pfields=name,totalMinutes
+./gradlew -q related -Pcatalog=Recipe -Pname='Chinese tomato and egg rice' -Prelation=ingredients -Pfields=name,functions
+```
 
 ## Plan several days
 
